@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devhoffman.github.io/mais-que-ideias/sitemap.xml
