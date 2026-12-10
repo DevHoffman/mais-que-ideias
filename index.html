@@ -114,12 +114,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
 .brand{display:block;width:158px;flex:0 0 auto}
 .nav{display:flex;align-items:center;gap:2px;font-size:.88rem;font-weight:500}
-.nav a{text-decoration:none;padding:8px 12px;border-radius:99px;color:var(--soft);transition:color .2s, background .2s}
+.nav a{white-space:nowrap;text-decoration:none;padding:8px 12px;border-radius:99px;color:var(--soft);transition:color .2s, background .2s}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--ink);background:var(--tint)}
 .nav .btn{padding:11px 18px;min-height:44px;margin-left:10px;color:#fff;font-size:.86rem}
 .nav .btn:hover{background:var(--ink);color:#fff}
 .menu-btn{display:none;background:none;border:1px solid var(--sand);border-radius:99px;width:46px;height:46px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
-@media (max-width: 1000px){
+@media (max-width: 1140px){
   .menu-btn{display:inline-flex}
   .nav{position:fixed;inset:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;background:var(--bg);padding:calc(env(safe-area-inset-top, 0px) + 86px) max(24px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(24px, env(safe-area-inset-left, 0px));font-size:1.2rem;opacity:0;transform:translateY(-10px);visibility:hidden;transition:opacity .3s, transform .35s var(--ease), visibility 0s .35s;z-index:-1}
   .nav a{padding:15px 4px;border-radius:0;border-bottom:1px solid var(--rule);background:none!important}
@@ -551,6 +551,7 @@ footer{background:var(--paper);border-top:1px solid var(--rule);padding-block:64
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="Principal" data-lenis-prevent>
+      <a href="#inicio">Início</a>
       <a href="#para-voce">Para você</a>
       <a href="#para-empresas">Para empresas</a>
       <a href="#metodos">Métodos</a>
@@ -1280,7 +1281,7 @@ footer{background:var(--paper);border-top:1px solid var(--rule);padding-block:64
 </svg><p style="margin-top:14px;font-size:.88rem">Psicanálise on-line e saúde mental para empresas. Toda transformação começa com pessoas.</p></div>
       <div><h4>Para você</h4><a href="#para-voce">Psicanálise on-line</a><a href="#metodos">Método Encontrar-se</a><a href="#projetos">Psicanálise em Grãos</a></div>
       <div><h4>Para empresas</h4><a href="#para-empresas">Soluções</a><a href="#liderar-se">Método Liderar-se</a><a href="#contato">Solicitar proposta</a></div>
-      <div><h4>Mais</h4><a href="#sobre">Sobre</a><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener">Instagram</a><a href="#privacidade">Privacidade</a></div>
+      <div><h4>Mais</h4><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener">Instagram</a><a href="#privacidade">Privacidade</a></div>
     </div>
     <p class="urgencia">Este site não atende situações de urgência. Se você estiver em sofrimento intenso, ligue <b>188</b> (CVV, gratuito, 24 horas) ou procure o serviço de saúde mais próximo.</p>
     <div class="legal-line"><span>© <span id="ano">2026</span> Mais que Ideias®. Todos os direitos reservados.</span><span>Laisa Brêda · Psicanalista clínica</span></div>
