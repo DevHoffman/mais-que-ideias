@@ -41,7 +41,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <style>
 /* Layout: landing de conversão. Topo com a foto da Laisa e a chamada principal; provas e objeções em sequência; faixa escura para empresas; WhatsApp sempre à mão */
@@ -604,6 +604,88 @@ footer p{color:#9a8f86}
   repeating-linear-gradient(0deg, transparent 0 46px, rgba(201,176,162,.07) 46px 47px);
   -webkit-mask:radial-gradient(60% 120% at 85% 50%, #000, transparent);mask:radial-gradient(60% 120% at 85% 50%, #000, transparent)}
 @keyframes grade{to{background-position:47px 47px, 47px 47px}}
+
+/* ===== Futurista: o site inteiro em modo escuro, grade técnica, traços de circuito e brilho taupe ===== */
+body.fx{
+  --bg:#0d0b0a; --paper:#141110; --tint:#1b1715; --ink:#f3ede6; --soft:#c2b7ae; --muted:#93877e;
+  --taupe:#c9b0a2; --taupe-d:#dcc5b7; --rose:#c9b0a2; --sand:rgba(201,176,162,.3); --rule:rgba(201,176,162,.16);
+  --panel:#171311; --band:#110e0d; --night:#090807; --hl:#2a221e;
+  --l-ink:#f3ede6; --l-1:#a8968c; --l-2:#8e817a; --l-3:#c2afa5; --l-4:#c9b0a2; --l-5:#3d3531;
+  color-scheme:dark;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 600px at 85% -10%, rgba(201,176,162,.10), transparent 60%),
+    linear-gradient(rgba(201,176,162,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,176,162,.035) 1px, transparent 1px);
+  background-size:auto, 64px 64px, 64px 64px;
+}
+.fx .sec.alt,.fx .split-text,.fx .card{background-color:rgba(20,17,16,.86)}
+.fx .sec.alt{border-color:var(--rule)}
+.fx .top::before{background:rgba(13,11,10,.9)}
+.fx .top.scrolled{border-bottom-color:var(--rule)}
+.fx .top.over::before{background:transparent}
+
+/* rótulos técnicos */
+.fx .eyebrow,.fx .row > span,.fx .move .n,.fx .sol .n,.fx .map .n,.fx .proj .soon,.fx .hx-tags,.fx .crumb{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.fx .eyebrow{color:var(--taupe);text-transform:uppercase}
+.fx .eyebrow::before{content:"// ";display:inline;width:auto;height:auto;background:none;color:rgba(201,176,162,.55)}
+.fx .hx-tags{letter-spacing:.14em}
+
+/* títulos com degradê de luz */
+.fx h2,.fx .page-hero h1{background:linear-gradient(180deg,#fff 20%,#d8c1b3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx .big2 span{-webkit-text-fill-color:#c9b0a2}
+
+/* botões com brilho */
+.fx .btn{background:transparent;color:#ecdfd5;border:1px solid rgba(201,176,162,.55);box-shadow:0 0 0 0 rgba(201,176,162,0),inset 0 0 18px -10px rgba(201,176,162,.6);transition:box-shadow .3s, background .3s, transform .25s var(--ease)}
+.fx .btn:hover{background:rgba(201,176,162,.1);box-shadow:0 0 28px -6px rgba(201,176,162,.55),inset 0 0 18px -10px rgba(201,176,162,.8)}
+.fx .btn.light,.fx .hx .btn.light,.fx .band .btn.light,.fx .final .btn.light,.fx .dark-hero .btn.light,.fx .top.over .nav .btn,.fx .nav .btn{background:#c9b0a2;color:#0d0b0a;border-color:#c9b0a2;box-shadow:0 0 32px -8px rgba(201,176,162,.7)}
+.fx .btn.light:hover,.fx .nav .btn:hover{background:#dcc5b7}
+.fx .link{border-bottom-color:rgba(201,176,162,.5);color:#ecdfd5}
+
+/* topo */
+.fx .hx-photo{filter:grayscale(.3) contrast(1.06) brightness(.92)}
+.fx .hx::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.fx .hx-in::before{content:"";position:absolute;right:max(20px, env(safe-area-inset-right, 0px));top:clamp(48px,8vh,96px);width:120px;height:120px;border-top:1px solid rgba(201,176,162,.5);border-right:1px solid rgba(201,176,162,.5);pointer-events:none}
+.fx .hx-in::after{content:"";position:absolute;right:max(20px, env(safe-area-inset-right, 0px));bottom:clamp(28px,5vh,48px);width:120px;height:120px;border-bottom:1px solid rgba(201,176,162,.5);border-right:1px solid rgba(201,176,162,.5);pointer-events:none}
+@media (max-width: 860px){.fx .hx-in::before,.fx .hx-in::after{display:none}}
+
+/* linhas e destaques */
+.fx .row.hl{background:linear-gradient(90deg,rgba(201,176,162,.16),rgba(201,176,162,.02));border-left:2px solid #c9b0a2;border-bottom-color:var(--rule)}
+.fx .row.hl > p{color:#fff}
+.fx .split-text p{color:var(--soft)}
+.fx .split-text .lede{color:var(--ink)}
+.fx .split-text .eyebrow{color:var(--taupe)}
+.fx .split-art{background:#0a0908;border-right:1px solid var(--rule)}
+.fx .proj.feat{background:rgba(201,176,162,.08)}
+.fx .move,.fx .sol{border-top-color:rgba(201,176,162,.35)}
+.fx .moves.light .move,.fx .sol{border-top-color:rgba(201,176,162,.5)}
+.fx .move h3,.fx .sol h3{color:#fff}
+.fx .path2:hover,.fx .proj:hover{background:rgba(201,176,162,.05)}
+.fx .paths2,.fx .projs{border-top-color:rgba(201,176,162,.5)}
+.fx .map{border-color:var(--rule);background:linear-gradient(135deg,rgba(201,176,162,.06),transparent 60%)}
+.fx .alert{border-color:var(--rule);background:rgba(201,176,162,.04)}
+.fx .band{background:var(--band);border-block:1px solid var(--rule)}
+.fx .final{background:var(--night)}
+.fx footer{background:var(--night);border-top:1px solid var(--rule)}
+.fx input,.fx select,.fx textarea{background:#0d0b0a;border-color:var(--sand);color:var(--ink)}
+.fx .cta{background:#0a0908;border:1px solid var(--rule)}
+.fx details{border-color:var(--rule)}
+
+/* traço de circuito no topo de cada seção, aceso na rolagem */
+.fx .sec{position:relative}
+.fx .sec::before{content:"";position:absolute;top:0;left:max(20px, calc((100vw - var(--wrap)) / 2 + 20px));width:min(calc(var(--wrap) - 40px), calc(100% - 40px));height:1px;background:linear-gradient(90deg,#c9b0a2,rgba(201,176,162,.25) 40%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease);pointer-events:none;z-index:1}
+.fx .sec::after{content:"";position:absolute;top:-4px;left:max(16px, calc((100vw - var(--wrap)) / 2 + 16px));width:9px;height:9px;border-radius:50%;background:#c9b0a2;box-shadow:0 0 14px 2px rgba(201,176,162,.6);opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
+.fx .sec.lit::before{transform:scaleX(1)}
+.fx .sec.lit::after{opacity:1}
+.fx .band-deco .mk,.fx .final-word .mk{filter:none}
+
+/* luz que acompanha o ponteiro */
+.glow{display:none}
+.fx .glow{display:block;position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(circle,rgba(201,176,162,.09),transparent 62%);pointer-events:none;z-index:2;mix-blend-mode:screen;transform:translate3d(-999px,-999px,0);will-change:transform}
+@media (pointer: coarse){.fx .glow{display:none}}
+@media (prefers-reduced-motion: reduce){.fx .sec::before{transform:scaleX(1);transition:none}.fx .sec::after{opacity:1}.fx .glow{display:none}}
+.fx .hx .btn.line-light,.fx .dark-hero .btn.line-light,.fx .final .btn.line-light,.fx .band .btn.line-light,.fx .cta .btn.line-light{background:transparent;color:#ecdfd5;border-color:rgba(201,176,162,.55)}
+.fx .sec.tight-top{padding-top:clamp(56px,7vw,96px)}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -1671,9 +1753,9 @@ footer p{color:#9a8f86}
 </footer>
 
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button>
+<div class="glow" id="glow" aria-hidden="true"></div>
 <div class="switch" role="group" aria-label="Estilo do site">
-  <button type="button" data-model="tradicional" aria-pressed="true">Tradicional</button>
-  <button type="button" data-model="moderno" aria-pressed="false">Moderno</button>
+  <button type="button" data-model="moderno" aria-pressed="true">Moderno</button>
   <button type="button" data-model="futurista" aria-pressed="false">Futurista</button>
 </div>
 
@@ -1696,7 +1778,7 @@ footer p{color:#9a8f86}
   }
   var btns=[].slice.call(document.querySelectorAll('[data-model]'));
   function setModel(m){
-    root.classList.toggle('fut',m!=='tradicional');
+    root.classList.add('fut');
     root.classList.toggle('fx',m==='futurista');
     if(m==='futurista'&&window.fxStart)window.fxStart();
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.model===m))});
@@ -1836,9 +1918,15 @@ footer p{color:#9a8f86}
   var tr=document.createElement('div');tr.className='trilho';tr.setAttribute('aria-hidden','true');tr.innerHTML='<b></b><i></i>';document.body.appendChild(tr);
   var pt=false;function prog(){pt=false;if(!root.classList.contains('fx'))return;var m=document.documentElement.scrollHeight-innerHeight;tr.style.setProperty('--p',m>0?Math.min(1,scrollY/m).toFixed(4):0)}
   addEventListener('scroll',function(){if(!pt){pt=true;requestAnimationFrame(prog)}},{passive:true});addEventListener('hashchange',prog);prog();
+  /* Futurista: traço aceso no topo de cada seção e luz que segue o ponteiro */
+  if('IntersectionObserver' in window){var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');sio.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});
+    [].forEach.call(document.querySelectorAll('.sec'),function(s){sio.observe(s)});
+    addEventListener('hashchange',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('.view:not([hidden]) .sec:not(.lit)'),function(s){sio.observe(s)})},50)});}
+  var glow=document.getElementById('glow'),gx=-999,gy=-999,gq=false;
+  if(glow&&fine&&!reduce){document.addEventListener('pointermove',function(e){if(!root.classList.contains('fx'))return;gx=e.clientX;gy=e.clientY;if(!gq){gq=true;requestAnimationFrame(function(){gq=false;glow.style.transform='translate3d('+gx+'px,'+gy+'px,0)'})}},{passive:true})}
 
   var saved=store('mqi-modelo2');
-  setModel(['tradicional','moderno','futurista'].indexOf(saved)>-1?saved:'tradicional');
+  setModel(saved==='futurista'?'futurista':'moderno');
   route(); onScroll();
 })();
 </script>
