@@ -680,7 +680,8 @@ footer p{color:#9a8f86}
 @keyframes grade{to{background-position:47px 47px, 47px 47px}}
 
 /* ===== Futurista: o mesmo luxo claro do Moderno, com parallax e efeitos ligados à rolagem ===== */
-.net{display:none!important}
+.net{display:none}
+.fx .hx .net{display:block}
 .glow{display:none!important}
 
 /* traço fino de circuito no topo das seções */
@@ -1813,7 +1814,7 @@ footer p{color:#9a8f86}
       <div><h4>Reflexões</h4><a href="#projetos">Projetos e conteúdos</a><a href="#graos">Psicanálise em Grãos</a><a href="#trajetoria">Trajetória e conexões</a><a href="#sobre">Sobre</a></div>
       <div><h4>Conexões</h4><a href="#contato">Contato</a><a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">WhatsApp (27) 99877-7500</a><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener">Instagram</a><a href="#privacidade">Privacidade e cookies</a></div>
     </div>
-    <p class="urgencia">Este site não atende situações de urgência. Se você estiver em sofrimento intenso, ligue <b>188</b> (CVV, gratuito, 24 horas) ou procure o serviço de saúde mais próximo.</p>
+    <p class="urgencia">Nós não atendemos situações de urgência. Se você estiver em sofrimento intenso, ligue <b>188</b> (CVV, gratuito, 24 horas) ou procure o serviço de saúde mais próximo.</p>
     <div class="legal-line"><span>© <span id="ano">2026</span> Mais que Ideias®. Todos os direitos reservados.</span><span>Laisa Brêda · Psicanalista clínica</span></div>
   </div>
 </footer>
@@ -1847,6 +1848,7 @@ footer p{color:#9a8f86}
     root.classList.add('fut');
     root.classList.toggle('fx',m==='futurista');
     if(m==='futurista'&&window.fxTick)window.fxTick();
+    if(m==='futurista'&&window.fxStart)window.fxStart();
     if(m!=='futurista'&&window.fxClear)window.fxClear();
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.model===m))});
     store('mqi-modelo2',m); observe();
@@ -1960,11 +1962,11 @@ footer p{color:#9a8f86}
         var dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<180&&d>1){p.x+=dx/d*.35;p.y+=dy/d*.35}}
       for(var j=i+1;j<pts.length;j++){var q=pts[j],e=Math.hypot(p.x-q.x,p.y-q.y);if(e<L){
         var near=Math.hypot(mouse.x-(p.x+q.x)/2,mouse.y-(p.y+q.y)/2)<170;
-        ctx.strokeStyle='rgba(201,176,162,'+((1-e/L)*(near?.55:.18)).toFixed(3)+')';ctx.lineWidth=near?1.2:.8;
+        ctx.strokeStyle='rgba(112,98,93,'+((1-e/L)*(near?.5:.2)).toFixed(3)+')';ctx.lineWidth=near?1.2:.8;
         ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,q.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
-      var glow=.55+.45*Math.sin(t/900+p.ph);ctx.fillStyle='rgba(233,214,198,'+(p.r>2?glow:.5)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
+      var glow=.55+.45*Math.sin(t/900+p.ph);ctx.fillStyle='rgba(112,98,93,'+(p.r>2?glow*.8:.45)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
     if(!reduce&&visible&&root.classList.contains('fx'))raf=requestAnimationFrame(frame);else raf=0}
-  function start(){return;if(!raf&&root.classList.contains('fx')){size();raf=requestAnimationFrame(frame)}}
+  function start(){if(!raf&&root.classList.contains('fx')){size();raf=requestAnimationFrame(frame)}}
   addEventListener('resize',function(){if(root.classList.contains('fx'))size()});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start()}).observe(hero);
   document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible)start()});
