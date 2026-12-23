@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devhoffman.github.io/mais-que-ideias/sitemap.xml
+Sitemap: https://mais-que-ideias.vercel.app/sitemap.xml
