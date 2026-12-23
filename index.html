@@ -1239,6 +1239,58 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   .o2 .view > section:first-child.ph-img,.o2 .view > section:first-child.hero.hx,.o2 .view > section:first-child.abx{min-height:calc(100svh - 17px)!important}
   .o2 .view > section:first-child.ph-img[style*="hero-contato"]{height:calc(100svh - 17px)!important}
 }
+/* Versão 2: carrossel de "Reflexões & conteúdos" (referência: slide 16 do REFERENCIAS.pptx) */
+.rcar{display:none}
+.o2 .v4-only{display:none!important}
+.o2 .rcar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.62fr);gap:clamp(28px,4.5vw,72px);align-items:start;margin-top:8px}
+.o2 .rcar-main{display:block;overflow:hidden;aspect-ratio:4/4.3}
+.o2 .rcar-main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .32s ease, transform .9s var(--ease)}
+.o2 .rcar-main:hover img{transform:scale(1.03)}
+.o2 .rcar-info{display:flex;flex-direction:column;min-height:100%;padding-top:4px}
+.o2 .rcar-top{display:flex;align-items:center;gap:22px;font-family:var(--display);font-size:.86rem;color:var(--soft)}
+.o2 .rcar-top i{display:block;width:48px;height:1px;background:currentColor}
+.o2 .rcar-n{font-weight:600;color:var(--ink)}
+.o2 .rcar-title{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.05;letter-spacing:-.03em;margin:26px 0 18px;color:var(--ink)}
+.o2 .rcar-text{font-size:1.05rem;line-height:1.6;color:var(--soft);max-width:34ch;margin:0}
+.o2 .rcar-link{margin-top:22px;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--ink);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.o2 .rcar-nav{margin-top:auto;padding-top:28px;display:flex;gap:18px}
+.o2 .rcar-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--sand);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .25s, background .25s}
+.o2 .rcar-nav button:hover{border-color:var(--ink);background:rgba(38,36,35,.04)}
+.o2 .rcar-peek{border:0;padding:0;background:none;cursor:pointer;margin-top:clamp(40px,7vw,110px);overflow:hidden;aspect-ratio:3/3.6}
+.o2 .rcar-peek img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .32s ease, transform .6s var(--ease)}
+.o2 .rcar-peek:hover img{opacity:1;transform:scale(1.03)}
+.o2 .rcar.swap .rcar-main img,.o2 .rcar.swap .rcar-peek img,.o2 .rcar.swap .rcar-title,.o2 .rcar.swap .rcar-text,.o2 .rcar.swap .rcar-n{opacity:0}
+.o2 .rcar-title,.o2 .rcar-text,.o2 .rcar-n{transition:opacity .32s ease}
+@media (max-width: 860px){
+  .o2 .rcar{grid-template-columns:1fr;gap:22px}
+  .o2 .rcar-peek{display:none}
+  .o2 .rcar-main{aspect-ratio:4/3}
+  .o2 .rcar-title{margin:18px 0 12px}
+  .o2 .rcar-nav{padding-top:22px}
+}
+@media (prefers-reduced-motion: reduce){.o2 .rcar *{transition:none!important}}
+/* Versão 2: grade "Para você / Para empresas" com todas as bordas iguais (mesma cor e espessura em cima, no meio e embaixo) */
+.o2 .paths2{border-top:1px solid var(--rule)}
+.o2 .path2{border-bottom:1px solid var(--rule)}
+.o2 .path2 + .path2{border-left:1px solid var(--rule)}
+@media (max-width: 760px){.o2 .path2 + .path2{border-left:0}}
+/* padrão da Versão 2: grades sem cantos — sem bordas externas; só uma divisória curta no centro, que some nas pontas */
+.o2 .paths2{border-top:0!important}
+.o2 .path2{border-bottom:0!important;position:relative}
+.o2 .path2 + .path2{border-left:0!important}
+.o2 .path2 + .path2::before{content:"";position:absolute;left:0;top:50%;height:56%;width:1px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}
+@media (max-width: 760px){.o2 .path2 + .path2::before{left:50%;top:0;width:56%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}}
+/* Versão 2: botão do menu (celular/tablet) com contorno escuro discreto, sem a borda clara; nos topos escuros, contorno claro */
+.o2 .menu-btn{border-color:rgba(38,36,35,.4)!important}
+.o2 .top.over .menu-btn{border-color:rgba(255,255,255,.55)!important}
+body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
+
+/* legenda da narração do topo */
+.hx-cap{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);z-index:3;margin:0;width:max-content;max-width:min(88%,760px);box-sizing:border-box;padding:8px 20px;border-radius:14px;background:rgba(28,26,25,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-wrap:balance;text-align:center;color:#fff;font-size:clamp(18px,1.7vw,26px);font-weight:300;line-height:1.35;letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.25);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.hx-cap.on{opacity:1}
+@media (max-width:760px){.hx-cap{bottom:104px;font-size:17px;padding:7px 16px}}
+@media (prefers-reduced-motion:reduce){.hx-cap{transition:none}}
+.cap-off .hx-cap{display:none!important}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -1445,6 +1497,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
       <p class="hx-motto">Toda transformação começa com pessoas.</p>
     </div>
     <button class="hx-next" type="button" aria-label="Ver o próximo bloco"><span>Descubra</span><i aria-hidden="true"></i></button>
+    <audio class="hx-music" src="img/trilha.mp3" loop preload="none"></audio>
+    <audio class="hx-voice" src="img/narracao.mp3" preload="none"></audio>
+    <p class="hx-cap" aria-live="polite"></p>
     <button class="hx-sound" type="button" aria-pressed="false" aria-label="Ativar o som do vídeo"><svg class="ic-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5h3l5-4.2v13.4l-5-4.2h-3z"/><path d="m15.6 10.6 2.8 2.8M18.4 10.6l-2.8 2.8"/></svg><svg class="ic-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5h3l5-4.2v13.4l-5-4.2h-3z"/><path d="M15.4 9.6a3.4 3.4 0 0 1 0 4.8M17.6 7.6a6.2 6.2 0 0 1 0 8.8"/></svg></button>
   </section>
 
@@ -1492,7 +1547,23 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   <section class="sec">
     <div class="wrap">
       <div class="head rise"><span class="eyebrow">Reflexões &amp; conteúdos</span><h2>Diferentes linguagens. Um mesmo propósito: compreender o HUMANO.</h2><p class="lede">Projetos autorais que aproximam psicanálise, neurociência, cultura e desenvolvimento humano das experiências que vivemos.</p></div>
-      <div class="pcards">
+      <div class="rcar v5-only" data-rcar aria-roledescription="carrossel" aria-label="Projetos e conteúdos">
+        <ul class="rcar-data" hidden>
+          <li data-img="img/proj-graos.jpg" data-alt="Grãos de café em uma tigela" data-href="#graos" data-title="Psicanálise em Grãos" data-text="A jornada do café como metáfora para compreender nossa história."></li>
+          <li data-img="img/proj-newsletter.jpg" data-alt="Newsletter O Humano por Trás do Trabalho aberta em um tablet" data-href="#projetos" data-title="O Humano por Trás do Trabalho" data-text="Reflexões sobre pessoas, relações, liderança e os desafios da gestão."></li>
+          <li data-img="img/proj-entre-historias.jpg" data-alt="Livro aberto" data-href="#projetos" data-title="Entre Histórias" data-text="Narrativas autorais que convidam a refletir sobre a experiência humana."></li>
+        </ul>
+        <a class="rcar-main" href="#graos"><img src="img/proj-graos.jpg" alt="Grãos de café em uma tigela" loading="lazy" width="1100" height="825"></a>
+        <div class="rcar-info" aria-live="polite">
+          <div class="rcar-top"><span class="rcar-n">01</span><i aria-hidden="true"></i><span class="rcar-tag">Projetos autorais</span></div>
+          <h3 class="rcar-title">Psicanálise em Grãos</h3>
+          <p class="rcar-text">A jornada do café como metáfora para compreender nossa história.</p>
+          <a class="rcar-link" href="#graos">Conhecer <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <div class="rcar-nav"><button type="button" class="rcar-prev" aria-label="Anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="rcar-nextb" aria-label="Próximo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <button type="button" class="rcar-peek" aria-label="Ver o próximo projeto"><img src="img/proj-newsletter.jpg" alt="" loading="lazy" width="1100" height="825"></button>
+      </div>
+      <div class="pcards v4-only">
         <a class="pcard rise" href="#graos"><img src="img/proj-graos.jpg" alt="Grãos de café em uma tigela" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Psicanálise em Grãos</span><p>A jornada do café como metáfora para compreender nossa história.</p></div></a>
         <a class="pcard rise" href="#projetos"><img src="img/proj-newsletter.jpg" alt="Newsletter O Humano por Trás do Trabalho aberta em um tablet" loading="lazy" width="1100" height="825"><div><span class="eyebrow">O Humano por Trás do Trabalho</span><p>Reflexões sobre pessoas, relações, liderança e os desafios da gestão.</p></div></a>
         <a class="pcard rise" href="#projetos"><img src="img/proj-entre-historias.jpg" alt="Livro aberto" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Entre Histórias</span><p>Narrativas autorais que convidam a refletir sobre a experiência humana.</p></div></a>
@@ -3241,7 +3312,15 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   function onScroll(){var y=scrollY;var f=curView&&curView.firstElementChild,dark=f&&f.classList.contains('dark-hero');var mob=innerWidth<=860;top.classList.toggle('over',!!dark&&(mob?y<8:y<f.offsetHeight-top.offsetHeight-10));var o2d=root.classList.contains('o2')&&!mob&&f;top.classList.toggle('scrolled',o2d?y>=f.offsetHeight-top.offsetHeight-10:(y>8&&!top.classList.contains('over')));tt.classList.toggle('on',y>innerHeight*1.2);if(sf){var ft=document.querySelector('footer');sf.classList.toggle('on',y>innerHeight*.6&&(!ft||y+innerHeight<ft.getBoundingClientRect().top+y+40))}}
   var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
   tt.addEventListener('click',function(){goTo(0,!reduceM)});
-  document.querySelectorAll('.hx-sound').forEach(function(b){var v=b.closest('.hero').querySelector('.hx-video video');if(!v)return;v.muted=true;b.addEventListener('click',function(){v.muted=!v.muted;var on=!v.muted;if(on&&v.paused){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Desativar o som do vídeo':'Ativar o som do vídeo')})});
+  document.querySelectorAll('[data-rcar]').forEach(function(c){var d=[].map.call(c.querySelectorAll('.rcar-data li'),function(li){return li.dataset}),i=0,busy=false;
+    var main=c.querySelector('.rcar-main'),mi=main.querySelector('img'),pk=c.querySelector('.rcar-peek img'),n=c.querySelector('.rcar-n'),ti=c.querySelector('.rcar-title'),tx=c.querySelector('.rcar-text'),ln=c.querySelector('.rcar-link');
+    function show(k){if(busy)return;busy=true;i=(k+d.length)%d.length;c.classList.add('swap');setTimeout(function(){var s=d[i],nx=d[(i+1)%d.length];mi.src=s.img;mi.alt=s.alt;main.href=s.href;ln.href=s.href;n.textContent=('0'+(i+1)).slice(-2);ti.textContent=s.title;tx.textContent=s.text;pk.src=nx.img;c.classList.remove('swap');setTimeout(function(){busy=false},450)},reduceM?0:320)}
+    c.querySelector('.rcar-prev').addEventListener('click',function(){show(i-1)});c.querySelector('.rcar-nextb').addEventListener('click',function(){show(i+1)});c.querySelector('.rcar-peek').addEventListener('click',function(){show(i+1)});
+    var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx<0?i+1:i-1);x0=null},{passive:true});
+    c.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})});
+  try{if(localStorage.getItem('mqi-leg')==='0')document.documentElement.classList.add('cap-off')}catch(e){}document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey||(k!=='c'&&k!=='m'))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(k==='m'){var sb=[].filter.call(document.querySelectorAll('.hx-sound'),function(x){return x.offsetParent!==null})[0];if(sb)sb.click();return}var off=document.documentElement.classList.toggle('cap-off');try{localStorage.setItem('mqi-leg',off?'0':'1')}catch(e2){}});document.querySelectorAll('.hx-sound').forEach(function(b){var h=b.closest('.hero'),v=h.querySelector('.hx-video video'),mu=h.querySelector('.hx-music'),nv=h.querySelector('.hx-voice');if(!v)return;var cp=h.querySelector('.hx-cap'),cues=[[.5,2.8,'Toda história tem um começo.'],[3.74,9.42,'O terreno influencia o que nasce, mas não determina tudo o que podemos nos tornar.'],[10.37,13.04,'Quem sou para além do que esperam de mim?'],[13.99,19.58,'Compreender a própria história não é algo que se faz com pressa, nem sozinho.'],[20.53,24.75,'Dois caminhos, um propósito: pessoas.'],[25.7,31.74,'Não somos apenas o que nos aconteceu, mas também os sentidos que seguimos construindo.'],[32.69,36.2,'Toda transformação começa com pessoas.']];function cap(){if(!cp)return;var t=nv.currentTime,c='';if(!nv.paused&&!nv.ended)cues.forEach(function(q){if(t>=q[0]&&t<q[1])c=q[2]});if(c){if(cp.textContent!==c)cp.textContent=c;cp.classList.add('on')}else cp.classList.remove('on')}var started=false,raf=0;function tick(){if(v.muted||!nv){raf=0;return}if(!started&&nv.readyState>=2){started=true;nv.currentTime=0;var pn=nv.play();if(pn&&pn.catch)pn.catch(function(){})}cap();if(!nv.ended)raf=requestAnimationFrame(tick);else raf=0}if(nv){nv.addEventListener('ended',function(){v.volume=1;if(!v.muted)vol(.4);cap()});nv.addEventListener('timeupdate',cap);nv.addEventListener('pause',cap)}v.muted=true;var fade=0;
+    function vol(to){if(!mu)return;clearInterval(fade);fade=setInterval(function(){var d=to-mu.volume;if(Math.abs(d)<.04){mu.volume=to;clearInterval(fade);if(to===0)mu.pause();return}mu.volume=Math.max(0,Math.min(1,mu.volume+(d>0?.04:-.06)))},40)}
+    b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){if(v.paused){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}if(nv){if(!nv.dataset.blob&&window.fetch){nv.dataset.blob='1';fetch(nv.getAttribute('src')).then(function(r){return r.blob()}).then(function(x){nv.src=URL.createObjectURL(x);nv.load()}).catch(function(){nv.preload='auto';nv.load()})}else if(nv.readyState<2){nv.preload='auto';nv.load()}started=false;v.volume=.35;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}if(mu){mu.volume=0;var pm=mu.play();if(pm&&pm.catch)pm.catch(function(){});vol(nv?.12:.4)}}else{vol(0);if(nv){nv.pause();cancelAnimationFrame(raf);raf=0;v.volume=1}}b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Desativar o som do vídeo':'Ativar o som do vídeo')})});
   document.querySelectorAll('.hx-next').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('.hero'),n=h&&h.nextElementSibling;if(!n)return;var hd=document.querySelector('.hdr,header'),off=hd&&getComputedStyle(hd).position!=='static'?hd.offsetHeight:0;goTo(n.getBoundingClientRect().top+scrollY-off,!reduceM)})});
 
   /* abas do Contato */
