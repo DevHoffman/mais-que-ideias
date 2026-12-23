@@ -71,6 +71,7 @@ Saúde mental e formação de lideranças, conectando o cuidado com as pessoas a
 - **O Humano por Trás do Trabalho**: newsletter no LinkedIn sobre pessoas, liderança e gestão. [Ler](https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/)
 - **Instagram**: [@maisqueideias.oficial](https://www.instagram.com/maisqueideias.oficial/) · [@laisabreda.psi](https://www.instagram.com/laisabreda.psi/)
 - **YouTube**: [@maisqueideias.oficial](https://www.youtube.com/@maisqueideias.oficial)
+- **LinkedIn**: [MAIS QUE IDEIAS](https://www.linkedin.com/company/maisqueideias/) · [Laisa Brêda](https://www.linkedin.com/in/laisabreda/)
 
 <div align="center">
 
@@ -140,7 +141,6 @@ npx vercel deploy --prod --yes --name mais-que-ideias
 - Link da agenda do Google para o alinhamento gratuito
 - Endereços do Spotify dos dois podcasts
 - Vídeo de apresentação do Psicanálise em Grãos
-- LinkedIn da empresa e pessoal
 - Envio dos formulários de contato (hoje só validam e confirmam)
 - Depoimentos e novidades, ocultos até haver conteúdo
 

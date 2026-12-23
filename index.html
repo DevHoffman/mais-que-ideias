@@ -30,8 +30,8 @@
 <meta name="twitter:image" content="https://mais-que-ideias.vercel.app/compartilhar.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://mais-que-ideias.vercel.app/#marca","name":"Mais que Ideias","url":"https://mais-que-ideias.vercel.app/","logo":"https://mais-que-ideias.vercel.app/favicon-512.png","slogan":"Toda transformação começa com pessoas.","founder":{"@id":"https://mais-que-ideias.vercel.app/#laisa"},"sameAs":["https://www.instagram.com/maisqueideias.oficial/"]},
- {"@type":"Person","@id":"https://mais-que-ideias.vercel.app/#laisa","name":"Laisa Brêda","jobTitle":"Psicanalista clínica","image":"https://mais-que-ideias.vercel.app/laisa.jpg","worksFor":{"@id":"https://mais-que-ideias.vercel.app/#marca"},"sameAs":["https://www.instagram.com/laisabreda.psi/"]},
+ {"@type":"Organization","@id":"https://mais-que-ideias.vercel.app/#marca","name":"Mais que Ideias","url":"https://mais-que-ideias.vercel.app/","logo":"https://mais-que-ideias.vercel.app/favicon-512.png","slogan":"Toda transformação começa com pessoas.","founder":{"@id":"https://mais-que-ideias.vercel.app/#laisa"},"sameAs":["https://www.instagram.com/maisqueideias.oficial/","https://www.youtube.com/@maisqueideias.oficial","https://www.linkedin.com/company/maisqueideias/"]},
+ {"@type":"Person","@id":"https://mais-que-ideias.vercel.app/#laisa","name":"Laisa Brêda","jobTitle":"Psicanalista clínica","image":"https://mais-que-ideias.vercel.app/laisa.jpg","worksFor":{"@id":"https://mais-que-ideias.vercel.app/#marca"},"sameAs":["https://www.instagram.com/laisabreda.psi/","https://www.linkedin.com/in/laisabreda/"]},
  {"@type":"ProfessionalService","@id":"https://mais-que-ideias.vercel.app/#servico","name":"Mais que Ideias","url":"https://mais-que-ideias.vercel.app/","image":"https://mais-que-ideias.vercel.app/compartilhar.jpg","description":"Psicanálise clínica on-line e propostas de saúde mental e desenvolvimento humano para empresas.","provider":{"@id":"https://mais-que-ideias.vercel.app/#laisa"},"parentOrganization":{"@id":"https://mais-que-ideias.vercel.app/#marca"},"areaServed":{"@type":"Country","name":"Brasil"},"telephone":"+55 27 99877-7500","availableLanguage":"pt-BR",
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Atendimentos","itemListElement":[
    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Psicanálise clínica on-line","url":"https://mais-que-ideias.vercel.app/para-voce"}},
@@ -471,6 +471,7 @@ h3.big2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
 .ctx-foot p{max-width:56ch;color:var(--ink)}
 .ctx-foot em{color:var(--taupe-d)}
 @media (max-width: 700px){.row{grid-template-columns:1fr;gap:6px}.row.hl{margin-inline:-20px;padding-inline:20px}}
+@media (min-width: 701px) and (max-width: 1220px){.row.hl{margin-inline:-20px;padding-inline:20px}}
 
 /* faixa escura */
 .band{position:relative;background:var(--band);color:#f4efe8;overflow:hidden;isolation:isolate;
@@ -985,6 +986,259 @@ body.modal-open{overflow:hidden}
   .of .hx-video.vid-on .marble{opacity:0;transition:opacity 1.2s ease}
   .of .hx-video.vid-on::after{background:none}
 }
+/* grafismos divisores da marca (BRANDING/02_GRAFISMOS) no topo das seções, desenhados da esquerda para a direita */
+.of .sec::before{top:-14px;height:28px;width:413px;max-width:calc(100% - 40px);background:url(img/divisor-1.png) left center/contain no-repeat;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 2s var(--ease)}
+.of .sec:nth-of-type(3n+2)::before{background-image:url(img/divisor-2.png);width:345px}
+.of .sec:nth-of-type(3n)::before{background-image:url(img/divisor-3.png);width:588px}
+.of .sec.lit::before{clip-path:inset(0 0 0 0)}
+.of .sec::after{display:none}
+@media (prefers-reduced-motion: reduce){.of .sec::before{clip-path:none;transition:none}}
+@media (max-width: 700px){.of .sec::before{height:22px;top:-11px}}
+/* topos das páginas internas: imagem à direita, aparecendo de leve atrás do texto (como pedido), inteira na altura */
+@media (min-width: 861px){
+  .of .ph-img{background-image:none;background-color:#161413}
+  .of .ph-img.ph-light{background-color:#f4f1ec}
+  .of .ph-img::before{display:none}
+  .of .ph-img::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--img) right center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.24) 0,rgba(0,0,0,.24) 36%,#000 62%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,rgba(0,0,0,.24) 0,rgba(0,0,0,.24) 36%,#000 62%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);mask-composite:intersect}
+  .of .page-hero.ph-img .wrap.stack > *{max-width:min(540px,42vw)!important}
+  .of .ph-img[style*="hero-contato"]::after{background-size:auto 82%;background-position:right 60%}
+}
+/* celular e tablet: a imagem é o fundo do topo, com véu translúcido para o texto; topo com no máximo a altura da tela */
+@media (max-width: 860px){
+  .of .ph-img{background-image:none!important;background-color:#161413;min-height:98svh;align-items:flex-start}
+  .of .ph-img.ph-light{background-color:#f4f1ec}
+  .of .ph-img::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--img) 78% center/cover no-repeat}
+  .of .ph-img::before{display:block;z-index:-1;background:linear-gradient(180deg,rgba(22,20,19,.9) 0%,rgba(22,20,19,.8) 55%,rgba(22,20,19,.35) 100%)!important}
+  .of .ph-img.ph-light::before{background:linear-gradient(180deg,rgba(244,241,236,.92) 0%,rgba(244,241,236,.82) 55%,rgba(244,241,236,.3) 100%)!important}
+  .of .ph-img[style*="hero-para-voce"]::after{background-image:url(img/m/hero-para-voce.jpg);background-color:#151515;background-size:auto 58%;background-position:center 100%}
+  .of .ph-img[style*="hero-encontrar-se"]::after{background-image:url(img/m/hero-encontrar-se.jpg);background-position:center}
+  .of .ph-img[style*="hero-liderar-se"]::after{background-image:url(img/m/hero-liderar-se.jpg);background-position:center}
+  .of .ph-img[style*="hero-graos"]::after{background-image:url(img/m/hero-graos.jpg);background-position:center}
+  .of .ph-img[style*="hero-novidades"]::after{background-image:url(img/m/hero-novidades.jpg);background-position:center}
+  /* Empresas, Projetos e Contato: texto em cima e a imagem principal no espaço que sobra embaixo, sem aumentar o topo */
+  .of .ph-img[style*="hero-para-empresas"],.of .ph-img[style*="hero-projetos"],.of .ph-img[style*="hero-contato"]{flex-direction:column;align-items:stretch;justify-content:flex-start;height:98svh;min-height:0;padding-bottom:0!important}
+  .of .ph-img[style*="hero-para-empresas"]::before,.of .ph-img[style*="hero-projetos"]::before,.of .ph-img[style*="hero-contato"]::before{display:none}
+  .of .ph-img[style*="hero-para-empresas"]::after,.of .ph-img[style*="hero-projetos"]::after,.of .ph-img[style*="hero-contato"]::after{position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:120px;margin-top:12px;background-size:contain;background-position:center bottom;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+  .of .ph-img[style*="hero-para-empresas"]::after{background-image:url(img/m/hero-para-empresas.jpg);background-size:cover;background-position:center 60%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 78%,transparent 100%)}
+  .of .ph-img[style*="hero-projetos"]::after{background-image:url(img/m/hero-projetos.jpg)}
+  .of .ph-img[style*="hero-contato"]::after{background-image:url(img/m/hero-contato.jpg)}
+  /* dois botões lado a lado no topo das páginas internas */
+  .of .ph-img .btns{flex-wrap:nowrap;gap:8px}
+  .of .ph-img .btns .btn{flex:1 1 auto;justify-content:center;padding:13px 12px;font-size:.84rem;white-space:nowrap}
+  .of .hx-video::after{display:block;background:linear-gradient(180deg,rgba(247,244,239,.9) 0%,rgba(247,244,239,.8) 55%,rgba(247,244,239,.3) 100%)!important}
+  .of .hero.hx{min-height:calc(98svh - var(--hdr, 76px))!important;height:auto;display:flex;flex-direction:column;justify-content:center}
+}
+/* menu do celular: links grandes numerados com legenda, Contato em destaque, rodapé com WhatsApp e redes, ícone vira X */
+.nav-foot{display:none}
+@media (max-width: 1140px){
+  .of .nav{counter-reset:mi;padding-top:calc(env(safe-area-inset-top, 0px) + 92px)}
+  .of .nav > a:not(.btn){counter-increment:mi;display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;padding:13px 2px;margin:0;font-family:var(--display);font-size:1.3rem;font-weight:600;letter-spacing:-.02em;color:var(--ink)!important;border-bottom:1px solid var(--rule)}
+  .of .nav > a:not(.btn)::before{content:counter(mi,decimal-leading-zero);font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--taupe);align-self:center}
+  .of .nav > a:not(.btn)::after{content:attr(data-sub);display:block;grid-column:2;position:static;height:auto;background:none;transform:none;font-family:var(--serif, 'Lora', serif);font-size:.86rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
+  .of .nav > a[aria-current="page"]:not(.btn){color:var(--taupe-d)!important}
+  body.menu-open .top .nav .btn,.of .nav .btn{display:flex;justify-content:center;width:100%;margin:22px 0 0!important;padding:15px!important;font-size:1rem;background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+  .of .nav-foot{display:flex;flex-direction:column;gap:14px;margin-top:auto;padding-top:22px}
+  .of .nav-foot .nav-wa{display:block;white-space:normal;padding:0;border:0;font-family:var(--display);font-size:.9rem;font-weight:500;color:var(--soft)!important;text-decoration:underline;text-underline-offset:4px}
+  .of .nav-soc{display:flex;gap:22px}
+  .of .nav-soc a{padding:0!important;border:0!important;display:inline-flex}
+  .of .nav-soc img{width:22px;height:22px;opacity:.75}
+  .of .nav-motto{margin:0;font-style:italic;color:var(--muted);font-size:.95rem}
+  body.menu-open .top .menu-btn{color:var(--ink)!important;border-color:var(--sand)!important}
+  body.menu-open .top{position:fixed;top:0;left:0;right:0}
+  body.menu-open .menu-btn svg path{d:path("M5 5l10 10M15 5L5 15")}
+  .of .nav > *{opacity:0;transform:translateY(8px);transition:opacity .4s, transform .5s var(--ease)}
+  body.menu-open.of .nav > *{opacity:1;transform:none}
+  body.menu-open.of .nav > *:nth-child(2){transition-delay:.04s}body.menu-open.of .nav > *:nth-child(3){transition-delay:.08s}body.menu-open.of .nav > *:nth-child(4){transition-delay:.12s}body.menu-open.of .nav > *:nth-child(5){transition-delay:.16s}body.menu-open.of .nav > *:nth-child(6){transition-delay:.2s}body.menu-open.of .nav > *:nth-child(7){transition-delay:.26s}
+}
+@media (prefers-reduced-motion: reduce){.of .nav > *{transition:none!important;opacity:1!important;transform:none!important}}
+/* celular: cabeçalho transparente sobre o topo; ganha cor ao rolar e ao abrir o menu */
+@media (max-width: 860px){
+  .of .view > section:first-child.ph-img:not(.dark-hero){margin-top:calc(-1 * var(--hdr,76px));padding-top:calc(var(--hdr,76px) + clamp(40px,6vw,88px))}
+  .of .top::before{background:transparent;transition:background .35s}
+  .of .top.scrolled::before,body.menu-open.of .top::before{background:var(--bg)}
+  .of .top.scrolled{box-shadow:0 6px 18px -14px rgba(38,36,35,.35)}
+  body.menu-open.of .top{border-bottom-color:transparent;box-shadow:none}
+}
+/* sem o realce azul do toque no celular; foco do teclado continua visível, na cor da marca */
+html{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+.menu-btn:focus-visible,.totop:focus-visible,.hx-next:focus-visible{outline:1.5px solid var(--taupe);outline-offset:3px}
+
+/* ================= OFICIAL 2 (v5, 23/12): só vale com a classe .o2 no body: ajustes do parecer de UI/UX ================= */
+/* botões com um só formato (pílula), igual ao Contato do cabeçalho */
+.o2 .btn{border-radius:999px!important}
+/* home: rótulos numa linha com separador; nota do primeiro encontro */
+.o2 .hx-tags{display:flex;flex-wrap:wrap;gap:6px 28px}
+.o2 .hx-tags span{white-space:nowrap}
+.o2 .hx-btns{align-items:flex-start}
+.o2 .hx-cta{display:flex;flex-direction:column;gap:8px}
+.o2 .hx-note{margin:0;font-size:.8rem;color:var(--muted);text-align:center}
+/* contraste: texto das páginas claras sobre a imagem e nota nos topos escuros */
+.o2 .ph-img.ph-light p:not(.lede):not(.note){color:var(--soft)}
+.o2 .dark-hero .note{color:#a69a91}
+/* Sobre: linhas de circuito discretas atrás do texto */
+.o2 .abx .net{opacity:.08}
+@media (min-width: 861px){
+  /* topos internos: mesma altura e texto sempre preso no alto, à mesma distância do cabeçalho */
+  .o2 .view > section:first-child.ph-img{align-items:flex-start;min-height:98svh;padding-bottom:72px}
+  .o2 .view > section:first-child.ph-img.dark-hero{padding-top:calc(var(--hdr,76px) + 96px)}
+  .o2 .view > section:first-child.ph-img:not(.dark-hero){margin-top:calc(-1 * var(--hdr,76px));padding-top:calc(var(--hdr,76px) + 96px)}
+  .o2 .ph-img .crumb{margin-bottom:-4px}
+  /* coluna de texto mais larga para títulos em até 3 linhas */
+  .o2 .page-hero.ph-img .wrap.stack > *{max-width:min(600px,42vw)!important}
+  .o2 .ph-img h1{max-width:none;font-size:clamp(2.2rem,3.3vw,3rem);line-height:1.06}
+  .o2 .ph-img[style*="hero-para-voce"]::after{background-size:auto 90%!important;background-position:right bottom!important;background-color:#151515}
+  .o2 .abx-copy{margin-top:-33px}
+  .o2 .ph-img[style*="hero-projetos"] h1{font-size:clamp(2rem,2.9vw,2.7rem)}
+  /* imagem mais discreta atrás do texto e nítida só a partir de 2/3 da largura */
+  .o2 .ph-img::after{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 40%,#000 68%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 40%,#000 68%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%)!important}
+  .o2 .view > section:first-child.ph-img:has(.crumb){padding-top:calc(var(--hdr,76px) + 58px)!important}
+  /* Contato: imagem sangrando até a borda, sem caixa */
+  .o2 .ph-img[style*="hero-contato"]{background-color:#222020}
+  .o2 .ph-img[style*="hero-contato"]::after{background-size:auto 58%;background-position:right 62%;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 48%),linear-gradient(180deg,transparent 25%,#000 37%,#000 72%,transparent 85%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(90deg,transparent 18%,#000 48%),linear-gradient(180deg,transparent 25%,#000 37%,#000 72%,transparent 85%)!important;mask-composite:intersect!important}
+  .o2 .ph-img[style*="hero-para-empresas"]::after{background-size:auto 92%;background-position:right bottom}
+}
+@media (max-width: 860px){
+  /* véu forte só onde está o texto; embaixo a imagem aparece */
+  .o2 .ph-img::before{background:linear-gradient(180deg,rgba(22,20,19,.9) 0%,rgba(22,20,19,.9) 50%,rgba(22,20,19,.55) 62%,rgba(22,20,19,.15) 72%,rgba(22,20,19,.15) 100%)!important}
+  .o2 .ph-img.ph-light::before{background:linear-gradient(180deg,rgba(244,241,236,.92) 0%,rgba(244,241,236,.92) 50%,rgba(244,241,236,.55) 62%,rgba(244,241,236,.15) 72%,rgba(244,241,236,.15) 100%)!important}
+  /* títulos em até 4 linhas */
+  .o2 .ph-img h1{font-size:clamp(1.9rem,8.2vw,2.3rem);max-width:none}
+  /* home: rótulos empilhados, botões com a mesma largura, sem o texto "Descubra" disputando com a frase */
+  .o2 .hx-tags{flex-direction:column}
+  .o2 .hx-copy .btns{flex-direction:column;align-items:stretch;max-width:340px}
+  .o2 .hx-cta{align-items:stretch}
+  .o2 .hx-copy .btns .btn{justify-content:center}
+  .o2 .hx-next{display:none}
+  /* Sobre: foto menor para o botão aparecer na primeira tela */
+  .o2 .abx-photo{aspect-ratio:auto;height:34svh;object-position:50% 15%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 70%,transparent 100%)!important}
+  .o2 .abx-in{margin-top:-16px!important}
+  .o2 .abx h1{font-size:clamp(1.9rem,8vw,2.4rem)}
+  .o2 .view > section:first-child.ph-img{padding-top:calc(var(--hdr,76px) + 60px)!important}
+  .o2 .view > section:first-child.ph-img:has(.crumb){padding-top:calc(var(--hdr,76px) + 18px)!important}
+}
+@media (max-width: 860px){
+  /* botões lado a lado quando cabem; se não couberem, o segundo desce */
+  .o2 .ph-img .btns{flex-wrap:wrap}
+  /* Sobre: botões com a mesma largura e a frase final sem encostar neles */
+  .o2 .abx .btns{flex-direction:column;align-items:stretch;gap:10px;max-width:360px}
+  .o2 .abx .btns .btn{justify-content:center}
+  .o2 .abx-motto{position:static!important;margin-top:22px}
+}
+
+/* v5 celular: um padrão só para todas as páginas, com arte 9:16 (img/m916) e o elemento principal nos 40% de baixo */
+@media (max-width: 860px){
+  .o2 .view > section:first-child.ph-img{display:flex!important;flex-direction:row!important;align-items:flex-start!important;height:auto!important;min-height:98svh!important;padding-bottom:40px!important}
+  .o2 .view > section:first-child.ph-img::before{display:block!important}
+  .o2 .view > section:first-child.ph-img::after{content:""!important;position:absolute!important;inset:0!important;height:auto!important;flex:none!important;margin:0!important;min-height:0!important;z-index:-2!important;background-size:cover!important;background-position:center bottom!important;background-color:transparent!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .o2 .ph-img[style*="hero-para-voce"]::after{background-image:url(img/m916/hero-para-voce.jpg)!important}
+  .o2 .ph-img[style*="hero-encontrar-se"]::after{background-image:url(img/m916/hero-encontrar-se.jpg)!important}
+  .o2 .ph-img[style*="hero-para-empresas"]::after{background-image:url(img/m916/hero-para-empresas.jpg)!important}
+  .o2 .ph-img[style*="hero-liderar-se"]::after{background-image:url(img/m916/hero-liderar-se.jpg)!important}
+  .o2 .ph-img[style*="hero-projetos"]::after{background-image:url(img/m916/hero-projetos.jpg)!important}
+  .o2 .ph-img[style*="hero-graos"]::after{background-image:url(img/m916/hero-graos.jpg)!important}
+  .o2 .ph-img[style*="hero-novidades"]::after{background-image:url(img/m916/hero-novidades.jpg)!important}
+  .o2 .ph-img[style*="hero-contato"]::after{background-image:url(img/m916/hero-contato.jpg)!important}
+}
+@media (max-width: 860px){
+  /* Contato: as duas ações numa linha, para a imagem não encostar nelas */
+  .o2 .ph-img[style*="hero-contato"] .btns{flex-direction:column;align-items:stretch;gap:10px}
+  .o2 .ph-img[style*="hero-contato"] .btns .btn{width:100%}
+}
+
+/* acabamento: parágrafos sem palavra sozinha na última linha */
+.o2 .page-hero p,.o2 .hx-copy p,.o2 .abx-copy p{text-wrap:pretty}
+@media (max-width: 860px){
+  .o2 .view > section:first-child.hero.hx{min-height:98svh!important}
+  .o2 .hx-copy .btns{max-width:350px}
+  .o2 .hx-note{text-align:left}
+}
+@media (max-width: 860px){
+  /* Contato: texto longo; a imagem ocupa só o espaço livre abaixo dos botões */
+  .o2 .view > section:first-child.ph-img[style*="hero-contato"]{flex-direction:column!important;align-items:stretch!important;padding-bottom:0!important;height:98svh!important}
+  .o2 .view > section:first-child.ph-img[style*="hero-contato"]::before{display:none!important}
+  .o2 .view > section:first-child.ph-img[style*="hero-contato"]::after{position:relative!important;inset:auto!important;z-index:0!important;flex:1 1 0!important;min-height:110px!important;margin-top:16px!important;background-image:url(img/m/hero-contato.jpg)!important;background-size:contain!important;background-position:center bottom!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(180deg,transparent 0,#000 22%),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important;mask-composite:intersect!important}
+  .o2 .view > section:first-child.ph-img[style*="hero-contato"]{background-color:#1d1b1b!important}
+}
+@media (max-width: 860px){.o2 .ph-img[style*="hero-metodos"]::after{background-image:url(img/m916/hero-metodos.jpg)!important}}
+
+/* Oficial (versão anterior): esconde o que só existe na Oficial 2 */
+.of:not(.o2) .v5-only,.of:not(.o2) .hx-note{display:none!important}
+.of:not(.o2) .hx-cta{display:contents}
+.of:not(.o2) .hx-tags span{display:block}
+.of:not(.o2) .ph-img[style*="hero-metodos"]{--img:url(img/hero-encontrar-se.jpg)!important}
+@media (max-width: 860px){.of:not(.o2) .ph-img[style*="hero-metodos"]::after{background-image:url(img/m/hero-encontrar-se.jpg)}}
+/* Oficial 2: vídeo no topo inteiro da home, a ~24% atrás do texto e nítido à direita */
+@media (min-width: 861px){
+  .o2 .hx-video video{left:0!important;right:0!important;width:100%!important;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.24) 0,rgba(0,0,0,.24) 34%,#000 62%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.24) 0,rgba(0,0,0,.24) 34%,#000 62%)!important}
+  .o2 .hx-video.vid-on{background:#f4f1ec}
+}
+/* Oficial 2 no computador: cabeçalho transparente sobre o topo de todas as páginas; ganha cor ao sair do topo */
+@media (min-width: 861px){
+  .o2 .top::before{background:transparent;transition:background .35s}
+  .o2 .top.scrolled::before{background:var(--bg)}
+  .o2 .top.scrolled{box-shadow:0 6px 18px -14px rgba(38,36,35,.35)}
+}
+/* Oficial 2: topo da home só com o vídeo e o "Descubra" centralizado (título continua para leitores de tela e Google) */
+.o2 .hx-copy{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.o2 .hx-motto{display:none!important}
+.o2 .hx-video video{-webkit-mask-image:none!important;mask-image:none!important}
+.o2 .hx-video::after{display:none!important}
+.o2 .hx-next{display:flex!important;left:50%!important;right:auto!important;transform:translateX(-50%)}
+.o2 .hx-next span{display:block!important}
+@media (max-width: 860px){
+  .o2 .hx-video{top:0!important;height:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .o2 .hx-in{padding-bottom:0!important}
+}
+/* leitura do menu e do "Descubra" sobre o vídeo: véu claro só no alto e embaixo */
+.o2 .hero.hx::after{display:block!important;content:"";position:absolute;inset:0;height:auto!important;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(247,244,239,0) calc(100% - 110px),rgba(247,244,239,.45) 100%)}
+.o2 .hx-next{z-index:3}
+.o2 .hx-next{bottom:14px!important;padding-bottom:0!important}
+.o2 .soc-float{display:none!important}
+/* botão de som do vídeo da home (Oficial 2): começa sem som */
+.hx-sound{display:none}
+.o2 .hx-sound{display:inline-flex;position:absolute;right:max(24px, calc((100vw - 1160px)/2));bottom:20px;z-index:3;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;background:rgba(247,244,239,.72);border:1px solid rgba(38,36,35,.22);color:var(--ink);cursor:pointer;transition:background .25s, transform .25s var(--ease)}
+.o2 .hx-sound:hover{background:rgba(247,244,239,.95);transform:scale(1.05)}
+.o2 .hx-sound:focus-visible{outline:1.5px solid var(--taupe);outline-offset:3px}
+.o2 .hx-sound .ic-on{display:none}
+.o2 .hx-sound[aria-pressed="true"] .ic-on{display:block}
+.o2 .hx-sound[aria-pressed="true"] .ic-off{display:none}
+@media (max-width: 860px){.o2 .hx-sound{right:16px;bottom:16px;width:42px;height:42px}}
+/* botão de som no padrão da referência: círculo vazado e fino, no canto direito da tela, alinhado à altura do "Descubra" */
+.o2 .hx-sound{right:32px!important;bottom:77px!important;width:42px!important;height:42px!important;background:transparent!important;border:1px solid rgba(38,36,35,.55)!important;color:var(--ink)}
+.o2 .hx-sound svg{width:17px;height:17px}
+.o2 .hx-sound:hover{background:rgba(247,244,239,.35)!important;transform:none!important}
+@media (max-width: 860px){.o2 .hx-sound{right:16px!important;bottom:77px!important}}
+/* botão de som idêntico ao da referência: círculo com contorno branco fino, fundo escuro translúcido e ícone branco de traço fino */
+.o2 .hx-sound{right:28px!important;width:44px!important;height:44px!important;background:rgba(28,26,25,.42)!important;border:1.5px solid rgba(255,255,255,.92)!important;color:#fff!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.o2 .hx-sound svg{width:22px!important;height:22px!important}
+.o2 .hx-sound:hover{background:rgba(28,26,25,.6)!important}
+/* alinhado à margem direita do conteúdo (mesma borda do botão Contato do menu), como na referência */
+.o2 .hx-sound{right:max(20px, calc((100% - 1160px) / 2))!important}
+.o2 .hx-sound svg{transform:translateX(.6px)}
+/* canto inferior direito, com a mesma margem à direita e embaixo */
+.o2 .hx-sound{right:32px!important;bottom:32px!important}
+@media (max-width: 860px){.o2 .hx-sound{right:16px!important;bottom:16px!important}}
+/* Oficial 2: topo de todas as páginas com exatamente a altura da tela (100vh), no computador e no celular */
+.o2 .view > section:first-child.ph-img{min-height:100vh!important;min-height:100svh!important}
+.o2 .view > section:first-child.hero.hx{min-height:100vh!important;min-height:100svh!important}
+@media (max-width: 860px){.o2 .view > section:first-child.ph-img[style*="hero-contato"]{height:100svh!important}}
+@media (max-width: 860px){
+  .o2 .view > section:first-child.abx{min-height:100svh!important}
+  .o2 .abx-photo{height:36svh!important;object-position:50% 12%!important}
+  .o2 .abx-copy{gap:14px!important}
+  .o2 .abx-copy h1{font-size:clamp(1.8rem,7.4vw,2.2rem)!important}
+  .o2 .abx-motto{display:none!important}
+  .o2 .abx-in{padding-bottom:32px!important}
+}
+/* topo encurtado na altura do grafismo divisor, para ele aparecer inteiro na primeira tela */
+.o2 .view > section:first-child.ph-img,.o2 .view > section:first-child.hero.hx,.o2 .view > section:first-child.abx{min-height:calc(100vh - 20px)!important;min-height:calc(100svh - 20px)!important}
+@media (max-width: 860px){
+  .o2 .view > section:first-child.ph-img,.o2 .view > section:first-child.hero.hx,.o2 .view > section:first-child.abx{min-height:calc(100svh - 17px)!important}
+  .o2 .view > section:first-child.ph-img[style*="hero-contato"]{height:calc(100svh - 17px)!important}
+}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -998,7 +1252,7 @@ body.modal-open{overflow:hidden}
 }
 </style>
 </head>
-<body>
+<body class="fut fx of o2">
 
 <div class="pre" id="pre" aria-hidden="true"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
 <g>
@@ -1116,12 +1370,13 @@ body.modal-open{overflow:hidden}
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="Principal" data-lenis-prevent>
-      <a href="#para-voce" data-group="para-voce encontrar-se">Para você</a>
-      <a href="#para-empresas" data-group="para-empresas liderar-se">Para empresas</a>
-      <a href="#metodos">Métodos</a>
-      <a href="#projetos" data-group="projetos graos novidades">Projetos</a>
-      <a href="#sobre">Sobre</a>
+      <a href="#para-voce" data-group="para-voce encontrar-se" data-sub="Psicanálise on-line">Para você</a>
+      <a href="#para-empresas" data-group="para-empresas liderar-se" data-sub="Saúde mental e liderança">Para empresas</a>
+      <a href="#metodos" data-sub="ENCONTRAR-se e LIDERAR-se">Métodos</a>
+      <a href="#projetos" data-group="projetos graos novidades" data-sub="Conteúdos e Psicanálise em Grãos">Projetos</a>
+      <a href="#sobre" data-sub="Laisa Brêda">Sobre</a>
       <a class="btn" href="#contato" data-group="contato">Contato</a>
+      <div class="nav-foot"><a class="nav-wa" href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">Falar no WhatsApp · (27) 99877-7500</a><div class="nav-soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/ic/instagram-preto.png" alt="" width="20" height="20"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/ic/youtube-preto.png" alt="" width="20" height="20"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/ic/linkedin-preto.png" alt="" width="20" height="20"></a></div><p class="nav-motto">Toda transformação começa com pessoas.</p></div>
     </nav>
   </div>
 </header>
@@ -1131,7 +1386,7 @@ body.modal-open{overflow:hidden}
 <!-- ===================== HOME ===================== -->
 <div class="view" data-view="inicio">
   <section class="hero hx">
-    <div class="hx-video" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/topo-capa.jpg" data-src="img/topo.mp4"></video></div>
+    <div class="hx-video" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="img/topo-capa.jpg" data-src="img/topo.mp4" data-src-m="img/topo-m.mp4" data-poster-m="img/topo-capa-m.jpg"></video></div>
     <div class="hx-art" aria-hidden="true"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
 <g>
 <path class="trilha" pathLength="1" fill="none" stroke="#70625d" stroke-width="7.26" stroke-linecap="round" stroke-linejoin="round" d="M21.5 212.6C21.5 203.9 25.1 193.7 31.8 187.8C35.1 185 39.1 183 42.8 180.8C38.9 174.8 35 169.2 33.5 162.1C30 146.3 36.4 129.9 49.4 120.3C54.4 116.6 60.3 114.8 66 112.7C66.9 106.1 67.9 99.6 70.6 93.5C76.5 80.3 87.7 70 101.2 64.9C104.6 63.6 108.2 62.4 111.9 61.9C115.7 61.5 119.3 61.9 123 62.2C124.7 58.1 126.1 53.9 128.3 50.2C129.9 47.5 132.5 45.1 134.9 43.3C147.7 33.2 172.5 33.6 178.1 51.7C179.9 57.5 179.4 63.8 179.4 69.8C179.4 78.2 179.5 86.6 179.5 95C179.5 121.7 179.4 148.4 179.4 175.1"/>
@@ -1181,15 +1436,16 @@ body.modal-open{overflow:hidden}
     <div class="wrap hx-in">
       <div class="hx-copy">
         <h1 class="hx-title">Dois caminhos, <br>um propósito: <br><strong>PESSOAS.</strong></h1>
-        <p class="hx-tags">Escuta psicanalítica<br>Desenvolvimento humano<br>Saúde mental e liderança</p>
-        <div class="btns">
-          <a class="btn" href="#para-voce">Atendimento individual</a>
+        <p class="hx-tags"><span>Escuta psicanalítica</span><span>Desenvolvimento humano</span><span>Saúde mental e liderança</span></p>
+        <div class="btns hx-btns">
+          <div class="hx-cta"><a class="btn" href="#para-voce">Atendimento individual</a><p class="note hx-note">Primeiro encontro gratuito, on-line.</p></div>
           <a class="btn ghost" href="#para-empresas">Soluções para empresas</a>
         </div>
       </div>
       <p class="hx-motto">Toda transformação começa com pessoas.</p>
     </div>
     <button class="hx-next" type="button" aria-label="Ver o próximo bloco"><span>Descubra</span><i aria-hidden="true"></i></button>
+    <button class="hx-sound" type="button" aria-pressed="false" aria-label="Ativar o som do vídeo"><svg class="ic-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5h3l5-4.2v13.4l-5-4.2h-3z"/><path d="m15.6 10.6 2.8 2.8M18.4 10.6l-2.8 2.8"/></svg><svg class="ic-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5h3l5-4.2v13.4l-5-4.2h-3z"/><path d="M15.4 9.6a3.4 3.4 0 0 1 0 4.8M17.6 7.6a6.2 6.2 0 0 1 0 8.8"/></svg></button>
   </section>
 
   <section class="sec">
@@ -1941,11 +2197,12 @@ body.modal-open{overflow:hidden}
 
 <!-- ===================== MÉTODOS ===================== -->
 <div class="view" data-view="metodos" hidden>
-  <section class="page-hero ph-img ph-light" style="--img:url(img/hero-encontrar-se.jpg)">
+  <section class="page-hero ph-img ph-light" style="--img:url(img/hero-metodos.jpg)">
     <div class="wrap stack">
       <span class="eyebrow">Métodos</span>
       <h1>Dois métodos, uma mesma escuta.</h1>
       <p class="lede">O ENCONTRAR-se orienta o atendimento individual. O LIDERAR-se, o desenvolvimento de lideranças.</p>
+      <div class="btns v5-only"><a class="btn" href="#encontrar-se">ENCONTRAR-se</a><a class="btn ghost" href="#liderar-se">LIDERAR-se</a></div>
     </div>
   </section>
   <section class="sec">
@@ -2152,6 +2409,7 @@ body.modal-open{overflow:hidden}
       <span class="eyebrow">Projetos</span>
       <h1>Ideias que se transformam em histórias, experiências e conexões.</h1>
       <p class="lede">Toda transformação começa com uma inquietação, uma pergunta ou uma nova maneira de olhar para aquilo que nos cerca.</p>
+      <div class="btns v5-only"><a class="btn light" href="#graos">Psicanálise em Grãos</a></div>
     </div>
   </section>
 
@@ -2489,7 +2747,7 @@ body.modal-open{overflow:hidden}
         <div class="move rise"><span class="n">02</span><h3>Dois olhares, uma escuta.</h3><p>Psicanálise, neurociência, comunicação e gestão integradas para compreender diferentes dimensões da experiência humana, sem perder de vista a singularidade de cada pessoa.</p></div>
         <div class="move rise"><span class="n">03</span><h3>Formação multidisciplinar</h3><p>Uma trajetória de formação acadêmica e clínica que conecta conhecimentos sobre comunicação, gestão, comportamento humano, saúde mental e relações interpessoais.</p></div>
       </div>
-      <p style="margin-top:32px"><a class="btn ghost" href="https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/" target="_blank" rel="noopener"><img class="bi" src="img/ic/linkedin-preto.png" alt="" width="20" height="20"> Conheça a trajetória</a></p>
+      <p style="margin-top:32px"><a class="btn ghost" href="https://www.linkedin.com/in/laisabreda/" target="_blank" rel="noopener"><img class="bi" src="img/ic/linkedin-preto.png" alt="" width="20" height="20"> Conheça a trajetória</a></p>
     </div>
   </section>
 
@@ -2577,8 +2835,8 @@ body.modal-open{overflow:hidden}
     <div class="wrap">
       <div class="head rise"><span class="eyebrow">A conversa continua por lá</span><h2>Acompanhe por onde preferir.</h2></div>
       <div class="paths2">
-        <div class="path2 rise"><span class="eyebrow">MAIS QUE IDEIAS</span><p>Acompanhe nossas iniciativas, projetos e reflexões sobre desenvolvimento humano, saúde mental no trabalho, gestão de pessoas e liderança.</p><div class="soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener"><img src="img/ic/youtube-preto.png" alt="" width="24" height="24">YouTube</a></div></div>
-        <div class="path2 rise"><span class="eyebrow">Laisa Brêda</span><p>Acompanhe meus conteúdos sobre psicanálise, neurociência e desenvolvimento humano, refletindo sobre emoções, relações e histórias de vida.</p><div class="soc"><a href="https://www.instagram.com/laisabreda.psi/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">Newsletter no LinkedIn</a></div></div>
+        <div class="path2 rise"><span class="eyebrow">MAIS QUE IDEIAS</span><p>Acompanhe nossas iniciativas, projetos e reflexões sobre desenvolvimento humano, saúde mental no trabalho, gestão de pessoas e liderança.</p><div class="soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener"><img src="img/ic/youtube-preto.png" alt="" width="24" height="24">YouTube</a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">LinkedIn</a></div></div>
+        <div class="path2 rise"><span class="eyebrow">Laisa Brêda</span><p>Acompanhe meus conteúdos sobre psicanálise, neurociência e desenvolvimento humano, refletindo sobre emoções, relações e histórias de vida.</p><div class="soc"><a href="https://www.instagram.com/laisabreda.psi/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.linkedin.com/in/laisabreda/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">LinkedIn</a><a href="https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">Newsletter no LinkedIn</a></div></div>
       </div>
     </div>
   </section>
@@ -2647,6 +2905,7 @@ body.modal-open{overflow:hidden}
       <h1>Toda conexão começa com uma conversa.</h1>
       <p class="lede">Se você busca um espaço de escuta individual, deseja conhecer nossas soluções corporativas ou quer conversar sobre projetos e parcerias, este é o espaço para iniciar essa conexão.</p>
       <p>Escolha o caminho que faz sentido para você e vamos conversar.</p>
+      <div class="btns v5-only"><a class="btn light" href="#contato-voce">Agendar Sessão de Conexão</a><a class="btn line-light" href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg> Falar no WhatsApp</a></div>
     </div>
   </section>
 
@@ -2757,8 +3016,8 @@ body.modal-open{overflow:hidden}
     <div class="wrap cols2">
       <div class="stack rise"><span class="eyebrow">Acompanhe</span><h2>Enquanto isso, continue por aqui.</h2><p>Reflexões, histórias, conhecimento e novas perspectivas sobre o humano. Conteúdo novo toda semana, em vídeo, áudio e texto. Escolha como deseja acompanhar.</p><div class="btns"><a class="btn ghost" href="#projetos">Conhecer os projetos <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
       <div class="stack rise">
-        <div class="soc"><b>MAIS QUE IDEIAS</b><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener"><img src="img/ic/youtube-preto.png" alt="" width="24" height="24">YouTube</a></div>
-        <div class="soc"><b>Laisa Brêda</b><a href="https://www.instagram.com/laisabreda.psi/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">O Humano por Trás do Trabalho</a></div>
+        <div class="soc"><b>MAIS QUE IDEIAS</b><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener"><img src="img/ic/youtube-preto.png" alt="" width="24" height="24">YouTube</a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">LinkedIn</a></div>
+        <div class="soc"><b>Laisa Brêda</b><a href="https://www.instagram.com/laisabreda.psi/" target="_blank" rel="noopener"><img src="img/ic/instagram-preto.png" alt="" width="24" height="24">Instagram</a><a href="https://www.linkedin.com/in/laisabreda/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">LinkedIn</a><a href="https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/" target="_blank" rel="noopener"><img src="img/ic/linkedin-preto.png" alt="" width="24" height="24">O Humano por Trás do Trabalho</a></div>
       </div>
     </div>
   </section>
@@ -2868,20 +3127,20 @@ body.modal-open{overflow:hidden}
 </svg></a><p class="foot-motto">Toda transformação começa com pessoas.</p><p style="font-size:.86rem">Psicanálise on-line, desenvolvimento humano, saúde mental e liderança.</p></div>
       <div><h4>Caminhos</h4><a href="#para-voce">Para você</a><a href="#encontrar-se">Método ENCONTRAR-se</a><a href="#para-empresas">Para empresas</a><a href="#liderar-se">Programa LIDERAR-se</a></div>
       <div><h4>Reflexões</h4><a href="#projetos">Projetos</a><a href="#graos">Psicanálise em Grãos</a><a href="#novidades">Novidades</a><a href="#sobre">Sobre</a></div>
-      <div><h4>Conexões</h4><a href="#contato">Contato</a><a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">WhatsApp (27) 99877-7500</a><span class="foot-mail">contato@maisqueideias.com</span><div class="foot-soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/ic/instagram-branco.png" alt="" width="24" height="24"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/ic/youtube-branco.png" alt="" width="24" height="24"></a><a href="https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/ic/linkedin-branco.png" alt="" width="24" height="24"></a></div></div>
+      <div><h4>Conexões</h4><a href="#contato">Contato</a><a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">WhatsApp (27) 99877-7500</a><span class="foot-mail">contato@maisqueideias.com</span><div class="foot-soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/ic/instagram-branco.png" alt="" width="24" height="24"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/ic/youtube-branco.png" alt="" width="24" height="24"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn da MAIS QUE IDEIAS"><img src="img/ic/linkedin-branco.png" alt="" width="24" height="24"></a></div></div>
     </div>
     <p class="urgencia">Nós não atendemos situações de urgência. Se você estiver em sofrimento intenso, ligue <b>188</b> (CVV, gratuito, 24 horas) ou procure o serviço de saúde mais próximo. Em caso de emergência médica, ligue <b>192</b> (SAMU).</p>
     <div class="legal-line"><span>© <span id="ano">2026</span> MAIS QUE IDEIAS®. Todos os direitos reservados. · <a href="#privacidade">Privacidade e cookies</a></span><span>Laisa Brêda · Psicanalista</span></div>
   </div>
 </footer>
 
-<nav class="soc-float" aria-label="Redes sociais"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram da MAIS QUE IDEIAS"><img src="img/ic/instagram-preto.png" alt="" width="18" height="18"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube da MAIS QUE IDEIAS"><img src="img/ic/youtube-preto.png" alt="" width="18" height="18"></a><a href="https://www.linkedin.com/newsletters/o-humano-por-tr%C3%A1s-do-trabalho-7530695615081504769/" target="_blank" rel="noopener" aria-label="Newsletter no LinkedIn"><img src="img/ic/linkedin-preto.png" alt="" width="18" height="18"></a></nav>
+<nav class="soc-float" aria-label="Redes sociais"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram da MAIS QUE IDEIAS"><img src="img/ic/instagram-preto.png" alt="" width="18" height="18"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube da MAIS QUE IDEIAS"><img src="img/ic/youtube-preto.png" alt="" width="18" height="18"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn da MAIS QUE IDEIAS"><img src="img/ic/linkedin-preto.png" alt="" width="18" height="18"></a></nav>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <div class="switch" role="group" aria-label="Estilo do site">
-  <button type="button" data-model="moderno" aria-pressed="true">Moderno</button>
   <button type="button" data-model="futurista" aria-pressed="false">Futurista</button>
-  <button type="button" data-model="oficial" aria-pressed="false">Oficial</button>
+  <button type="button" data-model="oficial" aria-pressed="false">Versão 1</button>
+  <button type="button" data-model="oficial2" aria-pressed="true">Versão 2</button>
 </div>
 
 <script>
@@ -2904,9 +3163,10 @@ body.modal-open{overflow:hidden}
   var btns=[].slice.call(document.querySelectorAll('[data-model]'));
   function setModel(m){
     root.classList.add('fut');
-    root.classList.toggle('fx',m==='futurista'||m==='oficial');
-    root.classList.toggle('of',m==='oficial');
-    var hv=document.querySelector('.hx-video video');if(hv&&m==='oficial'&&!reduceM&&!hv.getAttribute('src')&&hv.dataset.src){hv.addEventListener('playing',function(){hv.parentNode.classList.add('vid-on')},{once:true});hv.src=hv.dataset.src;var pp=hv.play();if(pp&&pp.catch)pp.catch(function(){})}
+    root.classList.toggle('fx',m==='futurista'||m==='oficial'||m==='oficial2');
+    root.classList.toggle('of',m==='oficial'||m==='oficial2');
+    root.classList.toggle('o2',m==='oficial2');
+    var hv=document.querySelector('.hx-video video');if(hv&&(m==='oficial'||m==='oficial2')&&!reduceM&&!hv.getAttribute('src')&&hv.dataset.src){hv.addEventListener('playing',function(){hv.parentNode.classList.add('vid-on')},{once:true});var mq=matchMedia('(max-width: 860px)').matches&&hv.dataset.srcM;hv.poster=mq?hv.dataset.posterM:hv.dataset.poster;hv.src=mq?hv.dataset.srcM:hv.dataset.src;var pp=hv.play();if(pp&&pp.catch)pp.catch(function(){})}
     if(m!=='moderno'&&window.fxTick)window.fxTick();
     if(m!=='moderno'&&window.fxStart)window.fxStart();
     if(m==='moderno'&&window.fxClear)window.fxClear();
@@ -2978,9 +3238,10 @@ body.modal-open{overflow:hidden}
   function hdr(){document.documentElement.style.setProperty('--hdr',document.getElementById('top').offsetHeight+'px')}
   hdr();addEventListener('resize',hdr);
   var top=document.getElementById('top'), tt=document.getElementById('totop'), sf=document.querySelector('.soc-float');
-  function onScroll(){var y=scrollY;var f=curView&&curView.firstElementChild,dark=f&&f.classList.contains('dark-hero');top.classList.toggle('over',!!dark&&y<f.offsetHeight-top.offsetHeight-10);top.classList.toggle('scrolled',y>8&&!top.classList.contains('over'));tt.classList.toggle('on',y>innerHeight*1.2);if(sf){var ft=document.querySelector('footer');sf.classList.toggle('on',y>innerHeight*.6&&(!ft||y+innerHeight<ft.getBoundingClientRect().top+y+40))}}
+  function onScroll(){var y=scrollY;var f=curView&&curView.firstElementChild,dark=f&&f.classList.contains('dark-hero');var mob=innerWidth<=860;top.classList.toggle('over',!!dark&&(mob?y<8:y<f.offsetHeight-top.offsetHeight-10));var o2d=root.classList.contains('o2')&&!mob&&f;top.classList.toggle('scrolled',o2d?y>=f.offsetHeight-top.offsetHeight-10:(y>8&&!top.classList.contains('over')));tt.classList.toggle('on',y>innerHeight*1.2);if(sf){var ft=document.querySelector('footer');sf.classList.toggle('on',y>innerHeight*.6&&(!ft||y+innerHeight<ft.getBoundingClientRect().top+y+40))}}
   var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
   tt.addEventListener('click',function(){goTo(0,!reduceM)});
+  document.querySelectorAll('.hx-sound').forEach(function(b){var v=b.closest('.hero').querySelector('.hx-video video');if(!v)return;v.muted=true;b.addEventListener('click',function(){v.muted=!v.muted;var on=!v.muted;if(on&&v.paused){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Desativar o som do vídeo':'Ativar o som do vídeo')})});
   document.querySelectorAll('.hx-next').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('.hero'),n=h&&h.nextElementSibling;if(!n)return;var hd=document.querySelector('.hdr,header'),off=hd&&getComputedStyle(hd).position!=='static'?hd.offsetHeight:0;goTo(n.getBoundingClientRect().top+scrollY-off,!reduceM)})});
 
   /* abas do Contato */
@@ -3151,7 +3412,7 @@ body.modal-open{overflow:hidden}
   })();
 
   var saved=store('mqi-modelo2');
-  setModel(['futurista','oficial'].indexOf(saved)>-1?saved:'moderno');
+  setModel(['futurista','oficial'].indexOf(saved)>-1?saved:'oficial2');
   route(); onScroll();
 })();
 </script>
