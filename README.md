@@ -139,7 +139,7 @@ npx vercel deploy --prod --yes --name mais-que-ideias
 ### Pendências de conteúdo
 
 - Link da agenda do Google para o alinhamento gratuito
-- Endereços do Spotify dos dois podcasts
+- Endereço do Spotify do Entre Histórias (o do Psicanálise em Grãos já está no site)
 - Vídeo de apresentação do Psicanálise em Grãos
 - Envio dos formulários de contato (hoje só validam e confirmam)
 - Depoimentos e novidades, ocultos até haver conteúdo

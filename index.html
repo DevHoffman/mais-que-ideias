@@ -1292,6 +1292,223 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 @media (prefers-reduced-motion:reduce){.hx-cap{transition:none}}
 .cap-off .hx-cap{display:none!important}
 
+/* ===== REFERÊNCIAS DO PPT (28/12): só na Versão 2 ===== */
+/* Reflexões: carrossel em coverflow (slide 4) */
+.cflow{display:none}
+.o2 .cf-head{text-align:center;margin-inline:auto;max-width:880px}
+.o2 .cf-head .lede{margin-inline:auto}
+.o2 .cf-btn{margin:24px 0 0}
+.o2 .cflow{display:block;position:relative;margin-top:clamp(30px,4vw,52px);overflow-x:clip}
+.o2 .cf-track{position:relative;height:clamp(240px,36vw,480px)}
+.o2 .cf-card{position:absolute;top:50%;left:50%;width:min(50%,640px);aspect-ratio:4/3;overflow:hidden;display:block;color:#fff;text-decoration:none;
+  transform:translate(calc(-50% + var(--x,0%)),-50%) scale(var(--s,1));opacity:var(--o,1);z-index:var(--z,1);
+  transition:transform .75s var(--ease),opacity .55s ease,filter .55s ease}
+.o2 .cf-card[data-pos="0"]{--x:0%;--s:1;--o:1;--z:3}
+.o2 .cf-card[data-pos="1"]{--x:92%;--s:.72;--o:.7;--z:2;filter:saturate(.85)}
+.o2 .cf-card[data-pos="-1"]{--x:-92%;--s:.72;--o:.7;--z:2;filter:saturate(.85)}
+.o2 .cf-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.o2 .cf-card[data-pos="0"]:hover img{transform:scale(1.03)}
+.o2 .cf-cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,2.2vw,28px);background:linear-gradient(180deg,transparent,rgba(24,21,19,.66));display:flex;flex-direction:column;gap:6px;text-align:left}
+.o2 .cf-cap b{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,1.7vw,1.45rem);letter-spacing:-.02em}
+.o2 .cf-cap span{font-size:.92rem;line-height:1.45;opacity:.92;max-width:44ch}
+.o2 .cf-card:not([data-pos="0"]) .cf-cap span{display:none}
+.o2 .cf-bar{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:22px}
+.o2 .cf-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--sand);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.o2 .cf-bar button:hover{border-color:var(--ink);background:rgba(38,36,35,.04)}
+.o2 .cf-count{font-family:var(--display);font-size:.86rem;color:var(--soft);min-width:3ch;text-align:center}
+.o2 .cf-count b{color:var(--ink);font-weight:600}
+@media (max-width:760px){
+  .o2 .cf-track{height:clamp(200px,62vw,420px)}
+  .o2 .cf-card{width:80%}
+  .o2 .cf-card[data-pos="1"]{--x:86%}
+  .o2 .cf-card[data-pos="-1"]{--x:-86%}
+}
+@media (prefers-reduced-motion:reduce){.o2 .cf-card,.o2 .cf-card img{transition:none}}
+
+/* Grãos: etapas no carrossel do slide 16 */
+.o2 .rcar-g .rcar-main{aspect-ratio:4/4.2}
+.o2 .rcar-g .rcar-title{font-size:clamp(1.7rem,2.7vw,2.5rem)}
+.o2 .rcar-g .rcar-text{max-width:46ch}
+.o2 .rcar-g .rcar-text p{margin:0 0 12px;font-size:1rem;line-height:1.6;color:var(--soft)}
+.o2 .rcar-g .rcar-text em{color:var(--ink)}
+.o2 .rcar-g .rcar-nav{align-items:center}
+.o2 .rcar-of{margin-left:6px;font-family:var(--display);font-size:.86rem;color:var(--soft)}
+.o2 .rcar-g .rcar-text{transition:opacity .32s ease}
+.o2 .rcar-g.swap .rcar-text,.o2 .rcar-g.swap .rcar-tag{opacity:0}
+.o2 .rcar-tag{transition:opacity .32s ease}
+
+/* Quem lidera: números em grade 2x2 (slide 2) */
+.o2 .lider .stats{grid-template-columns:1fr 1fr;margin:30px 0 14px;max-width:520px}
+.o2 .lider .stats div{padding:22px 26px 22px 0}
+.o2 .lider .stats div:nth-child(2n){padding:22px 0 22px 26px}
+.o2 .lider .stats div::before{display:none}
+.o2 .lider .stats div:nth-child(2n)::before{display:block;content:"";position:absolute;left:0;top:50%;height:64%;width:1px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}
+.o2 .lider .stats div:nth-child(-n+2)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--sand) 20%,var(--sand) 80%,transparent)}
+.o2 .lider .stats div:nth-child(1)::after{left:0;right:26px;background:linear-gradient(90deg,var(--sand) 0%,var(--sand) 70%,transparent)}
+.o2 .lider .stats div:nth-child(2)::after{left:26px;right:0;background:linear-gradient(90deg,var(--sand) 0%,var(--sand) 30%,transparent)}
+.o2 .lider .stats b{font-size:clamp(1.9rem,3vw,2.7rem)}
+.o2 .lider .stats span{font-size:.86rem;max-width:22ch}
+@media (max-width:560px){.o2 .lider .stats div{padding:18px 14px 18px 0}.o2 .lider .stats div:nth-child(2n){padding:18px 0 18px 14px}.o2 .lider .stats div:nth-child(1)::after{right:14px}.o2 .lider .stats div:nth-child(2)::after{left:14px}.o2 .lider .stats div:nth-child(3){padding-left:0}}
+
+/* Como começar: duas metades (slide 6) */
+.half-img{display:none}
+.o2 .start2:has(>.half){gap:0;margin-inline:calc(50% - 50vw);width:100vw;margin-top:8px}
+.o2 .start2>.half{border-top:0;padding:clamp(34px,5vw,64px) clamp(20px,5vw,72px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.o2 .start2>.h-voce{background:#2b2725}
+.o2 .start2>.h-emp{background:#1a1715}
+.o2 .half-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.o2 .half-body{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+@media (max-width:1100px){.o2 .start2>.half{grid-template-columns:1fr}}
+@media (max-width:760px){.o2 .start2:has(>.half){grid-template-columns:1fr}}
+
+/* Os movimentos: sanfona + vídeo do labirinto (slide 9) */
+.mv2{display:none}
+.o2 .mv2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:8px}
+.o2 .mv2-i{position:relative}
+.o2 .mv2-i+.mv2-i{margin-top:6px}
+.o2 .mv2-i summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-family:var(--display);font-size:clamp(1.25rem,2vw,1.6rem);font-weight:600;letter-spacing:-.02em;color:#fff}
+.o2 .mv2-i summary::-webkit-details-marker{display:none}
+.o2 .mv2-i summary::after{content:"";position:absolute;left:0;right:0;top:calc(20px + 1.6em + 20px);height:1px;background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.4) 70%,transparent)}
+.o2 .mv2-i summary i{position:relative;width:16px;height:16px;flex:0 0 auto}
+.o2 .mv2-i summary i::before,.o2 .mv2-i summary i::after{content:"";position:absolute;left:0;top:50%;width:16px;height:1.5px;background:#fff;transition:transform .3s var(--ease)}
+.o2 .mv2-i summary i::after{transform:rotate(90deg)}
+.o2 .mv2-i[open] summary i::after{transform:rotate(0)}
+.o2 .mv2-i p{margin:18px 0 10px;color:#d5ccc3;line-height:1.65;max-width:52ch}
+.o2 .mv2-i p b{color:#fff}
+.o2 .mv2-video{overflow:hidden;aspect-ratio:4/4.4}
+.o2 .mv2-video video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.o2 .mv2{grid-template-columns:1fr}.o2 .mv2-video{aspect-ratio:16/11}}
+
+/* Empresas: citação (slide 11) e número grande (slide 12) */
+.o2 .lead2.small .quote{font-family:var(--serif,Georgia,serif);font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.25;font-weight:400;letter-spacing:-.01em;color:var(--ink);border:0;padding:0;margin:14px 0 8px;position:relative;font-style:normal}
+.o2 .lead2.small .quote::before{content:"\201C";display:block;font-size:3.2rem;line-height:.8;color:#b08a5a;margin-bottom:10px}
+.o2 .lead2.small .quote cite{display:flex;flex-direction:column;gap:2px;margin-top:18px;font-style:normal}
+.o2 .lead2.small .quote cite b{font-family:var(--display);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.o2 .lead2.small .quote cite span{font-family:var(--display);font-size:.78rem;color:var(--soft)}
+.o2 .cen-big{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,64px);align-items:end}
+.o2 .cen-big b{order:2;font-size:clamp(3.2rem,7.5vw,6.4rem);line-height:.95;letter-spacing:-.04em}
+.o2 .cen-big p{order:1;max-width:46ch}
+@media (max-width:700px){.o2 .cen-big{grid-template-columns:1fr}.o2 .cen-big b{order:0}}
+
+/* Faixas de chamada com imagem e caixa translúcida (slides 23 e 24) */
+.o2 .tight-top .cta,.o2 .sec>.wrap>.cta{background:var(--cta-img,var(--deep)) center/cover no-repeat;padding:clamp(22px,4vw,56px);border-radius:0;display:block}
+.o2 .cta>.mk{display:none}
+.o2 .cta-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;background:rgba(34,30,27,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:clamp(28px,4.5vw,60px)}
+@media (max-width:800px){.o2 .cta-in{grid-template-columns:1fr}}
+.o2 [data-view="para-voce"] .cta{--cta-img:url(img/hero-para-voce.jpg)}
+.o2 [data-view="encontrar-se"] .cta{--cta-img:url(img/hero-encontrar-se.jpg)}
+.o2 [data-view="para-empresas"] .cta{--cta-img:url(img/hero-para-empresas.jpg)}
+.o2 [data-view="liderar-se"] .cta{--cta-img:url(img/hero-liderar-se.jpg)}
+.o2 [data-view="projetos"] .cta{--cta-img:url(img/hero-projetos.jpg)}
+.o2 [data-view="graos"] .cta{--cta-img:url(img/hero-graos.jpg)}
+.o2 [data-view="novidades"] .cta{--cta-img:url(img/hero-novidades.jpg)}
+.o2 [data-view="sobre"] .cta,.o2 [data-view="contato"] .cta{--cta-img:url(img/hero-contato.jpg)}
+.cta-in{display:contents}
+.o2 .cta-in{display:grid}
+/* ajustes após conferência */
+.o2 .cf-card{width:min(44%,600px)}
+.o2 .cf-card[data-pos="1"]{--x:86%;--s:.62}
+.o2 .cf-card[data-pos="-1"]{--x:-86%;--s:.62}
+.o2 .cf-card:not([data-pos="0"]) .cf-cap{display:none}
+@media (max-width:760px){.o2 .cf-card{width:80%}.o2 .cf-card[data-pos="1"]{--x:84%;--s:.8}.o2 .cf-card[data-pos="-1"]{--x:-84%;--s:.8}}
+.o2 .start2>.h-voce{background:#3a3431}
+.o2 .start2>.h-emp{background:#1a1715}
+.o2 .start2 .half-img{height:auto!important;aspect-ratio:4/3;align-self:center}
+.o2 .mv2-i summary::after{display:none}
+.o2 .mv2-i{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.42) 70%,transparent) 1}
+.o2 .mv2-i+.mv2-i{margin-top:0}
+.o2 .cen-big{grid-column:1/-1}
+.o2 .cta-in>*{min-width:0}
+.o2 .cta .col .btn{white-space:nowrap;justify-content:center}
+@media (min-width:801px){.o2 .cta-in{grid-template-columns:minmax(0,1fr) auto}}
+@media (max-width:560px){.o2 .cta .col .btn{white-space:normal;max-width:100%;text-align:center}}
+@media (max-width:560px){.o2 .tight-top .cta,.o2 .sec>.wrap>.cta{padding:14px}.o2 .cta-in{padding:26px 20px}}
+/* Componentes ocultos até haver conteúdo: depoimentos (slide 3) e novidades (slides 5, 19 e 20) */
+.dep2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.dep-side{background:var(--deep);color:#fff;padding:clamp(28px,4vw,48px);margin:0}
+.dep-side h2{color:#fff}.dep-side p{color:#d5ccc3}
+.dep-box{background:#fff;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column}
+.dep-card blockquote{margin:0;font-size:1.15rem;line-height:1.6;color:var(--ink)}
+.dep-who{margin:22px 0 0;display:flex;flex-direction:column;gap:2px;font-family:var(--display)}
+.dep-who b{font-size:.95rem}.dep-who span{font-size:.82rem;color:var(--soft)}
+.dep-nav{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:flex-end;gap:12px;font-family:var(--display);font-size:.86rem;color:var(--soft)}
+.dep-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--sand);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.nov-head{display:flex;justify-content:space-between;align-items:end;gap:20px;max-width:none}
+.nov-all{font-family:var(--display);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.nov-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.nov-list{display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,30px);align-items:start}
+.nov-card{display:flex;flex-direction:column;gap:10px;color:var(--ink);text-decoration:none}
+.nov-img{display:block;aspect-ratio:4/3;background:var(--tint,#ece6df)}
+.nov-card b{font-family:var(--display);font-size:1.1rem;line-height:1.3}
+.nov-feat b{font-size:1.4rem}
+.nov-date{font-family:var(--display);font-size:.78rem;color:var(--soft)}
+.nov-sum{font-size:.92rem;color:var(--soft)}
+@media (max-width:900px){.dep2{grid-template-columns:1fr}.nov-grid,.nov-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.nov-grid,.nov-list{grid-template-columns:1fr}}
+.nov-head{flex-wrap:wrap;text-align:left}.nov-head>div{flex:1 1 auto;text-align:left;margin:0}.nov-head .eyebrow,.nov-head h2{text-align:left}
+.nov-head{flex-direction:row}
+/* transição do carrossel como a referência: imagens deslizam, texto desce e sobe */
+.o2 .rcar-main,.o2 .rcar-peek{position:relative}
+.o2 .rcar-g.swap .rcar-main img,.o2 .rcar-g.swap .rcar-peek img,.o2 .rcar-g.swap .rcar-title,.o2 .rcar-g.swap .rcar-text,.o2 .rcar-g.swap .rcar-n,.o2 .rcar-g.swap .rcar-tag{opacity:1}
+.o2 .rcar-g .rcar-main img,.o2 .rcar-g .rcar-peek img{transition:none}
+.o2 .rcar-g .rcar-main:hover img{transform:none}
+/* ícone escuro some no hover do botão contornado: vira branco junto com o texto */
+.btn.ghost img.bi{transition:filter .2s ease}
+.btn.ghost:hover img.bi,.btn.ghost:focus-visible img.bi{filter:brightness(0) invert(1)}
+/* botão contornado claro: nas faixas escuras a variável --ink vira clara, então o texto do hover ficava branco no fundo branco */
+.btn.line-light:hover,.btn.line-light:focus-visible{background:#fff;color:#262423!important;border-color:#fff}
+.btn.line-light:hover svg{color:#262423}
+.btn.line-light:hover img.bi{filter:brightness(0)}
+/* ícone +/− da sanfona: um traço só quando aberto (antes as duas barras se sobrepunham e pareciam duplicadas) */
+.o2 .mv2-i summary i::before,.o2 .mv2-i summary i::after{top:calc(50% - .75px);height:1.5px}
+.o2 .mv2-i summary i::after{transform:rotate(90deg);transition:transform .3s var(--ease),opacity .2s ease}
+.o2 .mv2-i[open] summary i::after{transform:rotate(90deg) scaleX(0);opacity:0}
+.o2 .mv2-i summary::before,.o2 .mv2-i summary::after{display:none!important}
+/* padrão de nome dos métodos em todo o site: raiz em negrito, "-se" leve (como em LIDERAR-se e ENCONTRAR-se) */
+.nm{font-weight:700;white-space:nowrap}
+.nm span{font-weight:300}
+.nm{font-family:var(--display);letter-spacing:.01em;font-size:.94em}.eyebrow .nm,h1 .nm,h2 .nm,h3 .nm,.btn .nm{font-size:1em}
+/* FAQ compacta: categorias em abas e linhas mais baixas (Versão 2) */
+.faq-tabs{display:none}
+.o2 .faq-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.o2 .faq-tabs button{font-family:var(--display);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid var(--sand);background:none;color:var(--soft);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.o2 .faq-tabs button:hover{border-color:var(--ink);color:var(--ink)}
+.o2 .faq-tabs button[aria-selected="true"]{background:#262423;border-color:#262423;color:#fff}
+.o2 .faq-grp{display:none}
+.o2 .faq-grp.on{display:block;animation:faqIn .35s ease}
+.o2 .faq-grp>h3.faq-g{display:none}
+.o2 .faq-grp details:first-of-type{border-top:1px solid var(--rule)}
+.o2 .faq summary{padding:15px 40px 15px 0;font-size:.98rem}
+.o2 .faq details p{padding-bottom:16px}
+@keyframes faqIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.o2 .faq-grp.on{animation:none}}
+/* Temas (Para você): grade sem borda externa, divisórias internas que somem nas pontas; link no padrão "texto + seta" sem sublinhado */
+.o2 .temas{border:0}
+.o2 .tema{border:0;position:relative}
+.o2 .tema::before{content:"";position:absolute;left:0;top:50%;height:64%;width:1px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}
+.o2 .tema::after{content:"";position:absolute;top:0;left:50%;width:76%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}
+.o2 .tema:nth-child(4n+1)::before{display:none}
+.o2 .tema:nth-child(-n+4)::after{display:none}
+@media (max-width:1000px){.o2 .tema:nth-child(4n+1)::before{display:block}.o2 .tema:nth-child(-n+4)::after{display:block}.o2 .tema:nth-child(2n+1)::before{display:none}.o2 .tema:nth-child(-n+2)::after{display:none}}
+@media (max-width:560px){.o2 .tema::before{display:none!important}.o2 .tema:nth-child(-n+2)::after{display:block}.o2 .tema:first-child::after{display:none}}
+.o2 .tema .link{border-bottom:0;padding:0;font-family:var(--display);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.o2 .tema .link svg{transition:transform .3s var(--ease)}
+.o2 .tema .link:hover svg{transform:translateX(5px)}
+/* faixa de chamada no celular: botões numa linha só */
+@media (max-width:560px){
+  .o2 .tight-top .cta,.o2 .sec>.wrap>.cta{padding:10px}
+  .o2 .cta-in{padding:24px 16px}
+  .o2 .cta .col .btn{white-space:nowrap!important;font-size:.76rem;padding:13px 12px;gap:7px;letter-spacing:0}
+  .o2 .cta .col .btn svg{width:16px;height:16px}
+}
+@media (max-width:560px){.o2 .cta .col .btn{font-size:.72rem;padding:13px 10px}}@media (max-width:360px){.o2 .cta .col .btn{white-space:normal!important}}
+@media (max-width:560px){.o2 .cta-in{padding:24px 12px}.o2 .cta .stack{padding-inline:6px}.o2 .cta .col .btn{padding:13px 16px}}
+/* abas da FAQ sempre numa linha: mais compactas e, se faltar espaço, rolam para o lado */
+.o2 .faq-tabs{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.o2 .faq-tabs::-webkit-scrollbar{display:none}
+.o2 .faq-tabs button{flex:0 0 auto;white-space:nowrap;font-size:.72rem;letter-spacing:.04em;padding:8px 13px}
+@media (max-width:1100px){.o2 .faq-tabs button{padding:8px 10px;letter-spacing:.02em;font-size:.68rem}}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .pre{display:none}
@@ -1521,12 +1738,12 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
           <span class="go">Conhecer as soluções <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
       </div>
-      <p class="note" style="margin-top:20px">Conheça também o <a href="#liderar-se">Programa LIDERAR-se</a>, para o desenvolvimento de lideranças.</p>
+      <p class="note" style="margin-top:20px">Conheça também o <a href="#liderar-se">Programa <span class="nm">LIDERAR<span>-se</span></span></a>, para o desenvolvimento de lideranças.</p>
     </div>
   </section>
 
   <section class="sec alt">
-    <div class="wrap lead2">
+    <div class="wrap lead2 lider">
       <figure class="lead-photo rise"><img src="img/laisa-fundadora.jpg" alt="Laisa Brêda, psicanalista e fundadora da MAIS QUE IDEIAS" width="1086" height="1448" loading="lazy"><figcaption><b>Laisa Brêda</b>Psicanalista e fundadora da MAIS QUE IDEIAS.</figcaption></figure>
       <div class="stack rise">
         <span class="eyebrow">Quem lidera</span>
@@ -1541,40 +1758,28 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 
   <!-- QUEM JÁ PARTICIPOU: oculto até haver três depoimentos autorizados -->
   <section class="sec" hidden data-oculto="depoimentos">
-    <div class="wrap"><div class="head"><span class="eyebrow">Quem já participou</span><h2>Experiências que nos conectam.</h2><p>Cada encontro é único e pode despertar novas formas de compreender, sentir e agir.</p></div></div>
+    <div class="wrap"><div class="dep2"><div class="dep-side head"><span class="eyebrow">Quem já participou</span><h2>Experiências que nos conectam.</h2><p>Cada encontro é único e pode despertar novas formas de compreender, sentir e agir.</p></div><div class="dep-box" data-dep><article class="dep-card" data-i="1"><blockquote>[Depoimento 1: texto autorizado a enviar pela Laisa]</blockquote><p class="dep-who"><b>[Nome ou iniciais]</b><span>[Atendimento individual ou empresa]</span></p></article><article class="dep-card" data-i="2" hidden><blockquote>[Depoimento 2: texto autorizado a enviar pela Laisa]</blockquote><p class="dep-who"><b>[Nome ou iniciais]</b><span>[Atendimento individual ou empresa]</span></p></article><article class="dep-card" data-i="3" hidden><blockquote>[Depoimento 3: texto autorizado a enviar pela Laisa]</blockquote><p class="dep-who"><b>[Nome ou iniciais]</b><span>[Atendimento individual ou empresa]</span></p></article><div class="dep-nav"><span class="dep-of">1 / 3</span><button type="button" class="dep-prev" aria-label="Depoimento anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="dep-next" aria-label="Próximo depoimento"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="head rise"><span class="eyebrow">Reflexões &amp; conteúdos</span><h2>Diferentes linguagens. Um mesmo propósito: compreender o HUMANO.</h2><p class="lede">Projetos autorais que aproximam psicanálise, neurociência, cultura e desenvolvimento humano das experiências que vivemos.</p></div>
-      <div class="rcar v5-only" data-rcar aria-roledescription="carrossel" aria-label="Projetos e conteúdos">
-        <ul class="rcar-data" hidden>
-          <li data-img="img/proj-graos.jpg" data-alt="Grãos de café em uma tigela" data-href="#graos" data-title="Psicanálise em Grãos" data-text="A jornada do café como metáfora para compreender nossa história."></li>
-          <li data-img="img/proj-newsletter.jpg" data-alt="Newsletter O Humano por Trás do Trabalho aberta em um tablet" data-href="#projetos" data-title="O Humano por Trás do Trabalho" data-text="Reflexões sobre pessoas, relações, liderança e os desafios da gestão."></li>
-          <li data-img="img/proj-entre-historias.jpg" data-alt="Livro aberto" data-href="#projetos" data-title="Entre Histórias" data-text="Narrativas autorais que convidam a refletir sobre a experiência humana."></li>
-        </ul>
-        <a class="rcar-main" href="#graos"><img src="img/proj-graos.jpg" alt="Grãos de café em uma tigela" loading="lazy" width="1100" height="825"></a>
-        <div class="rcar-info" aria-live="polite">
-          <div class="rcar-top"><span class="rcar-n">01</span><i aria-hidden="true"></i><span class="rcar-tag">Projetos autorais</span></div>
-          <h3 class="rcar-title">Psicanálise em Grãos</h3>
-          <p class="rcar-text">A jornada do café como metáfora para compreender nossa história.</p>
-          <a class="rcar-link" href="#graos">Conhecer <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <div class="rcar-nav"><button type="button" class="rcar-prev" aria-label="Anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="rcar-nextb" aria-label="Próximo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-        </div>
-        <button type="button" class="rcar-peek" aria-label="Ver o próximo projeto"><img src="img/proj-newsletter.jpg" alt="" loading="lazy" width="1100" height="825"></button>
+      <div class="head rise cf-head"><span class="eyebrow">Reflexões &amp; conteúdos</span><h2>Diferentes linguagens. Um mesmo propósito: compreender o HUMANO.</h2><p class="lede">Projetos autorais que aproximam psicanálise, neurociência, cultura e desenvolvimento humano das experiências que vivemos.</p><p class="v5-only cf-btn"><a class="btn" href="#projetos">Conhecer os projetos <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+      <div class="cflow v5-only" data-cflow aria-roledescription="carrossel" aria-label="Projetos e conteúdos">
+        <div class="cf-track"><a class="cf-card" href="#graos" data-pos="0"><img src="img/proj-graos.jpg" alt="Grãos de café em uma tigela" loading="lazy" width="1100" height="825"><span class="cf-cap"><b>Psicanálise em Grãos</b><span>A jornada do café como metáfora para compreender nossa história.</span></span></a><a class="cf-card" href="#projetos" data-pos="1"><img src="img/proj-newsletter.jpg" alt="Newsletter O Humano por Trás do Trabalho aberta em um tablet" loading="lazy" width="1100" height="825"><span class="cf-cap"><b>O Humano por Trás do Trabalho</b><span>Reflexões sobre pessoas, relações, liderança e os desafios da gestão.</span></span></a><a class="cf-card" href="#projetos" data-pos="-1"><img src="img/proj-entre-historias.jpg" alt="Livro aberto" loading="lazy" width="1100" height="825"><span class="cf-cap"><b>Entre Histórias</b><span>Narrativas autorais que convidam a refletir sobre a experiência humana.</span></span></a></div>
+        <div class="cf-bar"><button type="button" class="cf-prev" aria-label="Anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="cf-count" aria-live="polite"><b>1</b>/3</span><button type="button" class="cf-next" aria-label="Próximo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
       <div class="pcards v4-only">
         <a class="pcard rise" href="#graos"><img src="img/proj-graos.jpg" alt="Grãos de café em uma tigela" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Psicanálise em Grãos</span><p>A jornada do café como metáfora para compreender nossa história.</p></div></a>
         <a class="pcard rise" href="#projetos"><img src="img/proj-newsletter.jpg" alt="Newsletter O Humano por Trás do Trabalho aberta em um tablet" loading="lazy" width="1100" height="825"><div><span class="eyebrow">O Humano por Trás do Trabalho</span><p>Reflexões sobre pessoas, relações, liderança e os desafios da gestão.</p></div></a>
         <a class="pcard rise" href="#projetos"><img src="img/proj-entre-historias.jpg" alt="Livro aberto" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Entre Histórias</span><p>Narrativas autorais que convidam a refletir sobre a experiência humana.</p></div></a>
       </div>
-      <p style="margin-top:32px"><a class="btn ghost" href="#projetos">Conhecer os projetos <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      <p class="v4-only" style="margin-top:32px"><a class="btn ghost" href="#projetos">Conhecer os projetos <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
     </div>
   </section>
 
   <!-- NOVIDADES: as três publicações mais recentes de cada editoria; oculto enquanto não houver publicações -->
   <section class="sec alt" hidden data-oculto="novidades">
-    <div class="wrap"><div class="head"><span class="eyebrow">Novidades</span><h2>O que nos move também vira pauta.</h2></div></div>
+    <div class="wrap"><div class="head nov-head"><div><span class="eyebrow">Novidades</span><h2>O que nos move também vira pauta.</h2></div><a class="nov-all" href="#novidades">[Ver todas as novidades]</a></div><div class="nov-grid"><a class="nov-card" href="#novidades"><span class="nov-img" aria-hidden="true"></span><span class="eyebrow">[Editoria]</span><b>[Título da publicação 1]</b><span class="nov-date">[Data]</span></a><a class="nov-card" href="#novidades"><span class="nov-img" aria-hidden="true"></span><span class="eyebrow">[Editoria]</span><b>[Título da publicação 2]</b><span class="nov-date">[Data]</span></a><a class="nov-card" href="#novidades"><span class="nov-img" aria-hidden="true"></span><span class="eyebrow">[Editoria]</span><b>[Título da publicação 3]</b><span class="nov-date">[Data]</span></a></div></div>
   </section>
 
   <section class="sec band">
@@ -1627,10 +1832,10 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
     <div class="wrap">
       <div class="head rise"><span class="eyebrow">Como começar</span><h2>Toda conexão começa com uma conversa.</h2><p class="lede">Vamos conversar?</p></div>
       <div class="start2">
-        <div class="rise"><h3>Para você</h3><ol class="steps2"><li>Sessão de Conexão</li><li>Definição do acompanhamento</li><li>Encontros semanais</li></ol><a class="btn light" href="#contato">Agendar Sessão de Conexão</a></div>
-        <div class="rise"><h3>Para empresas</h3><ol class="steps2"><li>Conversa inicial</li><li>Proposta sob medida</li><li>Realização e acompanhamento</li></ol><a class="btn line-light" href="#contato-empresas">Solicitar proposta</a></div>
+        <div class="rise half h-voce"><img class="v5-only half-img" src="img/hero-para-voce.jpg" alt="" loading="lazy" width="1600" height="900"><div class="half-body"><h3>Para você</h3><ol class="steps2"><li>Sessão de Conexão</li><li>Definição do acompanhamento</li><li>Encontros semanais</li></ol><a class="btn light" href="#contato">Agendar Sessão de Conexão</a></div></div>
+        <div class="rise half h-emp"><img class="v5-only half-img" src="img/hero-para-empresas.jpg" alt="" loading="lazy" width="1600" height="900"><div class="half-body"><h3>Para empresas</h3><ol class="steps2"><li>Conversa inicial</li><li>Proposta sob medida</li><li>Realização e acompanhamento</li></ol><a class="btn line-light" href="#contato-empresas">Solicitar proposta</a></div></div>
       </div>
-      <p class="note" style="margin-top:32px;color:#cfc6bd">Prefere conectar direto? <a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">Fale pelo WhatsApp: (27) 99877-7500</a></p>
+      <p class="note v4-only" style="margin-top:32px;color:#cfc6bd">Prefere conectar direto? <a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">Fale pelo WhatsApp: (27) 99877-7500</a></p>
     </div>
   </section>
 </div>
@@ -1686,7 +1891,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       <div class="stack rise"><span class="eyebrow">A escuta</span><h2>Um espaço para você.</h2></div>
       <div class="stack rise">
         <p class="lede">Compreender a própria história não é algo que se faz com pressa, nem sozinho.</p>
-        <p>O atendimento é um espaço de escuta individual, sem julgamento, orientado pelo Método ENCONTRAR-se: três movimentos (Entender, Compreender, Transformar), apoiados por quatro mapas que investigam diferentes dimensões da sua história.</p>
+        <p>O atendimento é um espaço de escuta individual, sem julgamento, orientado pelo Método <span class="nm">ENCONTRAR<span>-se</span></span>: três movimentos (Entender, Compreender, Transformar), apoiados por quatro mapas que investigam diferentes dimensões da sua história.</p>
         <p><em>Sem respostas prontas. Sem finalidade de diagnóstico.</em></p>
         <div class="btns"><a class="btn ghost" href="#encontrar-se">Conhecer o método <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
       </div>
@@ -1760,7 +1965,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       <div class="moves">
         <div class="move rise"><span class="n">01</span><h3>Sessão de Conexão</h3><p>Primeiro encontro gratuito para escutar a sua demanda e apresentar a proposta. A decisão de seguir é sua.</p></div>
         <div class="move rise"><span class="n">02</span><h3>Definição do acompanhamento</h3><p>Juntos, vocês escolhem o foco e o formato: sessão avulsa, análise continuada ou um percurso.</p></div>
-        <div class="move rise"><span class="n">03</span><h3>Encontros semanais</h3><p>Orientados pelo Método ENCONTRAR-se, com encerramento de ciclo e possibilidade de continuidade.</p></div>
+        <div class="move rise"><span class="n">03</span><h3>Encontros semanais</h3><p>Orientados pelo Método <span class="nm">ENCONTRAR<span>-se</span></span>, com encerramento de ciclo e possibilidade de continuidade.</p></div>
       </div>
       <div class="band-foot rise"><p>Os valores e as condições de cada formato são apresentados na Sessão de Conexão.</p><a class="btn light" href="#contato">Agendar Sessão de Conexão</a></div>
     </div>
@@ -1777,14 +1982,14 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
         <details><summary>Preciso saber o que quero falar?</summary><p>Não. Você pode começar pelo que estiver mais presente, mesmo que ainda não consiga nomear o que sente. O caminho se constrói ao longo do processo.</p></details>
         <h3 class="faq-g">Como funciona</h3>
         <details><summary>Como agendo minha Sessão de Conexão?</summary><p>Acesse o calendário disponível na página de Contato e escolha o dia e o horário de sua preferência. A Sessão de Conexão é um primeiro encontro gratuito, destinado à escuta inicial e à apresentação da proposta de acompanhamento. Se preferir, entre em contato pelo WhatsApp.</p></details>
-        <details><summary>Qual é a diferença entre os formatos de atendimento?</summary><p><b>Sessão avulsa:</b> um encontro pontual de escuta psicanalítica, conforme a sua necessidade.</p><p><b>Análise continuada:</b> encontros regulares que possibilitam o aprofundamento da compreensão e da elaboração das suas questões, sem prazo predeterminado para encerramento.</p><p><b>Percursos psicanalíticos:</b> oito encontros semanais organizados em torno de uma questão central, com o apoio dos mapas do Método ENCONTRAR-se e uma devolutiva reflexiva ao final do percurso.</p></details>
+        <details><summary>Qual é a diferença entre os formatos de atendimento?</summary><p><b>Sessão avulsa:</b> um encontro pontual de escuta psicanalítica, conforme a sua necessidade.</p><p><b>Análise continuada:</b> encontros regulares que possibilitam o aprofundamento da compreensão e da elaboração das suas questões, sem prazo predeterminado para encerramento.</p><p><b>Percursos psicanalíticos:</b> oito encontros semanais organizados em torno de uma questão central, com o apoio dos mapas do Método <span class="nm">ENCONTRAR<span>-se</span></span> e uma devolutiva reflexiva ao final do percurso.</p></details>
         <details><summary>Qual é a duração e a frequência dos atendimentos?</summary><p>Cada sessão tem duração de 60 minutos. Na análise continuada e nos percursos psicanalíticos, os encontros são semanais. As sessões avulsas são agendadas conforme a necessidade.</p><p>Enquanto os percursos possuem uma duração definida de oito encontros, a análise continuada respeita o tempo e a singularidade de cada pessoa, sem prazo predeterminado para conclusão.</p></details>
         <details><summary>O atendimento psicanalítico on-line funciona?</summary><p>Sim. A palavra e a escuta são elementos centrais da psicanálise, e o ambiente virtual possibilita essa experiência. Os atendimentos acontecem por videochamada, preservando o acolhimento, a privacidade e o compromisso com o sigilo. O link de acesso é encaminhado após o agendamento.</p></details>
         <details><summary>E se eu precisar remarcar ou faltar a uma sessão?</summary><p>O reagendamento deve ser solicitado com pelo menos 48 horas de antecedência. Ausências sem aviso prévio serão cobradas, ressalvadas as situações de saúde previstas no contrato de atendimento. A Sessão de Conexão, por ser gratuita, poderá ser remarcada sem custo.</p></details>
         <details><summary>Qual é o valor do atendimento? Vocês atendem por convênio?</summary><p>Os valores são apresentados durante a Sessão de Conexão, sem compromisso de continuidade. Os atendimentos são particulares, com emissão de nota fiscal. Não realizamos atendimento por convênios, e a possibilidade de reembolso deve ser verificada diretamente com a operadora do seu plano de saúde.</p></details>
         <h3 class="faq-g">Cuidado e limites do atendimento</h3>
         <details><summary>O que compartilho durante as sessões fica em sigilo?</summary><p>Sim. O sigilo é um compromisso ético fundamental do atendimento psicanalítico. As informações compartilhadas durante as sessões são tratadas com confidencialidade, respeito e responsabilidade, observados os limites éticos e legais aplicáveis.</p></details>
-        <details><summary>O atendimento realiza diagnósticos ou substitui o acompanhamento médico ou psiquiátrico?</summary><p>Não. Os mapas do Método ENCONTRAR-se são recursos de investigação e reflexão integrados à escuta psicanalítica, sem finalidade diagnóstica. A devolutiva dos percursos também não constitui laudo ou diagnóstico clínico. O atendimento psicanalítico não substitui o acompanhamento médico ou psiquiátrico, podendo acontecer de forma complementar, quando necessário.</p></details>
+        <details><summary>O atendimento realiza diagnósticos ou substitui o acompanhamento médico ou psiquiátrico?</summary><p>Não. Os mapas do Método <span class="nm">ENCONTRAR<span>-se</span></span> são recursos de investigação e reflexão integrados à escuta psicanalítica, sem finalidade diagnóstica. A devolutiva dos percursos também não constitui laudo ou diagnóstico clínico. O atendimento psicanalítico não substitui o acompanhamento médico ou psiquiátrico, podendo acontecer de forma complementar, quando necessário.</p></details>
       </div>
     </div>
   </section>
@@ -1834,17 +2039,17 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <circle class="no" cx="370.6" cy="193.2" r="8.9" fill="none" stroke="#2a2a2a" stroke-width="7.74"/>
 <circle class="no" cx="282.5" cy="339.7" r="8.7" fill="none" stroke="#2a2a2a" stroke-width="7.14"/>
 </g>
-</svg><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Ainda tem dúvidas?</span><h2>Toda conexão começa com uma conversa.</h2></div><div class="col"><a class="btn light" href="#contato">Agendar minha Sessão de Conexão</a><a class="btn line-light" href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg> Prefere conectar direto? Fale pelo WhatsApp</a></div></div></div></section>
+</svg><div class="cta-in"><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Ainda tem dúvidas?</span><h2>Toda conexão começa com uma conversa.</h2></div><div class="col"><a class="btn light" href="#contato">Agendar minha Sessão de Conexão</a><a class="btn line-light" href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg> Prefere conectar direto? Fale pelo WhatsApp</a></div></div></div></div></section>
 </div>
 
 <!-- ===================== ENCONTRAR-SE ===================== -->
 <div class="view" data-view="encontrar-se" hidden>
   <section class="page-hero ph-img ph-light" style="--img:url(img/hero-encontrar-se.jpg)">
     <div class="wrap stack">
-      <a class="crumb back" href="#para-voce">← Para você / Método ENCONTRAR-se</a>
-      <span class="eyebrow">Método ENCONTRAR-se</span>
+      <a class="crumb back" href="#para-voce">← Para você / Método <span class="nm">ENCONTRAR<span>-se</span></span></a>
+      <span class="eyebrow">Método <span class="nm">ENCONTRAR<span>-se</span></span></span>
       <h1>E se você se escutasse?</h1>
-      <p class="lede">O Método ENCONTRAR-se nasce desse convite: criar um espaço de escuta, reflexão e investigação da própria história, respeitando a singularidade de cada pessoa.</p>
+      <p class="lede">O Método <span class="nm">ENCONTRAR<span>-se</span></span> nasce desse convite: criar um espaço de escuta, reflexão e investigação da própria história, respeitando a singularidade de cada pessoa.</p>
       <div class="btns"><a class="btn" href="#contato">Agendar Sessão de Conexão</a></div>
       <p class="note">Primeiro encontro gratuito, on-line.</p>
     </div>
@@ -1912,7 +2117,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 </svg></div>
     <div class="wrap">
       <div class="head rise"><span class="eyebrow">Os movimentos</span><h2>Três movimentos que se relacionam.</h2><p class="lede">Inspirado na compreensão psicanalítica da singularidade humana, o método organiza o acompanhamento em três movimentos.</p></div>
-      <div class="moves">
+      <div class="moves v4-only">
         <div class="move rise"><img class="ic" src="img/ic/pesquisa.png" alt="" width="56" height="56"><h3>ENTENDER</h3><p><b>Reconhecer o que se apresenta.</b> Escuta e identificação para olhar o que você vive hoje e começar a nomear o que ainda não encontrou palavras.</p></div>
         <div class="move rise"><span class="ic ic-svg"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
 <g>
@@ -1962,6 +2167,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 </svg></span><h3>COMPREENDER</h3><p><b>Explorar os sentidos da própria história.</b> Aprofundar o que se repete na sua história e como isso influencia o modo de sentir, pensar e se relacionar.</p></div>
         <div class="move rise"><img class="ic" src="img/ic/cultivo.png" alt="" width="56" height="56"><h3>TRANSFORMAR</h3><p><b>Abrir espaço para novas possibilidades.</b> Elaboração que pode favorecer que você faça algo novo com o que sempre esteve ali.</p></div>
       </div>
+      <div class="mv2 v5-only"><div class="mv2-acc rise"><details class="mv2-i" open><summary><span>Entender</span><i aria-hidden="true"></i></summary><p><b>Reconhecer o que se apresenta.</b> Escuta e identificação para olhar o que você vive hoje e começar a nomear o que ainda não encontrou palavras.</p></details><details class="mv2-i"><summary><span>Compreender</span><i aria-hidden="true"></i></summary><p><b>Explorar os sentidos da própria história.</b> Aprofundar o que se repete na sua história e como isso influencia o modo de sentir, pensar e se relacionar.</p></details><details class="mv2-i"><summary><span>Transformar</span><i aria-hidden="true"></i></summary><p><b>Abrir espaço para novas possibilidades.</b> Elaboração que pode favorecer que você faça algo novo com o que sempre esteve ali.</p></details></div><div class="mv2-video rise"><video data-src="img/labirinto.mp4" poster="img/labirinto-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo: uma mulher atravessa um labirinto"></video></div></div>
       <div class="band-foot rise"><p>Não se trata de encontrar uma versão ideal de si, mas de reconhecer quem você é. <em>Porque encontrar-se também é reconhecer os caminhos que nos trouxeram até aqui.</em></p></div>
     </div>
   </section>
@@ -2024,7 +2230,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <circle class="no" cx="370.6" cy="193.2" r="8.9" fill="none" stroke="#2a2a2a" stroke-width="7.74"/>
 <circle class="no" cx="282.5" cy="339.7" r="8.7" fill="none" stroke="#2a2a2a" stroke-width="7.14"/>
 </g>
-</svg><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Um convite</span><h2>E se você se escutasse?</h2><p>Talvez encontrar-se não seja descobrir todas as respostas. Talvez seja começar a escutar perguntas que, por muito tempo, ficaram sem espaço.</p></div><div class="col"><a class="btn light" href="#contato">Agendar Sessão de Conexão</a><span class="note" style="color:#c9bdb2">Primeiro encontro gratuito, on-line.</span></div></div></div></section>
+</svg><div class="cta-in"><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Um convite</span><h2>E se você se escutasse?</h2><p>Talvez encontrar-se não seja descobrir todas as respostas. Talvez seja começar a escutar perguntas que, por muito tempo, ficaram sem espaço.</p></div><div class="col"><a class="btn light" href="#contato">Agendar Sessão de Conexão</a><span class="note" style="color:#c9bdb2">Primeiro encontro gratuito, on-line.</span></div></div></div></div></section>
 </div>
 
 <!-- ===================== PARA EMPRESAS ===================== -->
@@ -2071,7 +2277,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       <div class="pcards">
         <a class="pcard rise" href="#contato-empresas" data-sol="Palestras Corporativas e SIPAT"><img src="img/emp-palestras.jpg" alt="Plateia assistindo a uma palestra corporativa" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Palestras Corporativas e SIPAT</span><p>Encontros temáticos que conectam desenvolvimento humano, saúde mental e liderança, promovendo reflexões sobre os desafios reais de pessoas e equipes.</p><span class="go">Solicitar proposta <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
         <a class="pcard rise" href="#contato-empresas" data-sol="Trilha de Saúde Mental"><img src="img/emp-trilhas.jpg" alt="Equipe reunida em círculo em um encontro formativo" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Trilha de Saúde Mental</span><p>Encontros formativos sequenciais que desenvolvem competências humanas e fortalecem uma cultura de cuidado, a partir da realidade de cada equipe.</p><span class="go">Agendar uma conversa <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
-        <a class="pcard rise" href="#liderar-se"><img src="img/emp-liderar-se.jpg" alt="Mãos encaixando peças de quebra-cabeça" loading="lazy" width="1100" height="825"><div><span class="eyebrow">LIDERAR-se</span><p>Programa de formação e desenvolvimento de líderes que integra gestão de pessoas, competências gerenciais e acompanhamento psicanalítico individual.</p><span class="go">Conhecer o programa <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+        <a class="pcard rise" href="#liderar-se"><img src="img/emp-liderar-se.jpg" alt="Mãos encaixando peças de quebra-cabeça" loading="lazy" width="1100" height="825"><div><span class="eyebrow"><span class="nm">LIDERAR<span>-se</span></span></span><p>Programa de formação e desenvolvimento de líderes que integra gestão de pessoas, competências gerenciais e acompanhamento psicanalítico individual.</p><span class="go">Conhecer o programa <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
       </div>
     </div>
   </section>
@@ -2157,17 +2363,17 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 </g>
 </svg></div>
     <div class="wrap">
-      <div class="head rise"><span class="eyebrow">Programa LIDERAR-se</span><h2>Antes de desenvolver pessoas, é preciso compreender quem as lidera.</h2><p class="lede">Por trás de cada liderança existe um indivíduo com história, emoções, responsabilidades e desafios.</p></div>
+      <div class="head rise"><span class="eyebrow">Programa <span class="nm">LIDERAR<span>-se</span></span></span><h2>Antes de desenvolver pessoas, é preciso compreender quem as lidera.</h2><p class="lede">Por trás de cada liderança existe um indivíduo com história, emoções, responsabilidades e desafios.</p></div>
       <div class="cols2">
         <div class="stack rise">
-          <p>O LIDERAR-se é um programa de formação e desenvolvimento de lideranças que integra autoconhecimento, saúde mental, gestão de pessoas e competências gerenciais, conectando o desenvolvimento humano aos desafios reais da gestão.</p>
+          <p>O <span class="nm">LIDERAR<span>-se</span></span> é um programa de formação e desenvolvimento de lideranças que integra autoconhecimento, saúde mental, gestão de pessoas e competências gerenciais, conectando o desenvolvimento humano aos desafios reais da gestão.</p>
           <p>Destina-se tanto a profissionais em preparação para assumir posições de liderança e especialistas técnicos em transição para a gestão de pessoas quanto a líderes experientes que desejam aprimorar sua atuação.</p>
           <p>Aborda questões como gestão de equipes, acompanhamento de metas e indicadores, feedback, delegação, desenvolvimento de liderados, comunicação, conflitos e tomada de decisão.</p>
         </div>
         <div class="stack rise">
           <p>O programa está estruturado em cinco peças que se encaixam:</p>
           <p class="pecas">Liderança · Indivíduo · Decisões · Relações · Autorresponsabilidade</p>
-          <p>Seu diferencial é a integração do Método ENCONTRAR-se ao programa, por meio do acompanhamento psicanalítico individual, voluntário e confidencial, realizado presencialmente na empresa ou on-line.</p>
+          <p>Seu diferencial é a integração do Método <span class="nm">ENCONTRAR<span>-se</span></span> ao programa, por meio do acompanhamento psicanalítico individual, voluntário e confidencial, realizado presencialmente na empresa ou on-line.</p>
           <div class="btns"><a class="btn light" href="#liderar-se">Conhecer o programa <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         </div>
       </div>
@@ -2195,7 +2401,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
         <h2>Experiência que compreende organizações. Um olhar que reconhece pessoas.</h2>
         <p>Laisa Brêda, psicanalista. Com mais de 20 anos de trajetória corporativa, 15 deles em cargos de gestão, passou por indústria, comércio B2B, varejo e e-commerce, distribuição, logística e serviços. Tem três MBAs (Gestão de Processos e Metodologias Ágeis, Logística e Cadeia de Suprimentos, e Administração e Finanças), pós-graduações em Psicanálise e em Neurociência e Desenvolvimento Humano e segue aprofundando a formação clínica em Psicanálise Contemporânea.</p>
         <p>Conhece de perto os desafios da gestão de pessoas, a condução de equipes, o acompanhamento de indicadores, a tomada de decisão e a pressão por resultados. Integra essa experiência ao olhar psicanalítico para compreender também aquilo que os indicadores não mostram: a dimensão humana por trás dos resultados.</p>
-        <blockquote class="quote">Porque, antes de qualquer função, existe uma pessoa.</blockquote>
+        <blockquote class="quote">Porque, antes de qualquer função, existe uma pessoa.<cite class="v5-only"><b>Laisa Brêda</b><span>Psicanalista</span></cite></blockquote>
         <div class="btns"><a class="btn ghost" href="#sobre">Conheça a trajetória completa <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
       </div>
     </div>
@@ -2205,12 +2411,12 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
     <div class="wrap faq">
       <div class="stack"><span class="eyebrow">Antes de começar</span><h2>Perguntas frequentes</h2><p>Conheça nossas soluções e entenda como podemos contribuir para o desenvolvimento humano, a saúde mental e o fortalecimento das lideranças na sua organização.</p></div>
       <div>
-        <details><summary>Qual solução é a mais indicada para a minha empresa?</summary><p>Depende dos objetivos e do momento da organização. As palestras e ações de SIPAT promovem sensibilização e conscientização; as Trilhas de Saúde possibilitam um trabalho contínuo de desenvolvimento humano e saúde mental; e o Programa LIDERAR-se é direcionado à formação e ao desenvolvimento de lideranças. Na conversa inicial, identificamos juntos a solução mais adequada às necessidades da empresa.</p></details>
+        <details><summary>Qual solução é a mais indicada para a minha empresa?</summary><p>Depende dos objetivos e do momento da organização. As palestras e ações de SIPAT promovem sensibilização e conscientização; as Trilhas de Saúde possibilitam um trabalho contínuo de desenvolvimento humano e saúde mental; e o Programa <span class="nm">LIDERAR<span>-se</span></span> é direcionado à formação e ao desenvolvimento de lideranças. Na conversa inicial, identificamos juntos a solução mais adequada às necessidades da empresa.</p></details>
         <details><summary>Como funciona a contratação?</summary><p>O processo começa com uma conversa para compreender o contexto, os desafios e os objetivos da organização. A partir disso, elaboramos uma proposta personalizada, contemplando o escopo, a metodologia e as condições de realização. O retorno às solicitações encaminhadas pelo formulário acontece em até 48 horas.</p></details>
         <details><summary>Como são definidos o prazo, a carga horária e o número de participantes?</summary><p>Esses aspectos são definidos de acordo com a solução contratada, os objetivos da organização, o perfil dos participantes e as necessidades identificadas, sendo detalhados na proposta comercial.</p></details>
         <details><summary>As soluções substituem o PGR ou atendem integralmente à NR-1?</summary><p>Não. Nossas soluções contribuem para o fortalecimento de uma cultura organizacional de cuidado, conscientização e prevenção dos riscos psicossociais relacionados ao trabalho, de forma complementar ao Programa de Gerenciamento de Riscos (PGR) e à atuação das áreas responsáveis pela Saúde e Segurança do Trabalho (SST).</p></details>
-        <details><summary>Como fica a confidencialidade no Programa LIDERAR-se?</summary><p>Os atendimentos psicanalíticos individuais são voluntários e confidenciais. A organização não tem acesso ao conteúdo das sessões, e eventuais indicadores institucionais são apresentados de forma agregada e não identificável.</p><p>A escuta individual é independente das avaliações de desempenho, das decisões de carreira e dos demais processos de gestão da organização.</p></details>
-        <details><summary>O acompanhamento individual é obrigatório para os líderes?</summary><p>Não. Embora o acompanhamento psicanalítico individual faça parte da estrutura do Programa LIDERAR-se, a adesão de cada participante é voluntária, respeitando sua autonomia e individualidade.</p></details>
+        <details><summary>Como fica a confidencialidade no Programa <span class="nm">LIDERAR<span>-se</span></span>?</summary><p>Os atendimentos psicanalíticos individuais são voluntários e confidenciais. A organização não tem acesso ao conteúdo das sessões, e eventuais indicadores institucionais são apresentados de forma agregada e não identificável.</p><p>A escuta individual é independente das avaliações de desempenho, das decisões de carreira e dos demais processos de gestão da organização.</p></details>
+        <details><summary>O acompanhamento individual é obrigatório para os líderes?</summary><p>Não. Embora o acompanhamento psicanalítico individual faça parte da estrutura do Programa <span class="nm">LIDERAR<span>-se</span></span>, a adesão de cada participante é voluntária, respeitando sua autonomia e individualidade.</p></details>
         <details><summary>Quais temas são trabalhados?</summary><p>Nossas soluções integram saúde mental, desenvolvimento humano e gestão de pessoas, conectando as necessidades individuais aos desafios das organizações. Entre as principais temáticas, estão:</p><p><b>Saúde mental no trabalho:</b> estresse, ansiedade, sobrecarga, esgotamento profissional e prevenção dos riscos psicossociais.</p><p><b>Formação de novas lideranças:</b> transição de funções técnicas para posições de gestão, construção da identidade como líder e desenvolvimento de competências relacionais e gerenciais.</p><p><b>Gestão de pessoas e desempenho:</b> acompanhamento de indicadores, gestão de metas e resultados, delegação, feedback, conversas de desempenho e desenvolvimento de equipes.</p><p><b>Competências humanas e relacionais:</b> autoconhecimento, comunicação, escuta, inteligência emocional, gestão de conflitos e construção de vínculos.</p><p><b>Liderança e tomada de decisão:</b> decisões sob pressão, autorresponsabilidade, gestão de prioridades e compreensão dos impactos da liderança sobre as pessoas e os resultados.</p><p><b>Cultura e relações de trabalho:</b> segurança psicológica, prevenção do assédio, relações interpessoais e construção de ambientes de trabalho mais saudáveis.</p><p>As temáticas são adequadas à realidade de cada organização, considerando sua cultura, seus desafios e o nível de maturidade das lideranças.</p></details>
         <details><summary>Quais devolutivas a empresa recebe?</summary><p>De acordo com o escopo contratado, a empresa poderá receber avaliações das atividades, indicadores de participação e percepção, relatórios institucionais e recomendações para a continuidade das ações de desenvolvimento.</p><p>Todas as devolutivas respeitam a confidencialidade dos participantes, sem exposição de informações individuais ou conteúdos de atendimentos psicanalíticos.</p></details>
         <details><summary>A contratação é formalizada em contrato? Há emissão de nota fiscal?</summary><p>Sim. Todas as contratações são formalizadas por meio de contrato de prestação de serviços, com emissão de nota fiscal.</p></details>
@@ -2263,7 +2469,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <circle class="no" cx="370.6" cy="193.2" r="8.9" fill="none" stroke="#2a2a2a" stroke-width="7.74"/>
 <circle class="no" cx="282.5" cy="339.7" r="8.7" fill="none" stroke="#2a2a2a" stroke-width="7.14"/>
 </g>
-</svg><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Vamos conversar?</span><h2>Toda transformação começa com uma conversa.</h2><p>Conte um pouco sobre os desafios da sua organização e o que você procura.</p></div><div class="col"><a class="btn light" href="#contato-empresas">Enviar solicitação</a><a class="btn line-light" href="https://wa.me/5527998777500?text=Ol%C3%A1%21%20Represento%20uma%20empresa%20e%20gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Mais%20que%20Ideias." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg> (27) 99877-7500</a></div></div></div></section>
+</svg><div class="cta-in"><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Vamos conversar?</span><h2>Toda transformação começa com uma conversa.</h2><p>Conte um pouco sobre os desafios da sua organização e o que você procura.</p></div><div class="col"><a class="btn light" href="#contato-empresas">Enviar solicitação</a><a class="btn line-light" href="https://wa.me/5527998777500?text=Ol%C3%A1%21%20Represento%20uma%20empresa%20e%20gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Mais%20que%20Ideias." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg> (27) 99877-7500</a></div></div></div></div></section>
 </div>
 
 <!-- ===================== MÉTODOS ===================== -->
@@ -2272,8 +2478,8 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
     <div class="wrap stack">
       <span class="eyebrow">Métodos</span>
       <h1>Dois métodos, uma mesma escuta.</h1>
-      <p class="lede">O ENCONTRAR-se orienta o atendimento individual. O LIDERAR-se, o desenvolvimento de lideranças.</p>
-      <div class="btns v5-only"><a class="btn" href="#encontrar-se">ENCONTRAR-se</a><a class="btn ghost" href="#liderar-se">LIDERAR-se</a></div>
+      <p class="lede">O <span class="nm">ENCONTRAR<span>-se</span></span> orienta o atendimento individual. O <span class="nm">LIDERAR<span>-se</span></span>, o desenvolvimento de lideranças.</p>
+      <div class="btns v5-only"><a class="btn" href="#encontrar-se"><span class="nm">ENCONTRAR<span>-se</span></span></a><a class="btn ghost" href="#liderar-se"><span class="nm">LIDERAR<span>-se</span></span></a></div>
     </div>
   </section>
   <section class="sec">
@@ -2288,8 +2494,8 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <div class="view" data-view="liderar-se" hidden>
   <section class="page-hero ph-img ph-light" style="--img:url(img/hero-liderar-se.jpg)">
     <div class="wrap stack">
-      <a class="crumb back" href="#para-empresas">← Para empresas / LIDERAR-se</a>
-      <span class="eyebrow">Programa LIDERAR-se</span>
+      <a class="crumb back" href="#para-empresas">← Para empresas / <span class="nm">LIDERAR<span>-se</span></span></a>
+      <span class="eyebrow">Programa <span class="nm">LIDERAR<span>-se</span></span></span>
       <h1>Cuidar de quem lidera para transformar a forma de liderar.</h1>
       <p class="lede">Uma jornada que integra desenvolvimento de lideranças, gestão de pessoas, saúde mental e acompanhamento psicanalítico individual, conectando competências humanas aos desafios e resultados do negócio.</p>
       <div class="btns"><a class="btn" href="#contato-empresas" data-sol="Programa LIDERAR-SE">Converse sobre o programa</a></div>
@@ -2301,7 +2507,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       <div class="stack rise"><span class="eyebrow">A pessoa por trás da liderança</span><h2>Antes de liderar pessoas, existe alguém que também precisa se compreender.</h2></div>
       <div class="stack rise">
         <p class="lede">Liderar envolve decisões, responsabilidades, cobranças, conflitos e relações que ultrapassam o domínio das competências técnicas. E quem lidera também carrega a própria história, as próprias emoções, limites e desafios.</p>
-        <p>O LIDERAR-se é um programa de desenvolvimento humano que integra formação e desenvolvimento de lideranças, gestão de pessoas, saúde mental e acompanhamento psicanalítico individual. Nasce da união entre a experiência prática em gestão e o olhar psicanalítico, e parte de uma premissa: o desenvolvimento profissional não acontece isolado do desenvolvimento pessoal.</p>
+        <p>O <span class="nm">LIDERAR<span>-se</span></span> é um programa de desenvolvimento humano que integra formação e desenvolvimento de lideranças, gestão de pessoas, saúde mental e acompanhamento psicanalítico individual. Nasce da união entre a experiência prática em gestão e o olhar psicanalítico, e parte de uma premissa: o desenvolvimento profissional não acontece isolado do desenvolvimento pessoal.</p>
       </div>
     </div>
   </section>
@@ -2326,7 +2532,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 
   <section class="sec">
     <div class="wrap">
-      <div class="head rise"><span class="eyebrow">Liderança na prática</span><h2>Conhecer o negócio é importante. Saber conduzir pessoas também.</h2><p class="lede">Nem sempre a competência técnica prepara alguém para os desafios de liderar. O LIDERAR-se aproxima a compreensão de si mesmo e das relações humanas das situações reais da gestão, apoiando profissionais que assumem novas responsabilidades e líderes que desejam aprimorar sua atuação.</p></div>
+      <div class="head rise"><span class="eyebrow">Liderança na prática</span><h2>Conhecer o negócio é importante. Saber conduzir pessoas também.</h2><p class="lede">Nem sempre a competência técnica prepara alguém para os desafios de liderar. O <span class="nm">LIDERAR<span>-se</span></span> aproxima a compreensão de si mesmo e das relações humanas das situações reais da gestão, apoiando profissionais que assumem novas responsabilidades e líderes que desejam aprimorar sua atuação.</p></div>
       <div class="pcards four">
         <div class="pcard rise"><img src="img/lid-pecas-neutras.jpg" alt="Peças de quebra-cabeça em tons neutros" loading="lazy" width="1000" height="1000"><div><span class="eyebrow">Formação de novas lideranças</span><p>Transição de funções técnicas para posições de gestão, construção da identidade como líder, compreensão do papel e desenvolvimento de competências para conduzir pessoas.</p></div></div>
         <div class="pcard rise"><img src="img/lid-montagem.jpg" alt="Montagem colaborativa de quebra-cabeça" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Gestão de pessoas e resultados</span><p>Definição e acompanhamento de metas e indicadores, análise de desempenho de equipes, organização de prioridades, delegação e alinhamento de responsabilidades.</p></div></div>
@@ -2412,7 +2618,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
         <div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div>
         <p>Laisa Brêda, psicanalista, atua há mais de 20 anos no ambiente corporativo, com mais de 15 em gestão, em indústria, comércio B2B, varejo e e-commerce, distribuição, logística e serviços. Conhece de perto processos, projetos e a rotina de quem lidera, e já treinou mais de 300 profissionais em diferentes áreas e posições.</p>
         <p>Alia essa vivência a pós-graduações em Psicanálise e em Neurociência e Desenvolvimento Humano e à formação clínica em Psicanálise Contemporânea, que segue aprofundando.</p>
-        <p><em>Por isso, o LIDERAR-se fala a língua de quem decide e escuta o que os indicadores não mostram.</em></p>
+        <p><em>Por isso, o <span class="nm">LIDERAR<span>-se</span></span> fala a língua de quem decide e escuta o que os indicadores não mostram.</em></p>
         <div class="btns"><a class="btn ghost" href="#sobre">Conheça a trajetória completa <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
       </div>
     </div>
@@ -2470,7 +2676,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <circle class="no" cx="370.6" cy="193.2" r="8.9" fill="none" stroke="#2a2a2a" stroke-width="7.74"/>
 <circle class="no" cx="282.5" cy="339.7" r="8.7" fill="none" stroke="#2a2a2a" stroke-width="7.14"/>
 </g>
-</svg><div class="stack"><h2>Cada organização tem uma realidade.</h2><p>Conte a sua. Desenhamos juntos a proposta.</p></div><div class="col"><a class="btn light" href="#contato-empresas" data-sol="Programa LIDERAR-SE">Converse sobre o programa</a><a class="btn line-light" href="#sobre">Conheça a MAIS QUE IDEIAS</a></div></div></div></section>
+</svg><div class="cta-in"><div class="stack"><h2>Cada organização tem uma realidade.</h2><p>Conte a sua. Desenhamos juntos a proposta.</p></div><div class="col"><a class="btn light" href="#contato-empresas" data-sol="Programa LIDERAR-SE">Converse sobre o programa</a><a class="btn line-light" href="#sobre">Conheça a MAIS QUE IDEIAS</a></div></div></div></div></section>
 </div>
 
 <!-- ===================== PROJETOS ===================== -->
@@ -2584,7 +2790,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <circle class="no" cx="370.6" cy="193.2" r="8.9" fill="none" stroke="#2a2a2a" stroke-width="7.74"/>
 <circle class="no" cx="282.5" cy="339.7" r="8.7" fill="none" stroke="#2a2a2a" stroke-width="7.14"/>
 </g>
-</svg><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Continue explorando</span><h2>Toda conexão pode ser o início de uma transformação.</h2><p>Se alguma dessas reflexões conversa com a sua história, com os desafios da sua organização ou inspira uma ideia que podemos construir juntos, vamos conversar.</p></div><div class="col"><a class="btn light" href="#para-voce">Conhecer o atendimento individual</a><a class="btn line-light" href="#para-empresas">Soluções para empresas</a></div></div></div></section>
+</svg><div class="cta-in"><div class="stack"><span class="eyebrow" style="color:#c9b0a2">Continue explorando</span><h2>Toda conexão pode ser o início de uma transformação.</h2><p>Se alguma dessas reflexões conversa com a sua história, com os desafios da sua organização ou inspira uma ideia que podemos construir juntos, vamos conversar.</p></div><div class="col"><a class="btn light" href="#para-voce">Conhecer o atendimento individual</a><a class="btn line-light" href="#para-empresas">Soluções para empresas</a></div></div></div></div></section>
 </div>
 
 <!-- ===================== PSICANÁLISE EM GRÃOS ===================== -->
@@ -2622,7 +2828,18 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
   <section class="sec">
     <div class="wrap">
       <div class="head rise"><span class="eyebrow">O que o café pode nos ensinar sobre a nossa história</span><h2>Assim como o café, nós também somos feitos de processos.</h2><p class="lede">O café não se transforma de uma só vez. Cada etapa da sua jornada carrega particularidades e revela uma possibilidade de reflexão sobre a nossa própria história.</p></div>
-      <div class="etapas">
+      <div class="rcar rcar-g v5-only" data-rcar aria-roledescription="carrossel" aria-label="Etapas do café">
+        <ul class="rcar-data" hidden><li data-img="img/graos-1-terreno.jpg" data-alt="Terra preparada" data-tag="O terreno" data-title="Onde tudo começa."><p>As condições do terreno influenciam o desenvolvimento do café.</p><p>Na nossa história, a infância, os primeiros vínculos afetivos, os ambientes em que crescemos e as experiências emocionais constituem parte do solo psíquico em que começamos a nos desenvolver.</p><p><em>O terreno influencia o que nasce, mas não determina tudo o que podemos nos tornar.</em></p></li><li data-img="img/graos-2-plantio.jpg" data-alt="Sulcos de plantio" data-tag="O plantio" data-title="O que recebemos e o que começa a crescer em nós."><p>Carregamos marcas de nossas experiências e também histórias, crenças e formas de se relacionar que nos foram transmitidas por outras gerações.</p><p>A semente representa aquilo que recebemos. O plantio, as experiências e relações por meio das quais começamos a atribuir sentidos ao mundo e a nós mesmos.</p><p><em>Algumas experiências fortalecem. Outras adoecem. Muitas permanecem em silêncio, influenciando emoções, comportamentos e relações sem que percebamos.</em></p></li><li data-img="img/graos-3-clima.jpg" data-alt="Paisagem entre seca e verde" data-tag="O clima" data-title="O que nos atravessa."><p>Assim como as condições climáticas influenciam o desenvolvimento do café, o ambiente emocional em que vivemos participa da construção da nossa subjetividade.</p><p><em>Afeto, cuidado, ausência, rejeição, acolhimento e abandono são experiências que podem deixar marcas na maneira como aprendemos a sentir, interpretar e nos relacionar com o mundo.</em></p></li><li data-img="img/graos-4-espera.jpg" data-alt="Brotos de café" data-tag="A espera" data-title="O tempo da transformação."><p>O amadurecimento do grão tem seu próprio tempo.</p><p>Na psicanálise, os processos de compreensão e elaboração também não obedecem a um calendário predeterminado. É preciso respeitar a singularidade de cada pessoa, permitindo que novos sentidos sejam construídos ao longo do caminho.</p><p><em>Nem toda transformação pode ser apressada.</em></p></li><li data-img="img/graos-5-processo.jpg" data-alt="Colheita dos frutos do café" data-tag="O processo" data-title="Colheita, seleção, torra e moagem."><p>Cada etapa revela diferentes características do grão.</p><p>Ao olhar para dentro, começamos a reconhecer nuances da nossa história e a compreender que muitos comportamentos foram construídos a partir das experiências que vivemos e das formas que encontramos para lidar com elas.</p><p><em>Isso não significa que o sofrimento seja necessário ou que toda dor produza crescimento.</em></p></li><li data-img="img/graos-6-preparo.jpg" data-alt="Preparo do café" data-tag="O preparo" data-title="Quando a escuta acontece."><p>A água atravessa o café em um processo delicado, que exige tempo e cuidado para revelar suas características.</p><p><em>Na experiência psicanalítica, a fala, a escuta e a elaboração podem abrir espaço para compreender aquilo que ainda não conseguimos nomear, reconhecer sentidos e construir novas possibilidades de existência.</em></p></li><li data-img="img/graos-7-xicara.jpg" data-alt="Xícaras de café" data-tag="A apreciação" data-title="Uma história que continua."><p>A xícara carrega as marcas de toda a jornada do café. Apreciá-la é reconhecer o caminho percorrido.</p><p>Na vida, compreender a própria história não significa apagar o passado, mas construir novas maneiras de se relacionar com aquilo que vivemos.</p><p><em>Não somos apenas o que nos aconteceu, mas também os sentidos que seguimos construindo.</em></p></li></ul>
+        <div class="rcar-main"><img src="img/graos-1-terreno.jpg" alt="Terra preparada" loading="lazy" width="1200" height="900"></div>
+        <div class="rcar-info" aria-live="polite">
+          <div class="rcar-top"><span class="rcar-n">01</span><i aria-hidden="true"></i><span class="rcar-tag">O terreno</span></div>
+          <h3 class="rcar-title">Onde tudo começa.</h3>
+          <div class="rcar-text"><p>As condições do terreno influenciam o desenvolvimento do café.</p><p>Na nossa história, a infância, os primeiros vínculos afetivos, os ambientes em que crescemos e as experiências emocionais constituem parte do solo psíquico em que começamos a nos desenvolver.</p><p><em>O terreno influencia o que nasce, mas não determina tudo o que podemos nos tornar.</em></p></div>
+          <div class="rcar-nav"><button type="button" class="rcar-prev" aria-label="Etapa anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="rcar-nextb" aria-label="Próxima etapa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="rcar-of">01 / 07</span></div>
+        </div>
+        <button type="button" class="rcar-peek" aria-label="Ver a próxima etapa"><img src="img/graos-2-plantio.jpg" alt="" loading="lazy" width="1200" height="900"></button>
+      </div>
+      <div class="etapas v4-only">
         <article class="etapa rise"><img src="img/graos-1-terreno.jpg" alt="Terra preparada" loading="lazy" width="1200" height="900"><div><span class="n">01 · O terreno</span><h3>Onde tudo começa.</h3><p>As condições do terreno influenciam o desenvolvimento do café.</p><p>Na nossa história, a infância, os primeiros vínculos afetivos, os ambientes em que crescemos e as experiências emocionais constituem parte do solo psíquico em que começamos a nos desenvolver.</p><p><em>O terreno influencia o que nasce, mas não determina tudo o que podemos nos tornar.</em></p></div></article>
         <article class="etapa rise"><img src="img/graos-2-plantio.jpg" alt="Sulcos de plantio" loading="lazy" width="1200" height="900"><div><span class="n">02 · O plantio</span><h3>O que recebemos e o que começa a crescer em nós.</h3><p>Carregamos marcas de nossas experiências e também histórias, crenças e formas de se relacionar que nos foram transmitidas por outras gerações.</p><p>A semente representa aquilo que recebemos. O plantio, as experiências e relações por meio das quais começamos a atribuir sentidos ao mundo e a nós mesmos.</p><p><em>Algumas experiências fortalecem. Outras adoecem. Muitas permanecem em silêncio, influenciando emoções, comportamentos e relações sem que percebamos.</em></p></div></article>
         <article class="etapa rise"><img src="img/graos-3-clima.jpg" alt="Paisagem entre seca e verde" loading="lazy" width="1200" height="900"><div><span class="n">03 · O clima</span><h3>O que nos atravessa.</h3><p>Assim como as condições climáticas influenciam o desenvolvimento do café, o ambiente emocional em que vivemos participa da construção da nossa subjetividade.</p><p><em>Afeto, cuidado, ausência, rejeição, acolhimento e abandono são experiências que podem deixar marcas na maneira como aprendemos a sentir, interpretar e nos relacionar com o mundo.</em></p></div></article>
@@ -2700,7 +2917,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
         <div class="path2 rise"><span class="eyebrow">Temporada 1</span><h3>As dores que nos visitam.</h3><p>Sentimentos, conflitos e experiências que atravessam nossa vida emocional.</p></div>
         <div class="path2 rise"><span class="eyebrow">Temporada 2</span><h3>Os conflitos invisíveis.</h3><p>Os movimentos internos, as contradições e os padrões que nem sempre reconhecemos em nós.</p></div>
       </div>
-      <div class="ctx-foot rise"><p><b>Seu encontro com o café e a reflexão.</b> Novos episódios às terças-feiras, às 7h07, em vídeo no Instagram e em áudio no Spotify. Para acompanhar no seu tempo: na tela, no fone, no caminho para o trabalho ou na companhia de uma xícara de café.</p><div class="btns"><a class="btn ghost" href="#episodios">Explorar episódios</a><a class="btn" href="https://www.instagram.com/laisabreda.psi/" target="_blank" rel="noopener"><img class="bi" src="img/ic/instagram-branco.png" alt="" width="20" height="20"> Assista no Instagram</a><span class="btn ghost is-off" title="Link do Spotify a informar"><img class="bi" src="img/ic/spotify-preto.png" alt="" width="20" height="20"> Ouça no Spotify</span></div></div>
+      <div class="ctx-foot rise"><p><b>Seu encontro com o café e a reflexão.</b> Novos episódios às terças-feiras, às 7h07, em vídeo no Instagram e em áudio no Spotify. Para acompanhar no seu tempo: na tela, no fone, no caminho para o trabalho ou na companhia de uma xícara de café.</p><div class="btns"><a class="btn ghost" href="#episodios">Explorar episódios</a><a class="btn" href="https://www.instagram.com/laisabreda.psi/" target="_blank" rel="noopener"><img class="bi" src="img/ic/instagram-branco.png" alt="" width="20" height="20"> Assista no Instagram</a><a class="btn ghost" href="https://open.spotify.com/show/033KKKR5DXTzwpOcc06ywu" target="_blank" rel="noopener"><img class="bi" src="img/ic/spotify-preto.png" alt="" width="20" height="20"> Ouça no Spotify</a></div></div>
     </div>
   </section>
 
@@ -2749,7 +2966,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <circle class="no" cx="370.6" cy="193.2" r="8.9" fill="none" stroke="#2a2a2a" stroke-width="7.74"/>
 <circle class="no" cx="282.5" cy="339.7" r="8.7" fill="none" stroke="#2a2a2a" stroke-width="7.14"/>
 </g>
-</svg><div class="stack"><h2>Nada acontece por acaso.</h2><p>Nem as emoções que nos visitam. Nem os padrões que repetimos. Nem as escolhas que fazemos sem saber de onde vêm. Nem você estar aqui agora.</p><p>Isso não significa que toda dor tenha um propósito. Significa que podemos nos permitir escutar aquilo que sentimos e construir novos sentidos para a nossa história.</p><p>Se você sente que é hora de escutar a sua história com acompanhamento, conheça o atendimento individual.</p></div><div class="col"><a class="btn light" href="#para-voce">Conhecer o atendimento individual</a><a class="btn line-light" href="#projetos">Conhecer outros projetos</a></div></div><p class="note" style="margin-top:20px">Os conteúdos deste site têm caráter reflexivo e educativo e não substituem acompanhamento profissional de saúde mental.</p></div></section>
+</svg><div class="cta-in"><div class="stack"><h2>Nada acontece por acaso.</h2><p>Nem as emoções que nos visitam. Nem os padrões que repetimos. Nem as escolhas que fazemos sem saber de onde vêm. Nem você estar aqui agora.</p><p>Isso não significa que toda dor tenha um propósito. Significa que podemos nos permitir escutar aquilo que sentimos e construir novos sentidos para a nossa história.</p><p>Se você sente que é hora de escutar a sua história com acompanhamento, conheça o atendimento individual.</p></div><div class="col"><a class="btn light" href="#para-voce">Conhecer o atendimento individual</a><a class="btn line-light" href="#projetos">Conhecer outros projetos</a></div></div></div><p class="note" style="margin-top:20px">Os conteúdos deste site têm caráter reflexivo e educativo e não substituem acompanhamento profissional de saúde mental.</p></div></section>
 </div>
 
 <!-- ===================== SOBRE ===================== -->
@@ -2804,7 +3021,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
         <li class="tl2-item rise"><span class="tl2-when">A carreira</span><div class="tl2-card"><h3>Gestão e liderança</h3><p>Anos conduzindo equipes, projetos, processos e operações, entre metas, indicadores, decisões e os desafios reais de liderar pessoas.</p></div></li>
         <li class="tl2-item rise"><span class="tl2-when">A ampliação do olhar</span><div class="tl2-card"><h3>O encontro com a psicanálise</h3><p>A formação psicanalítica e o início da clínica: o lugar onde as palavras, enfim, podem ser escutadas.</p></div></li>
         <li class="tl2-item rise"><span class="tl2-when">O conhecimento compartilhado</span><div class="tl2-card"><h3>Psicanálise em Grãos</h3><p>A série autoral que leva conceitos da psicanálise para o dia a dia, em pequenas doses.</p></div></li>
-        <li class="tl2-item rise"><span class="tl2-when">2026</span><div class="tl2-card"><h3>Nasce a MAIS QUE IDEIAS</h3><p>Uma marca que integra atendimento psicanalítico, desenvolvimento humano, saúde mental nas organizações e formação de lideranças, com o Método ENCONTRAR-se e o Programa LIDERAR-se.</p></div></li>
+        <li class="tl2-item rise"><span class="tl2-when">2026</span><div class="tl2-card"><h3>Nasce a MAIS QUE IDEIAS</h3><p>Uma marca que integra atendimento psicanalítico, desenvolvimento humano, saúde mental nas organizações e formação de lideranças, com o Método <span class="nm">ENCONTRAR<span>-se</span></span> e o Programa <span class="nm">LIDERAR<span>-se</span></span>.</p></div></li>
         <li class="tl2-item now rise"><span class="tl2-when">Hoje</span><div class="tl2-card"><h3>Dois caminhos, um propósito: pessoas.</h3><p>Toda transformação começa com pessoas. E é por elas que esta história continua.</p></div></li>
       </ol>
     </div>
@@ -2902,6 +3119,11 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
     </div>
   </section>
   <!-- Editorias "Conexões em ação", "Em pauta" e "Datas que importam": ficam ocultas até terem publicações -->
+  <!-- ÚLTIMAS NOVIDADES (slides 19 e 20): oculto até haver publicações -->
+  <section class="sec" hidden data-oculto="novidades-pagina">
+    <div class="wrap"><div class="head nov-head"><div><span class="eyebrow">Novidades</span><h2>[Título da seção a definir pela Laisa]</h2></div></div><div class="nov-list"><a class="nov-card nov-feat" href="#novidades"><span class="nov-img" aria-hidden="true"></span><span class="eyebrow">[Editoria]</span><b>[Título da publicação em destaque]</b><span class="nov-sum">[Resumo da publicação]</span><span class="nov-date">[Data]</span></a><a class="nov-card" href="#novidades"><span class="nov-img" aria-hidden="true"></span><span class="eyebrow">[Editoria]</span><b>[Título da publicação 2]</b><span class="nov-date">[Data]</span></a><a class="nov-card" href="#novidades"><span class="nov-img" aria-hidden="true"></span><span class="eyebrow">[Editoria]</span><b>[Título da publicação 3]</b><span class="nov-date">[Data]</span></a><a class="nov-card" href="#novidades"><span class="nov-img" aria-hidden="true"></span><span class="eyebrow">[Editoria]</span><b>[Título da publicação 4]</b><span class="nov-date">[Data]</span></a></div></div>
+  </section>
+
   <section class="sec" id="redes">
     <div class="wrap">
       <div class="head rise"><span class="eyebrow">A conversa continua por lá</span><h2>Acompanhe por onde preferir.</h2></div>
@@ -2915,7 +3137,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
     <div class="wrap">
       <div class="head rise"><span class="eyebrow">Ouça no Spotify</span><h2>Para ouvir no seu tempo.</h2></div>
       <div class="paths2">
-        <div class="path2 rise"><span class="eyebrow">Psicanálise em Grãos</span><h3>E se o café contasse a história da sua vida?</h3><p>A jornada do café como metáfora para compreender nossas experiências, emoções, vínculos e processos de transformação, a partir da psicanálise e da neurociência.</p><span class="go is-off">Ouvir Psicanálise em Grãos (em breve)</span></div>
+        <div class="path2 rise"><span class="eyebrow">Psicanálise em Grãos</span><h3>E se o café contasse a história da sua vida?</h3><p>A jornada do café como metáfora para compreender nossas experiências, emoções, vínculos e processos de transformação, a partir da psicanálise e da neurociência.</p><a class="go" href="https://open.spotify.com/show/033KKKR5DXTzwpOcc06ywu" target="_blank" rel="noopener">Ouvir Psicanálise em Grãos</a></div>
         <div class="path2 rise"><span class="eyebrow">Entre Histórias</span><h3>Posso te contar uma história? Talvez ela nunca tenha acontecido exatamente assim… Mas poderia.</h3><p>Narrativas autorais inspiradas em vivências, contos e provérbios que, pelo olhar da psicanálise, convidam a refletir sobre nossas emoções, relações e experiências.</p><span class="go is-off">Ouvir Entre Histórias (em breve)</span></div>
       </div>
     </div>
@@ -2965,7 +3187,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <circle class="no" cx="370.6" cy="193.2" r="8.9" fill="none" stroke="#2a2a2a" stroke-width="7.74"/>
 <circle class="no" cx="282.5" cy="339.7" r="8.7" fill="none" stroke="#2a2a2a" stroke-width="7.14"/>
 </g>
-</svg><div class="stack"><h2>E se a próxima conexão fosse com você?</h2><p>Quer levar essa conversa para a sua organização ou para o seu evento?</p></div><div class="col"><a class="btn light" href="#contato">Falar com a gente</a></div></div></div></section>
+</svg><div class="cta-in"><div class="stack"><h2>E se a próxima conexão fosse com você?</h2><p>Quer levar essa conversa para a sua organização ou para o seu evento?</p></div><div class="col"><a class="btn light" href="#contato">Falar com a gente</a></div></div></div></div></section>
 </div>
 
 <!-- ===================== CONTATO ===================== -->
@@ -3196,7 +3418,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <path class="letra" fill="#2a2a2a" d="M1046 346.68L1038.84 364.32C1030.11 359.79 1021.41 356.25 1011.53 355.11C1000.87 353.88 981.51 354.68 979 368.36C978.41 371.48 978.66 374.9 980.31 377.67C984.17 384.18 993.88 386.15 1000.6 387.84C1018 392.22 1045.25 395.71 1050.15 416.87C1052.01 424.88 1051.07 433.63 1047.14 440.86C1039.07 455.79 1021.62 461.12 1005.66 461.63C987.18 462.22 968.39 458.26 953.41 447.03L961.32 429.52C969.56 435.16 978.39 439.48 988.24 441.54C997.99 443.59 1010.19 444.16 1019.42 439.85C1022.97 438.2 1026.11 435.75 1027.55 432C1028.75 428.89 1028.86 425.44 1027.65 422.31C1024.62 414.34 1012.72 411.83 1005.42 410.06C988.8 406.03 964.49 402.54 957.85 383.86C955.02 375.94 955.51 366.09 959.04 358.49C963.84 348.16 973.42 341.75 984.09 338.56C1004.39 332.46 1027.85 336.13 1046 346.68Z"/>
 </g>
 </svg></a><p class="foot-motto">Toda transformação começa com pessoas.</p><p style="font-size:.86rem">Psicanálise on-line, desenvolvimento humano, saúde mental e liderança.</p></div>
-      <div><h4>Caminhos</h4><a href="#para-voce">Para você</a><a href="#encontrar-se">Método ENCONTRAR-se</a><a href="#para-empresas">Para empresas</a><a href="#liderar-se">Programa LIDERAR-se</a></div>
+      <div><h4>Caminhos</h4><a href="#para-voce">Para você</a><a href="#encontrar-se">Método <span class="nm">ENCONTRAR<span>-se</span></span></a><a href="#para-empresas">Para empresas</a><a href="#liderar-se">Programa <span class="nm">LIDERAR<span>-se</span></span></a></div>
       <div><h4>Reflexões</h4><a href="#projetos">Projetos</a><a href="#graos">Psicanálise em Grãos</a><a href="#novidades">Novidades</a><a href="#sobre">Sobre</a></div>
       <div><h4>Conexões</h4><a href="#contato">Contato</a><a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">WhatsApp (27) 99877-7500</a><span class="foot-mail">contato@maisqueideias.com</span><div class="foot-soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/ic/instagram-branco.png" alt="" width="24" height="24"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/ic/youtube-branco.png" alt="" width="24" height="24"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn da MAIS QUE IDEIAS"><img src="img/ic/linkedin-branco.png" alt="" width="24" height="24"></a></div></div>
     </div>
@@ -3312,15 +3534,22 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
   function onScroll(){var y=scrollY;var f=curView&&curView.firstElementChild,dark=f&&f.classList.contains('dark-hero');var mob=innerWidth<=860;top.classList.toggle('over',!!dark&&(mob?y<8:y<f.offsetHeight-top.offsetHeight-10));var o2d=root.classList.contains('o2')&&!mob&&f;top.classList.toggle('scrolled',o2d?y>=f.offsetHeight-top.offsetHeight-10:(y>8&&!top.classList.contains('over')));tt.classList.toggle('on',y>innerHeight*1.2);if(sf){var ft=document.querySelector('footer');sf.classList.toggle('on',y>innerHeight*.6&&(!ft||y+innerHeight<ft.getBoundingClientRect().top+y+40))}}
   var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
   tt.addEventListener('click',function(){goTo(0,!reduceM)});
-  document.querySelectorAll('[data-rcar]').forEach(function(c){var d=[].map.call(c.querySelectorAll('.rcar-data li'),function(li){return li.dataset}),i=0,busy=false;
-    var main=c.querySelector('.rcar-main'),mi=main.querySelector('img'),pk=c.querySelector('.rcar-peek img'),n=c.querySelector('.rcar-n'),ti=c.querySelector('.rcar-title'),tx=c.querySelector('.rcar-text'),ln=c.querySelector('.rcar-link');
-    function show(k){if(busy)return;busy=true;i=(k+d.length)%d.length;c.classList.add('swap');setTimeout(function(){var s=d[i],nx=d[(i+1)%d.length];mi.src=s.img;mi.alt=s.alt;main.href=s.href;ln.href=s.href;n.textContent=('0'+(i+1)).slice(-2);ti.textContent=s.title;tx.textContent=s.text;pk.src=nx.img;c.classList.remove('swap');setTimeout(function(){busy=false},450)},reduceM?0:320)}
-    c.querySelector('.rcar-prev').addEventListener('click',function(){show(i-1)});c.querySelector('.rcar-nextb').addEventListener('click',function(){show(i+1)});c.querySelector('.rcar-peek').addEventListener('click',function(){show(i+1)});
-    var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx<0?i+1:i-1);x0=null},{passive:true});
+  /* contagem dos números de destaque quando entram na tela */
+  (function(){if(reduceM||!('IntersectionObserver' in window))return;var els=document.querySelectorAll('.cen-big b, .cen-nums b, .stats b');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,d=el._cnt;if(!d)return;var t0=null,dur=d.v>999?1900:1400;function f(v){return d.pre+v.toLocaleString('pt-BR',{minimumFractionDigits:d.dec,maximumFractionDigits:d.dec})+d.suf}function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur),k=1-Math.pow(1-p,4);el.textContent=f(p<1?(d.dec?Math.round(d.v*k*Math.pow(10,d.dec))/Math.pow(10,d.dec):Math.round(d.v*k)):d.v);if(p<1)requestAnimationFrame(step);else el.textContent=d.txt}requestAnimationFrame(step)})},{threshold:.6});els.forEach(function(el){var t=el.textContent.trim(),m=t.match(/^(\D*?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/);if(!m)return;var dec=m[3]?m[3].length:0;el._cnt={txt:t,pre:m[1],suf:m[4],dec:dec,v:parseFloat(m[2].replace(/\./g,'')+(dec?'.'+m[3]:''))};el.style.fontVariantNumeric='tabular-nums';var w=el.getBoundingClientRect().width;if(w)el.style.minWidth=Math.ceil(w)+'px';el.textContent=m[1]+(dec?(0).toFixed(dec).replace('.',','):'0')+m[4];io.observe(el)})})();
+  /* FAQ em abas por categoria (Versão 2): nenhuma pergunta sai, só fica uma categoria por vez */
+  document.querySelectorAll('.faq').forEach(function(fq,fi){var col=fq.children[1];if(!col)return;var hs=[].slice.call(col.querySelectorAll(':scope>h3.faq-g'));if(hs.length<2)return;var bar=document.createElement('div');bar.className='faq-tabs';bar.setAttribute('role','tablist');var gs=[];hs.forEach(function(h,k){var g=document.createElement('div');g.className='faq-grp';g.id='faq'+fi+'-'+k;g.setAttribute('role','tabpanel');h.parentNode.insertBefore(g,h);var n=h;var els=[];while(n&&(n===h||n.tagName!=='H3')){els.push(n);n=n.nextElementSibling}els.forEach(function(e){g.appendChild(e)});var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-controls',g.id);b.textContent=h.textContent;bar.appendChild(b);gs.push([b,g])});function on(k){gs.forEach(function(p,j){var a=j===k;p[0].setAttribute('aria-selected',a);p[0].tabIndex=a?0:-1;p[1].classList.toggle('on',a)})}gs.forEach(function(p,k){p[0].addEventListener('click',function(){on(k)})});bar.addEventListener('keydown',function(e){var k=gs.findIndex(function(p){return p[0].getAttribute('aria-selected')==='true'});if(e.key==='ArrowRight'){on((k+1)%gs.length);gs[(k+1)%gs.length][0].focus()}else if(e.key==='ArrowLeft'){var j=(k-1+gs.length)%gs.length;on(j);gs[j][0].focus()}});col.insertBefore(bar,col.firstChild);on(0)});
+  document.querySelectorAll('[data-dep]').forEach(function(c){var cs=[].slice.call(c.querySelectorAll('.dep-card')),i=0,of=c.querySelector('.dep-of');function go(k){i=(k+cs.length)%cs.length;cs.forEach(function(e,j){e.hidden=j!==i});if(of)of.textContent=(i+1)+' / '+cs.length}c.querySelector('.dep-prev').addEventListener('click',function(){go(i-1)});c.querySelector('.dep-next').addEventListener('click',function(){go(i+1)})});
+  document.querySelectorAll('[data-cflow]').forEach(function(c){var cs=[].slice.call(c.querySelectorAll('.cf-card')),n=cs.length,i=0,ct=c.querySelector('.cf-count b');function pos(){cs.forEach(function(e,k){var p=(k-i+n)%n;if(p>n/2)p-=n;e.dataset.pos=p;e.tabIndex=p===0?0:-1;e.setAttribute('aria-hidden',p===0?'false':'true')});if(ct)ct.textContent=i+1}function go(k){i=(k+n)%n;pos()}c.querySelector('.cf-prev').addEventListener('click',function(){go(i-1)});c.querySelector('.cf-next').addEventListener('click',function(){go(i+1)});cs.forEach(function(e,k){e.addEventListener('click',function(ev){if(e.dataset.pos!=='0'){ev.preventDefault();go(k)}})});var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null},{passive:true});c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(i+1)}else if(e.key==='ArrowLeft'){go(i-1)}});pos()});
+  document.querySelectorAll('.mv2-video video[data-src]').forEach(function(v){var io2='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}if(!reduceM){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else{v.pause()}})},{threshold:.25}):null;if(io2)io2.observe(v);else v.src=v.dataset.src});
+  document.querySelectorAll('[data-rcar]').forEach(function(c){var lis=c.querySelectorAll('.rcar-data li'),d=[].map.call(lis,function(li){var o={};for(var k in li.dataset)o[k]=li.dataset[k];o.body=li.innerHTML.trim();return o}),i=0,busy=false;
+    var main=c.querySelector('.rcar-main'),mi=main.querySelector('img'),pk=c.querySelector('.rcar-peek img'),n=c.querySelector('.rcar-n'),ti=c.querySelector('.rcar-title'),tx=c.querySelector('.rcar-text'),ln=c.querySelector('.rcar-link'),tg=c.querySelector('.rcar-tag'),of=c.querySelector('.rcar-of');
+    var EZ='cubic-bezier(.33,1,.68,1)';function fill(s,nx){mi.alt=s.alt;if(s.href){main.href=s.href;if(ln)ln.href=s.href}n.textContent=('0'+(i+1)).slice(-2);ti.textContent=s.title;if(s.body)tx.innerHTML=s.body;else tx.textContent=s.text;if(tg&&s.tag)tg.textContent=s.tag;if(of)of.textContent=('0'+(i+1)).slice(-2)+' / '+('0'+d.length).slice(-2)}function slideImg(box,old,src,dir){var nw=old.cloneNode();nw.src=src;nw.removeAttribute('loading');nw.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';box.appendChild(nw);old.animate([{transform:'translateX(0)'},{transform:'translateX('+(-100*dir)+'%)'}],{duration:600,easing:EZ,fill:'forwards'});var a=nw.animate([{transform:'translateX('+(100*dir)+'%)'},{transform:'translateX(0)'}],{duration:600,easing:EZ,fill:'forwards'});return a.finished.then(function(){old.src=src;old.getAnimations().forEach(function(x){x.cancel()});nw.remove()})}function show(k,dir){if(busy)return;busy=true;dir=dir||1;i=(k+d.length)%d.length;var s=d[i],nx=d[(i+1)%d.length];if(reduceM||!mi.animate){mi.src=s.img;pk.src=nx.img;fill(s,nx);busy=false;return}var box=c.querySelector('.rcar-info');var parts=[n.parentNode,ti,tx];parts.forEach(function(e){e.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(20px)',opacity:0}],{duration:300,easing:EZ,fill:'forwards'})});setTimeout(function(){fill(s,nx);parts.forEach(function(e){e.getAnimations().forEach(function(x){x.cancel()});e.animate([{transform:'translateY(20px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:300,easing:EZ,fill:'backwards'})})},300);var p1=slideImg(main,mi,s.img,dir),p2=slideImg(pk.parentNode,pk,nx.img,dir);Promise.all([p1,p2]).then(function(){busy=false},function(){busy=false})}
+    c.querySelector('.rcar-prev').addEventListener('click',function(){show(i-1,-1)});c.querySelector('.rcar-nextb').addEventListener('click',function(){show(i+1,1)});c.querySelector('.rcar-peek').addEventListener('click',function(){show(i+1,1)});
+    var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx<0?i+1:i-1,dx<0?1:-1);x0=null},{passive:true});
     c.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})});
-  try{if(localStorage.getItem('mqi-leg')==='0')document.documentElement.classList.add('cap-off')}catch(e){}document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey||(k!=='c'&&k!=='m'))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(k==='m'){var sb=[].filter.call(document.querySelectorAll('.hx-sound'),function(x){return x.offsetParent!==null})[0];if(sb)sb.click();return}var off=document.documentElement.classList.toggle('cap-off');try{localStorage.setItem('mqi-leg',off?'0':'1')}catch(e2){}});document.querySelectorAll('.hx-sound').forEach(function(b){var h=b.closest('.hero'),v=h.querySelector('.hx-video video'),mu=h.querySelector('.hx-music'),nv=h.querySelector('.hx-voice');if(!v)return;var cp=h.querySelector('.hx-cap'),cues=[[.5,2.8,'Toda história tem um começo.'],[3.74,9.42,'O terreno influencia o que nasce, mas não determina tudo o que podemos nos tornar.'],[10.37,13.04,'Quem sou para além do que esperam de mim?'],[13.99,19.58,'Compreender a própria história não é algo que se faz com pressa, nem sozinho.'],[20.53,24.75,'Dois caminhos, um propósito: pessoas.'],[25.7,31.74,'Não somos apenas o que nos aconteceu, mas também os sentidos que seguimos construindo.'],[32.69,36.2,'Toda transformação começa com pessoas.']];function cap(){if(!cp)return;var t=nv.currentTime,c='';if(!nv.paused&&!nv.ended)cues.forEach(function(q){if(t>=q[0]&&t<q[1])c=q[2]});if(c){if(cp.textContent!==c)cp.textContent=c;cp.classList.add('on')}else cp.classList.remove('on')}var started=false,raf=0;function tick(){if(v.muted||!nv){raf=0;return}if(!started&&nv.readyState>=2){started=true;nv.currentTime=0;var pn=nv.play();if(pn&&pn.catch)pn.catch(function(){})}cap();if(!nv.ended)raf=requestAnimationFrame(tick);else raf=0}if(nv){nv.addEventListener('ended',function(){v.volume=1;if(!v.muted)vol(.4);cap()});nv.addEventListener('timeupdate',cap);nv.addEventListener('pause',cap)}v.muted=true;var fade=0;
+  try{if(localStorage.getItem('mqi-leg')==='0')document.documentElement.classList.add('cap-off')}catch(e){}document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey||(k!=='c'&&k!=='m'))return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(k==='m'){var sb=[].filter.call(document.querySelectorAll('.hx-sound'),function(x){return x.offsetParent!==null})[0];if(sb)sb.click();return}var off=document.documentElement.classList.toggle('cap-off');try{localStorage.setItem('mqi-leg',off?'0':'1')}catch(e2){}});document.querySelectorAll('.hx-sound').forEach(function(b){var h=b.closest('.hero'),v=h.querySelector('.hx-video video'),mu=h.querySelector('.hx-music'),nv=h.querySelector('.hx-voice');if(!v)return;var cp=h.querySelector('.hx-cap'),cues=[[.5,2.8,'Toda história tem um começo.'],[3.74,9.42,'O terreno influencia o que nasce, mas não determina tudo o que podemos nos tornar.'],[10.37,13.04,'Quem sou para além do que esperam de mim?'],[13.99,19.58,'Compreender a própria história não é algo que se faz com pressa, nem sozinho.'],[20.53,24.75,'Dois caminhos, um propósito: pessoas.'],[25.7,31.74,'Não somos apenas o que nos aconteceu, mas também os sentidos que seguimos construindo.'],[32.69,36.2,'Toda transformação começa com pessoas.']];function cap(){if(!cp)return;var t=nv.currentTime,c='';if(!nv.paused&&!nv.ended)cues.forEach(function(q){if(t>=q[0]&&t<q[1])c=q[2]});if(c){if(cp.textContent!==c)cp.textContent=c;cp.classList.add('on')}else cp.classList.remove('on')}var nvok=false,beg=[],ph=[[.5,3.1],[3.74,9.75],[10.37,13.35],[13.99,19.9],[20.53,25.05],[25.7,32.05],[32.69,36.2]],said=[],cur=-1,fin=false,raf=0;function tick(){if(v.muted||!nv){raf=0;return}var t=v.currentTime;if(nv.paused&&nvok){for(var i=0;i<ph.length;i++){if(!said[i]&&t<ph[i][1]-.2&&(beg[i]?t>=ph[i][0]:(t>=ph[i][0]&&t<ph[i][0]+.5))){cur=i;beg[i]=1;nv.currentTime=t;var pn=nv.play();if(pn&&pn.catch)pn.catch(function(){});break}}}else if(!nv.paused&&cur>=0){if(t>=ph[cur][1]||t<ph[cur][0]-.1){said[cur]=1;nv.pause()}else if(Math.abs(nv.currentTime-t)>.3)nv.currentTime=t}var all=true;for(var k=0;k<ph.length;k++)if(!said[k])all=false;if(!fin&&all){fin=true;v.volume=1;vol(.4)}cap();raf=requestAnimationFrame(tick)}if(nv){nv.addEventListener('ended',function(){if(cur>=0)said[cur]=1;cap()});nv.addEventListener('timeupdate',cap);nv.addEventListener('pause',cap)}v.muted=true;var fade=0;
     function vol(to){if(!mu)return;clearInterval(fade);fade=setInterval(function(){var d=to-mu.volume;if(Math.abs(d)<.04){mu.volume=to;clearInterval(fade);if(to===0)mu.pause();return}mu.volume=Math.max(0,Math.min(1,mu.volume+(d>0?.04:-.06)))},40)}
-    b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){if(v.paused){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}if(nv){if(!nv.dataset.blob&&window.fetch){nv.dataset.blob='1';fetch(nv.getAttribute('src')).then(function(r){return r.blob()}).then(function(x){nv.src=URL.createObjectURL(x);nv.load()}).catch(function(){nv.preload='auto';nv.load()})}else if(nv.readyState<2){nv.preload='auto';nv.load()}started=false;v.volume=.35;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}if(mu){mu.volume=0;var pm=mu.play();if(pm&&pm.catch)pm.catch(function(){});vol(nv?.12:.4)}}else{vol(0);if(nv){nv.pause();cancelAnimationFrame(raf);raf=0;v.volume=1}}b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Desativar o som do vídeo':'Ativar o som do vídeo')})});
+    b.addEventListener('click',function(){var on=v.muted;v.muted=!on;if(on){if(v.paused){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}if(nv){if(!nv.dataset.blob){nv.dataset.blob='1';var ld=function(){nv.preload='auto';nv.addEventListener('canplaythrough',function(){nvok=true},{once:true});nv.load()};if(window.fetch)fetch(nv.getAttribute('src')).then(function(r){return r.blob()}).then(function(x){nv.src=URL.createObjectURL(x);ld()}).catch(ld);else ld()}said=[];beg=[];cur=-1;fin=false;v.volume=.35;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}if(mu){mu.volume=0;var pm=mu.play();if(pm&&pm.catch)pm.catch(function(){});vol(nv?.12:.4)}}else{vol(0);if(nv){nv.pause();cancelAnimationFrame(raf);raf=0;v.volume=1}}b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Desativar o som do vídeo':'Ativar o som do vídeo')})});
   document.querySelectorAll('.hx-next').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('.hero'),n=h&&h.nextElementSibling;if(!n)return;var hd=document.querySelector('.hdr,header'),off=hd&&getComputedStyle(hd).position!=='static'?hd.offsetHeight:0;goTo(n.getBoundingClientRect().top+scrollY-off,!reduceM)})});
 
   /* abas do Contato */
