@@ -1874,9 +1874,9 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 
 /* blocos com foto ao lado do texto: a foto acompanha a leitura e termina junto com o texto */
 @media (min-width:861px){
-  .o2 .lead2:not(.small):not(.lider){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
-  .o2 .lead2:not(.small):not(.lider)>.lead-photo{align-self:start;position:sticky;top:calc(var(--hdr,90px) + 24px)}
-  .o2 .lead2:not(.small):not(.lider)>.lead-photo img{max-height:calc(100vh - var(--hdr,90px) - 120px);object-position:50% 20%}
+  .o2 .lead2:not(.small):not(.lider):not(.bio){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+  .o2 .lead2:not(.small):not(.lider):not(.bio)>.lead-photo{align-self:start;position:sticky;top:calc(var(--hdr,90px) + 24px)}
+  .o2 .lead2:not(.small):not(.lider):not(.bio)>.lead-photo img{max-height:calc(100vh - var(--hdr,90px) - 120px);object-position:50% 20%}
 }
 
 /* colunas que acompanham a rolagem */
@@ -1890,6 +1890,24 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
   .o2 .segue>img.media-fixa{height:calc(100vh - var(--hdr,90px) - 48px)!important;max-height:none;aspect-ratio:auto;object-fit:cover}
   .o2 .segue>.media-fixa img{max-height:calc(100vh - var(--hdr,90px) - 48px);object-fit:cover;width:100%}
 }
+
+/* Sobre, Quem lidera: números abaixo da foto */
+.o2 .bio .stats{grid-template-columns:1fr 1fr;margin:30px 0 14px;max-width:520px}
+.o2 .bio .stats div{padding:22px 26px 22px 0}
+.o2 .bio .stats div:nth-child(2n){padding:22px 0 22px 26px}
+.o2 .bio .stats div::before{display:none}
+.o2 .bio .stats div:nth-child(2n)::before{display:block;content:"";position:absolute;left:0;top:50%;height:64%;width:1px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}
+.o2 .bio .stats div:nth-child(-n+2)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--sand) 20%,var(--sand) 80%,transparent)}
+.o2 .bio .stats div:nth-child(1)::after{left:0;right:26px;background:linear-gradient(90deg,var(--sand) 0%,var(--sand) 70%,transparent)}
+.o2 .bio .stats div:nth-child(2)::after{left:26px;right:0;background:linear-gradient(90deg,var(--sand) 0%,var(--sand) 30%,transparent)}
+.o2 .bio .stats b{font-size:clamp(1.9rem,3vw,2.7rem)}
+.o2 .bio .stats span{font-size:.86rem;max-width:22ch}
+@media (max-width:560px){.o2 .bio .stats div{padding:18px 14px 18px 0}.o2 .bio .stats div:nth-child(2n){padding:18px 0 18px 14px}.o2 .bio .stats div:nth-child(1)::after{right:14px}.o2 .bio .stats div:nth-child(2)::after{left:14px}.o2 .bio .stats div:nth-child(3){padding-left:0}}
+.o2 .bio .lead-photo .stats{margin:22px 0 0;max-width:none}
+@media (min-width:861px){.o2 .lead2.bio{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}.o2 .lead2.bio>*{align-self:start}}
+
+/* Sobre usa o mesmo quadro Quem lidera da home */
+.o2 .lid3-sobre .lid3-media img{object-position:50% 20%}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -3402,12 +3420,28 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
   </section>
 
   <section class="sec alt">
-    <div class="wrap lead2 bio">
-      <figure class="lead-photo rise"><img src="img/laisa-sentada.jpg" alt="Laisa Brêda sentada" width="1086" height="1448" loading="lazy"><figcaption><b>Laisa Brêda</b>Psicanalista e fundadora da MAIS QUE IDEIAS</figcaption></figure>
+    <div class="wrap lid3 lid3-sobre v5-only">
+      <div class="lid3-text rise">
+        <span class="eyebrow">Quem lidera</span>
+        <h2>Da vida nas empresas à escuta de cada história.</h2>
+        <p>Desde 2005, Laisa Brêda constrói sua trajetória no ambiente corporativo, com atuação em indústria, comércio B2B, varejo, e-commerce, distribuição, logística e serviços.</p>
+        <p>Ao longo de mais de duas décadas, desenvolveu sua experiência em gestão de pessoas, processos, projetos, operações e resultados, vivenciando os desafios da formação de lideranças, da condução de equipes, da tomada de decisão e da pressão por desempenho.</p>
+        <p>Essa trajetória trouxe uma compreensão fundamental: resultados não dependem apenas de estratégias bem estruturadas, mas também da maneira como as pessoas se relacionam, enfrentam desafios, compreendem suas responsabilidades e encontram sentido no que fazem.</p>
+        <p>O encontro com a psicanálise e a neurociência ampliou esse olhar, permitindo aprofundar a compreensão sobre emoções, vínculos, comportamentos e conflitos que nem sempre são percebidos pelos indicadores.</p>
+        <p>Hoje, Laisa reúne duas linguagens que raramente caminham juntas: a de quem liderou, estruturou e entregou, e a de quem sabe escutar a subjetividade, os vínculos e os conflitos.</p>
+        <p><em>Dois universos de atuação. Um mesmo propósito: compreender pessoas.</em></p>
+        <p class="lid3-note"><b>Laisa Brêda</b>, psicanalista e fundadora da MAIS QUE IDEIAS.</p>
+      </div>
+      <div class="lid3-media rise">
+        <img src="img/laisa-sentada.jpg" alt="Laisa Brêda sentada" width="1086" height="1448" loading="lazy">
+        <div class="lid3-card"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div>
+      </div>
+    </div>
+    <div class="wrap lead2 bio v4-only">
+      <figure class="lead-photo rise"><img src="img/laisa-sentada.jpg" alt="Laisa Brêda sentada" width="1086" height="1448" loading="lazy"><figcaption><b>Laisa Brêda</b>Psicanalista e fundadora da MAIS QUE IDEIAS</figcaption><div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div></figure>
       <div class="stack rise">
         <span class="eyebrow">Quem lidera</span>
         <h2>Da vida nas empresas à escuta de cada história.</h2>
-        <div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div>
         <p>Desde 2005, Laisa Brêda constrói sua trajetória no ambiente corporativo, com atuação em indústria, comércio B2B, varejo, e-commerce, distribuição, logística e serviços.</p>
         <p>Ao longo de mais de duas décadas, desenvolveu sua experiência em gestão de pessoas, processos, projetos, operações e resultados, vivenciando os desafios da formação de lideranças, da condução de equipes, da tomada de decisão e da pressão por desempenho.</p>
         <p>Essa trajetória trouxe uma compreensão fundamental: resultados não dependem apenas de estratégias bem estruturadas, mas também da maneira como as pessoas se relacionam, enfrentam desafios, compreendem suas responsabilidades e encontram sentido no que fazem.</p>
