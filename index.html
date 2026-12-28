@@ -1828,6 +1828,68 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 @media (min-width:1141px){.nav .ni:hover .sub,.nav .ni:focus-within .sub{-webkit-backdrop-filter:blur(8px) brightness(.68)!important;backdrop-filter:blur(8px) brightness(.68)!important}}
 .o2 .rows .row.hl{margin-inline:0}
 .faq>*{min-width:0}.o2 .faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}@media (max-width:860px){.o2 .faq{grid-template-columns:minmax(0,1fr)}}
+/* títulos de card no padrão do site: Montserrat semibold, sem itálico */
+.o2 .map2 h3,.o2 .grao h3,.o2 .moves.light .move h3,.o2 .tl2-item.now .tl2-card h3{font-family:var(--display);font-style:normal;font-weight:600;letter-spacing:-.02em;font-size:1.3rem;line-height:1.3}
+/* mapas: grade sem borda externa, só divisórias que somem nas pontas */
+.o2 .maps2{gap:0}
+.o2 .map2{border:0;background:transparent;position:relative;padding:clamp(24px,3vw,36px)}
+@media (min-width:761px){
+  .o2 .map2:nth-child(odd){padding-left:0}
+  .o2 .map2:nth-child(even)::before{content:"";position:absolute;left:0;top:50%;height:64%;width:1px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}
+  .o2 .map2:nth-child(n+3)::after{content:"";position:absolute;top:0;left:50%;width:76%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--sand) 25%,var(--sand) 75%,transparent)}
+}
+@media (max-width:760px){.o2 .map2{padding:24px 0}.o2 .map2+.map2::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--sand) 20%,var(--sand) 80%,transparent)}}
+/* sem vazios ao lado de textos longos: citação sob o vídeo; foto acompanha a altura do texto */
+.lab-media{min-width:0;display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
+@media (min-width:861px){
+  .o2 .lab{align-items:stretch}
+  .o2 .lab-media{justify-content:space-between}
+  .o2 .lab-media .quote{margin:0}
+  .o2 .lead2.small{align-items:stretch}
+  .o2 .lead2.small>.lead-photo{align-self:stretch;position:relative;min-height:420px;max-width:none}
+  .o2 .lead2.small>.lead-photo img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  .o2 .lead2.small>.lead-photo figcaption{display:none}
+}
+@media (min-width:861px){.o2 .lead2.small{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+
+/* sanfona dos movimentos: ícone acompanha o fechamento */
+.o2 .mv2-i.closing summary i::after{transform:rotate(90deg);opacity:1}
+
+/* movimentos: lista e vídeo com a mesma altura */
+@media (min-width:961px){
+  .o2 .mv2{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .o2 .mv2-video{height:470px;aspect-ratio:4/4.4}
+  .o2 .mv2-i summary{padding:30px 0;font-size:clamp(1.35rem,2.1vw,1.85rem)}
+  .o2 .mv2-i p{margin:0 0 30px;font-size:1.08rem}
+}
+
+/* submenu fechado depois do clique (só no menu de desktop) */
+@media (min-width:1141px){
+  body .nav .ni.shut .sub{opacity:0!important;visibility:hidden!important;pointer-events:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* Sobre: rede que acompanha o mouse, só na parte escura do topo */
+.o2 .abx .net{opacity:1;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 43%,transparent 55%);mask-image:linear-gradient(90deg,#000 0,#000 43%,transparent 55%)}
+@media (max-width:860px){.o2 .abx .net{-webkit-mask-image:linear-gradient(180deg,transparent 36svh,#000 50svh);mask-image:linear-gradient(180deg,transparent 36svh,#000 50svh)}}
+
+/* blocos com foto ao lado do texto: a foto acompanha a leitura e termina junto com o texto */
+@media (min-width:861px){
+  .o2 .lead2:not(.small):not(.lider){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+  .o2 .lead2:not(.small):not(.lider)>.lead-photo{align-self:start;position:sticky;top:calc(var(--hdr,90px) + 24px)}
+  .o2 .lead2:not(.small):not(.lider)>.lead-photo img{max-height:calc(100vh - var(--hdr,90px) - 120px);object-position:50% 20%}
+}
+
+/* colunas que acompanham a rolagem */
+@media (min-width:861px){.o2 .segue{align-items:start!important}.o2 .segue>*{align-self:start!important}}
+
+/* topo escuro: ao rolar, o cabeçalho ganha fundo para o texto não passar por cima do logo */
+.o2 .top.over{transition:background-color .25s ease}
+.o2 .top.over.rolou{background-color:#141211!important}
+@media (min-width:861px){
+  .o2 .segue>.media-fixa{position:sticky;top:calc(var(--hdr,90px) + 24px);align-self:start!important}
+  .o2 .segue>img.media-fixa{height:calc(100vh - var(--hdr,90px) - 48px)!important;max-height:none;aspect-ratio:auto;object-fit:cover}
+  .o2 .segue>.media-fixa img{max-height:calc(100vh - var(--hdr,90px) - 48px);object-fit:cover;width:100%}
+}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -2401,13 +2463,12 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 
   <section class="sec">
     <div class="wrap lab">
-      <div class="lab-video rise"><video src="img/labirinto.mp4" poster="img/labirinto-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo: uma mulher atravessa um labirinto"></video></div>
+      <div class="lab-media"><div class="lab-video rise"><video src="img/labirinto.mp4" poster="img/labirinto-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo: uma mulher atravessa um labirinto"></video></div><blockquote class="quote">“A análise não é um atalho, é um caminho feito no tempo de cada pessoa, em que cada volta revela algo sobre quem caminha.”<cite>Laisa Brêda</cite></blockquote></div>
       <div class="stack rise">
         <span class="eyebrow">O labirinto</span>
         <h2>Cada história tem seu próprio caminho.</h2>
         <p>Em um labirinto não se chega ao centro em linha reta. Há voltas, recuos e passagens que só aparecem quando se caminha, questões que precisam ser revisitadas e descobertas que acontecem em tempos diferentes.</p>
         <p>Por isso, o método não propõe respostas universais, resultados garantidos ou um caminho igual para todos. Seu compromisso está na escuta e na singularidade: um espaço em que cada pessoa possa investigar sua história e elaborar suas experiências.</p>
-        <blockquote class="quote">“A análise não é um atalho, é um caminho feito no tempo de cada pessoa, em que cada volta revela algo sobre quem caminha.”<cite>Laisa Brêda</cite></blockquote>
       </div>
     </div>
   </section>
@@ -3341,7 +3402,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
   </section>
 
   <section class="sec alt">
-    <div class="wrap lead2">
+    <div class="wrap lead2 bio">
       <figure class="lead-photo rise"><img src="img/laisa-sentada.jpg" alt="Laisa Brêda sentada" width="1086" height="1448" loading="lazy"><figcaption><b>Laisa Brêda</b>Psicanalista e fundadora da MAIS QUE IDEIAS</figcaption></figure>
       <div class="stack rise">
         <span class="eyebrow">Quem lidera</span>
@@ -3875,7 +3936,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
   function hdr(){document.documentElement.style.setProperty('--hdr',document.getElementById('top').offsetHeight+'px')}
   hdr();addEventListener('resize',hdr);
   var top=document.getElementById('top'), tt=document.getElementById('totop'), sf=document.querySelector('.soc-float');
-  function onScroll(){var y=scrollY;var f=curView&&curView.firstElementChild,dark=f&&f.classList.contains('dark-hero');var mob=innerWidth<=860;top.classList.toggle('over',!!dark&&(mob?y<8:y<f.offsetHeight-top.offsetHeight-10));var o2d=root.classList.contains('o2')&&!mob&&f;top.classList.toggle('scrolled',o2d?y>=f.offsetHeight-top.offsetHeight-10:(y>8&&!top.classList.contains('over')));tt.classList.toggle('on',y>innerHeight*1.2);if(sf){var ft=document.querySelector('footer');sf.classList.toggle('on',y>innerHeight*.6&&(!ft||y+innerHeight<ft.getBoundingClientRect().top+y+40))}}
+  function onScroll(){var y=scrollY;var f=curView&&curView.firstElementChild,dark=f&&f.classList.contains('dark-hero');var mob=innerWidth<=860;top.classList.toggle('over',!!dark&&(mob?y<8:y<f.offsetHeight-top.offsetHeight-10));var o2d=root.classList.contains('o2')&&!mob&&f;top.classList.toggle('scrolled',o2d?y>=f.offsetHeight-top.offsetHeight-10:(y>8&&!top.classList.contains('over')));tt.classList.toggle('on',y>innerHeight*1.2);top.classList.toggle('rolou',y>24);if(sf){var ft=document.querySelector('footer');sf.classList.toggle('on',y>innerHeight*.6&&(!ft||y+innerHeight<ft.getBoundingClientRect().top+y+40))}}
   var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
   tt.addEventListener('click',function(){goTo(0,!reduceM)});
   /* contagem dos números de destaque quando entram na tela */
@@ -4067,6 +4128,62 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
     run();
   })();
 
+  /* blocos de duas colunas: a coluna mais curta acompanha a rolagem, sem deixar um buraco parado */
+  (function(){
+    var calm=matchMedia('(prefers-reduced-motion: reduce)'), largo=matchMedia('(min-width:861px)'), tick=false;
+    var blocos=[].slice.call(document.querySelectorAll('.cols2,.wrap.faq,.split2'));
+    function limites(el){var t=1e9,b=-1e9;[el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(n){
+      var folha=/^(IMG|VIDEO|svg|BLOCKQUOTE)$/.test(n.tagName)||[].some.call(n.childNodes,function(x){return x.nodeType===3&&x.textContent.trim()});
+      if(!folha)return;var r=n.getBoundingClientRect();if(!r.height)return;t=Math.min(t,r.top);b=Math.max(b,r.bottom)});return {t:t,b:b}}
+    function mover(){tick=false;blocos.forEach(function(g){
+      if(!g.offsetHeight)return;
+      var k=[].filter.call(g.children,function(c){return c.offsetHeight&&getComputedStyle(c).position!=='absolute'});
+      var vale=largo.matches&&!calm.matches&&root.classList.contains('o2')&&k.length===2&&Math.abs(k[0].getBoundingClientRect().left-k[1].getBoundingClientRect().left)>100;
+      g.classList.toggle('segue',vale);
+      if(!vale){k.forEach(function(c){c.style.translate=''});return}
+      var r=g.getBoundingClientRect(); if(r.bottom<-200||r.top>innerHeight+200)return;
+      k.forEach(function(c){c.style.translate=''});
+      var a=limites(k[0]), b=limites(k[1]), curto=a.b-a.t<b.b-b.t?0:1, c=curto?b:a, l=curto?a:b, sobra=l.b-c.b;
+      if(sobra<80)return;
+      /* coluna com imagem começa alinhada e fica presa no topo, como a foto do Quem lidera */
+      if(k[curto].matches('img,video,figure')||k[curto].querySelector('img,video')){k[curto].classList.add('media-fixa');return}
+      var pr=Math.min(1,Math.max(0,(innerHeight*.55-r.top)/r.height));
+      k[curto].style.translate='0 '+Math.round(pr*sobra)+'px';
+    })}
+    function pedir(){if(!tick){tick=true;requestAnimationFrame(mover)}}
+    addEventListener('scroll',pedir,{passive:true}); addEventListener('resize',pedir); addEventListener('hashchange',function(){setTimeout(pedir,200)});
+    document.addEventListener('click',function(){setTimeout(pedir,300)}); addEventListener('load',pedir); setTimeout(pedir,600);
+  })();
+  /* submenu fecha ao clicar e só reabre quando o mouse sai e volta */
+  [].forEach.call(document.querySelectorAll('.nav .ni'),function(ni){
+    var solta=function(){ni.classList.remove('shut')};
+    ni.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;ni.classList.add('shut');a.blur()});
+    ni.addEventListener('mouseleave',solta); ni.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))solta()});
+  });
+  /* Os movimentos: um aberto por vez, abrindo e fechando com transição */
+  (function(){
+    var calm=matchMedia('(prefers-reduced-motion: reduce)'), OPT={duration:600,easing:'cubic-bezier(.4,0,.2,1)'};
+    function mover(d,abrir){
+      var de=d.offsetHeight, p=d.querySelector('p'), op=d.open?+getComputedStyle(p).opacity:0;
+      if(d._a){d._a.cancel();d._p.cancel();d._a=null}
+      if(calm.matches||!d.animate){d.classList.remove('closing');d.open=abrir;return}
+      d.classList.toggle('closing',!abrir);
+      if(abrir)d.open=true;
+      var ate=abrir?d.offsetHeight:d.querySelector('summary').offsetHeight+d.offsetHeight-d.clientHeight;
+      d.style.overflow='hidden';
+      d._p=p.animate([{opacity:op,transform:'translateY('+(1-op)*-8+'px)'},{opacity:abrir?1:0,transform:'translateY('+(abrir?0:-8)+'px)'}],{duration:OPT.duration,easing:OPT.easing,fill:'forwards'});
+      d._a=d.animate([{height:de+'px'},{height:ate+'px'}],OPT);
+      d._a.onfinish=function(){d.open=abrir;d.classList.remove('closing');d.style.overflow='';d._p.cancel();d._a=null};
+    }
+    document.addEventListener('click',function(e){
+      var s=e.target.closest&&e.target.closest('.mv2-i>summary'); if(!s)return;
+      e.preventDefault();
+      var d=s.parentNode, abrir=!d.open||d.classList.contains('closing');
+      if(!abrir)return; /* sempre fica um aberto, para não sobrar um vazio ao lado do vídeo */
+      if(abrir)[].forEach.call(d.parentNode.children,function(o){if(o!==d&&o.open&&!o.classList.contains('closing'))mover(o,false)});
+      mover(d,abrir);
+    });
+  })();
   var saved=store('mqi-modelo2');
   setModel(['futurista','oficial'].indexOf(saved)>-1?saved:'oficial2');
   route(); onScroll();
