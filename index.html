@@ -1034,10 +1034,10 @@ body.modal-open{overflow:hidden}
 .nav-foot{display:none}
 @media (max-width: 1140px){
   .of .nav{counter-reset:mi;padding-top:calc(env(safe-area-inset-top, 0px) + 92px)}
-  .of .nav > a:not(.btn){counter-increment:mi;display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;padding:13px 2px;margin:0;font-family:var(--display);font-size:1.3rem;font-weight:600;letter-spacing:-.02em;color:var(--ink)!important;border-bottom:1px solid var(--rule)}
-  .of .nav > a:not(.btn)::before{content:counter(mi,decimal-leading-zero);font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--taupe);align-self:center}
-  .of .nav > a:not(.btn)::after{content:attr(data-sub);display:block;grid-column:2;position:static;height:auto;background:none;transform:none;font-family:var(--serif, 'Lora', serif);font-size:.86rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
-  .of .nav > a[aria-current="page"]:not(.btn){color:var(--taupe-d)!important}
+  .of .nav > a:not(.btn),.of .nav > .ni > a:not(.btn){counter-increment:mi;display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;padding:13px 2px;margin:0;font-family:var(--display);font-size:1.3rem;font-weight:600;letter-spacing:-.02em;color:var(--ink)!important;border-bottom:1px solid var(--rule)}
+  .of .nav > a:not(.btn)::before,.of .nav > .ni > a:not(.btn)::before{content:counter(mi,decimal-leading-zero);font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--taupe);align-self:center}
+  .of .nav > a:not(.btn)::after,.of .nav > .ni > a:not(.btn)::after{content:attr(data-sub);display:block;grid-column:2;position:static;height:auto;background:none;transform:none;font-family:var(--serif, 'Lora', serif);font-size:.86rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2px}
+  .of .nav > a[aria-current="page"]:not(.btn),.of .nav > .ni > a[aria-current="page"]:not(.btn){color:var(--taupe-d)!important}
   body.menu-open .top .nav .btn,.of .nav .btn{display:flex;justify-content:center;width:100%;margin:22px 0 0!important;padding:15px!important;font-size:1rem;background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
   .of .nav-foot{display:flex;flex-direction:column;gap:14px;margin-top:auto;padding-top:22px}
   .of .nav-foot .nav-wa{display:block;white-space:normal;padding:0;border:0;font-family:var(--display);font-size:.9rem;font-weight:500;color:var(--soft)!important;text-decoration:underline;text-underline-offset:4px}
@@ -1773,6 +1773,62 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 .o2 .cf-bar button:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.o2 .cf-bar button,.o2 .cf-bar button svg,.o2 .rcar-nav button,.o2 .rcar-nav button svg{transition:none!important}}
 
+/* submenus: ENCONTRAR-se em Para você e LIDERAR-se em Para empresas */
+.nav .ni{position:relative;display:inline-flex;align-items:center}
+.nav .sub{position:absolute;top:100%;left:-14px;min-width:190px;padding:8px;background:#fff;border:1px solid var(--sand);box-shadow:0 18px 36px -22px rgba(38,30,24,.45);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .2s;z-index:40}
+.nav .ni:hover .sub,.nav .ni:focus-within .sub{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease)}
+.nav .sub::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav .sub .nav-sub,.top.over .nav .sub .nav-sub{display:block;color:#262423!important;padding:10px 12px;margin:0;font-size:.86rem;background:none!important}
+.nav .sub .nav-sub:hover{background:var(--tint,#efe8df)!important}
+@media (max-width:1140px){
+  .nav .ni{display:block}
+  .nav .sub{position:static;min-width:0;padding:0 0 4px 2.2em;background:none;border:0;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}
+  .nav .sub::before{display:none}
+  .nav .sub .nav-sub{padding:9px 4px;border-bottom:1px solid var(--rule);color:var(--soft)!important;font-size:.95rem}
+}
+@media (max-width:1140px){
+  body .nav .ni>a:not(.btn){border-bottom:0!important;padding-bottom:2px!important}
+  body .nav .ni .sub{padding:0!important;border-bottom:1px solid var(--rule)}
+  body .nav .ni .sub a.nav-sub{border-bottom:0!important;padding:8px 0 14px 46px!important;font-size:.95rem}
+}
+@media (max-width:1140px){body .nav .ni .sub{border-bottom:1px solid rgba(38,36,35,.14)!important}}
+/* submenu no mesmo vidro da legenda do carrossel */
+@media (min-width:1141px){
+  .nav .sub{background:linear-gradient(180deg,rgba(20,18,17,.36),rgba(20,18,17,.5))!important;-webkit-backdrop-filter:blur(8px) brightness(.68);backdrop-filter:blur(8px) brightness(.68);border:0!important}
+  .nav .sub .nav-sub,.top.over .nav .sub .nav-sub{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .nav .sub .nav-sub .nm span{color:#fff}
+  .nav .sub .nav-sub:hover{background:rgba(255,255,255,.14)!important}
+}
+/* Quem lidera alinhado: foto começa na barrinha do texto; cartão termina na última linha da nota */
+@media (min-width:861px){
+  .o2 .lid3{align-items:stretch}
+  .o2 .lid3-text{padding-top:0}
+  .o2 .lid3-media{padding-bottom:0;min-height:600px}
+  .o2 .lid3-media img{position:absolute;top:0;left:0;height:calc(100% - 96px)!important;width:100%!important}
+  .o2 .lid3-card{bottom:0}
+}
+@media (min-width:861px){.o2 .lid3-media{min-height:540px}}
+/* alinhamento: foto/vídeo começam junto da barrinha do texto ao lado */
+@media (min-width:861px){
+  .o2 .lead2.small{align-items:start}
+  .o2 .lead2.small>.lead-photo{align-self:start;margin-top:0}
+  .o2 .lab,.o2 .split2{align-items:start}
+  .o2 .lab>.lab-video{align-self:start;margin-top:0}
+  /* cenário: número e texto na mesma linha, indicadores ocupando a largura toda em 3 colunas */
+  .o2 .cen{grid-template-columns:1fr}
+  .o2 .cen>*{grid-column:1/-1}
+  .o2 .cen-big{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .o2 .cen-big b{order:0}
+  .o2 .cen-big p{order:1;margin:0;justify-self:end}
+  .o2 .cen-nums{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,48px)}
+  .o2 .cen-nums div{grid-template-columns:auto minmax(0,1fr)}
+}
+/* desfoque do submenu só quando aberto */
+.nav .sub{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (min-width:1141px){.nav .ni:hover .sub,.nav .ni:focus-within .sub{-webkit-backdrop-filter:blur(8px) brightness(.68)!important;backdrop-filter:blur(8px) brightness(.68)!important}}
+.o2 .rows .row.hl{margin-inline:0}
+.faq>*{min-width:0}.o2 .faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}@media (max-width:860px){.o2 .faq{grid-template-columns:minmax(0,1fr)}}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .pre{display:none}
@@ -1903,11 +1959,11 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="Principal" data-lenis-prevent>
-      <a href="#para-voce" data-group="para-voce encontrar-se" data-sub="Psicanálise on-line">Para você</a>
-      <a href="#para-empresas" data-group="para-empresas liderar-se" data-sub="Saúde mental e liderança">Para empresas</a>
-      <a href="#metodos" data-sub="ENCONTRAR-se e LIDERAR-se">Métodos</a>
-      <a href="#projetos" data-group="projetos graos novidades" data-sub="Conteúdos e Psicanálise em Grãos">Projetos</a>
+      <span class="ni"><a href="#para-voce" data-group="para-voce encontrar-se" data-sub="Psicanálise on-line">Para você</a><span class="sub"><a class="nav-sub" href="#encontrar-se"><span class="nm">ENCONTRAR<span>-se</span></span></a></span></span>
+      <span class="ni"><a href="#para-empresas" data-group="para-empresas liderar-se" data-sub="Saúde mental e liderança">Para empresas</a><span class="sub"><a class="nav-sub" href="#liderar-se"><span class="nm">LIDERAR<span>-se</span></span></a></span></span>
+      <a href="#projetos" data-group="projetos graos" data-sub="Conteúdos e Psicanálise em Grãos">Projetos</a>
       <a href="#sobre" data-sub="Laisa Brêda">Sobre</a>
+      <a href="#novidades" data-group="novidades" data-sub="Artigos e notícias">Novidades</a>
       <a class="btn" href="#contato" data-group="contato">Contato</a>
       <div class="nav-foot"><a class="nav-wa" href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">Falar no WhatsApp · (27) 99877-7500</a><div class="nav-soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/ic/instagram-preto.png" alt="" width="20" height="20"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/ic/youtube-preto.png" alt="" width="20" height="20"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/ic/linkedin-preto.png" alt="" width="20" height="20"></a></div><p class="nav-motto">Toda transformação começa com pessoas.</p></div>
     </nav>
@@ -2025,7 +2081,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
         <p class="lede">Mais de duas décadas de experiência corporativa, com atuação em gestão de pessoas, processos, projetos e resultados.</p>
         <p>Hoje, integra essa trajetória à Psicanálise e à Neurociência, conectando a compreensão do comportamento humano aos desafios da vida pessoal e das organizações.</p>
         <div class="btns"><a class="btn" href="#sobre">Conhecer a trajetória <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-        <p class="lid3-note"><b>Laisa Brêda</b>, psicanalista e fundadora da MAIS QUE IDEIAS.</p>
+        <p class="lid3-note"><b>Laisa Brêda</b>, psicanalista e fundadora da MAIS QUE IDEIAS. Especializações em Psicanálise e Neurociência e Desenvolvimento Humano.</p>
       </div>
       <div class="lid3-media rise">
         <img src="img/laisa-fundadora.jpg" alt="Laisa Brêda, psicanalista e fundadora da MAIS QUE IDEIAS" width="1086" height="1448" loading="lazy">
