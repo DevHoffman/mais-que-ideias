@@ -1919,6 +1919,87 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
   .fx .sinapse,.fx .cta::after{animation:none!important;opacity:0}
   *{transition-duration:.01ms!important}
 }
+
+/* ===== Ajustes Laisa 28/12 pós-liberação ===== */
+:root{--taupe:#8c7e77;--mark:#8c7e77}
+body{font-family:"Montserrat",system-ui,sans-serif}
+.eyebrow::before{width:36px;height:3px;background:#8c7e77;flex:0 0 36px}
+.o2 .dc-main .eyebrow::before{background:#8c7e77}
+h1,h2{line-height:1.05}
+.linha-w{display:none!important}
+.nav .btn{border-radius:6px}
+.btn{border-radius:8px}
+@media(min-width:1141px){.nav .sub{min-width:150px;padding:4px}.nav .sub .nav-sub{padding:7px 10px;font-size:.82rem}}
+/* diferenciação manifesto x seguinte */
+.o2 .dc{background:#f7f4ef}
+.o2 .dc+.sec{background:#efe6dc}
+/* Para você x empresas: dois tons, sol3 só empresas */
+.paths2{gap:0}
+.path2{padding:34px}
+.path2:first-child{background:#f3ede4}
+.path2:last-child{background:#e7dccf}
+.sol3{margin-left:50%}
+@media(max-width:860px){.sol3{margin-left:0}}
+/* sem efeitos palavras/números */
+.fx .hero h1 .w{animation:none;opacity:1;transform:none}
+.stats b,.lid2-n b,.lid3-card b,.cen-big b,.cen-nums b{animation:none!important;transition:none!important}
+/* quem lidera nota em destaque */
+.lid3-note{font-weight:600;color:var(--ink);border-left:3px solid #8c7e77;padding-left:14px}
+/* reflexões esquerda, sem ícones canais */
+.o2 .cf-head{text-align:left;margin-inline:0}
+.o2 .cf-head .lede{margin-inline:0}
+.o2 .cf-ch{display:none!important}
+.o2 .cf-btn{margin:24px 0 0}
+.sol3-i img{display:none}
+/* como começar: linha leve, sem imagem, sem numeração, botões mesmo peso */
+.half-img{display:none!important}
+.start2>div{border-top:1px solid rgba(255,255,255,.35);background:transparent}
+.steps2 li::before{display:none}
+.steps2 li{padding-left:0}
+.start2 .btn{background:#fff;color:var(--ink);border-color:#fff}
+.start2 .btn:hover{background:#fff;color:var(--ink)}
+/* rodapé ícones sem distorção */
+.foot-soc img{width:24px;height:24px;object-fit:contain;aspect-ratio:1}
+.foot-mail{font-family:"Montserrat",sans-serif}
+
+/* buracos Quem lidera / Como começar + divisor fora de tudo (28/12) */
+.of .sec::before,.of .sec::after{display:none!important;background:none!important}
+.sec:has(.lid3){padding-block:clamp(40px,5vw,64px)}
+.o2 .lid3{align-items:start}
+.o2 .lid3-media{min-height:0!important;padding-bottom:clamp(72px,8vw,96px)}
+.o2 .lid3-media img{position:relative!important;height:clamp(300px,32vw,420px)!important;object-position:50% 18%}
+.o2 .lid3-note{margin-top:clamp(16px,2.5vw,28px)!important}
+.sec:has(.start2>.half){padding-block:clamp(36px,4.5vw,56px)}
+.sec:has(.start2>.half) .head{margin-bottom:clamp(16px,2.5vw,28px)}
+.o2 .start2>.half{padding:clamp(22px,3vw,36px) clamp(20px,5vw,72px)}
+@media(max-width:860px){.o2 .lid3-media{padding-bottom:0}.o2 .lid3-media img{height:clamp(300px,80vw,420px)!important}}
+
+/* hero 100vh sem grafismo (28/12) */
+.hx .net,.hx-art,.of .hx .net{display:none!important}
+.hx{height:100vh;height:100svh;min-height:100vh;min-height:100svh;box-sizing:border-box}
+.hx-in{justify-content:center;padding-block:clamp(32px,6vh,72px)}
+@media(max-width:860px){
+ .hx{height:100svh;min-height:100svh;flex-direction:column}
+ .hx-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;z-index:-1}
+ .hx-in{margin-top:0;flex:1;padding-block:24px 72px}
+ .hx-logo .mk{width:min(240px,70vw)}
+ .hx-copy{gap:18px}
+}
+
+/* 28/12: barrinha fixa (nunca quadrado) + hero de todas as telas 100vh sem grafismo */
+.eyebrow::before,.o2 .eyebrow::before{content:""!important;display:block!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:3px!important;min-height:3px!important;max-height:3px!important;flex:0 0 36px!important;align-self:flex-start!important;background:#8c7e77!important;border-radius:0!important}
+.o2 .view>section:first-child,.o2 .view>section:first-child.hero,.o2 .view>section:first-child.hero.hx,.o2 .view>section:first-child.ph-img,.o2 .view>section:first-child.abx,.o2 .view>section:first-child.page-hero,.hero.hx,.ph-img,.abx,.page-hero{height:100vh!important;height:100svh!important;min-height:100vh!important;min-height:100svh!important;box-sizing:border-box}
+.o2 .view>section:first-child .net,.o2 .view>section:first-child .hx-art,.hero .net,.hero .hx-art,.ph-img .net,.abx .net{display:none!important}
+@media(max-width:860px){.o2 .view>section:first-child,.hero.hx,.ph-img,.abx,.page-hero{height:100svh!important;min-height:100svh!important}}
+
+/* 28/12: sem buracos - colunas balanceadas, foto sem corte */
+.o2 .lid3{align-items:stretch!important}
+.o2 .lid3-media{display:flex!important;flex-direction:column;min-height:0!important;padding-bottom:0!important}
+.o2 .lid3-media img{position:relative!important;flex:1 1 auto;height:auto!important;min-height:420px;object-fit:cover;object-position:50% 15%!important}
+.o2 .lid3-card{position:relative!important;left:auto!important;bottom:auto!important;margin:-64px 0 0 clamp(-56px,-4vw,-16px);z-index:2}
+.sec{padding-block:clamp(48px,6vw,80px)}
+.lead2,.o2 .lead2{align-items:stretch}
+@media(max-width:860px){.o2 .lid3-media img{min-height:320px;flex:none;height:clamp(320px,80vw,440px)!important}.o2 .lid3-card{margin:-48px 16px 0}}
 </style>
 </head>
 <body class="fut fx of o2">
@@ -2165,7 +2246,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       </div>
       <div class="lid3-media rise">
         <img src="img/laisa-fundadora.jpg" alt="Laisa Brêda, psicanalista e fundadora da MAIS QUE IDEIAS" width="1086" height="1448" loading="lazy">
-        <div class="lid3-card"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div>
+        <div class="lid3-card"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div></div>
       </div>
     </div>
     <div class="wrap lead2 lider v4-only">
@@ -2175,7 +2256,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
         <h2>Da vida nas empresas à escuta de cada história.</h2>
         <p class="lede">Mais de duas décadas de experiência corporativa, com atuação em gestão de pessoas, processos, projetos e resultados.</p>
         <p>Hoje, integra essa trajetória à Psicanálise e à Neurociência, conectando a compreensão do comportamento humano aos desafios da vida pessoal e das organizações.</p>
-        <div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div>
+        <div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div></div>
         <div class="lid2 v5-only"><div class="lid2-n"><div><span>Experiência corporativa</span><b>+20 anos</b></div><div><span>Experiência em gestão</span><b>15 anos</b></div><div><span>Profissionais treinados</span><b>+300</b></div></div><div class="lid2-t"><div><b>MBAs</b><span>Em gestão, logística e finanças.</span></div><div><b>Especializações</b><span>Em Psicanálise e Neurociência e Desenvolvimento Humano.</span></div></div></div>
         <div class="btns"><a class="btn ghost" href="#sobre">Conhecer a trajetória <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
       </div>
@@ -2203,7 +2284,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 
   <!-- NOVIDADES: as três publicações mais recentes de cada editoria; oculto enquanto não houver publicações -->
   <section class="sec alt v5-only" data-oculto="novidades">
-    <div class="wrap"><div class="head nov-head"><div><span class="eyebrow">Novidades</span><h2>O que nos move também vira pauta.</h2></div></div><p class="lede nov-lede">Notícias, artigos, entrevistas e coberturas de eventos que conectam a atuação da MAIS QUE IDEIAS aos debates sobre desenvolvimento humano, saúde mental e liderança.</p><div class="nov-grid"><a class="nov-card" href="https://www.instagram.com/p/DhX0nw9oIqs/" target="_blank" rel="noopener"><img class="nov-img" src="img/nov/natal.jpg" alt="Mãos segurando uma vela acesa" loading="lazy" width="800" height="528"><span class="eyebrow">Datas que importam</span><b>Que a luz da graça nos alcance.</b><span class="nov-date">25 de dezembro de 2026</span><span class="nov-more">Leia mais <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="nov-card" href="https://www.instagram.com/p/DgZt2LwkTBM/" target="_blank" rel="noopener"><img class="nov-img" src="img/nov/lider.jpg" alt="Muitas figuras escuras enfileiradas" loading="lazy" width="800" height="528"><span class="eyebrow">Ponto de partida</span><b>“O papel do líder não é desenvolver pessoas. É criar espaço para as pessoas se desenvolverem.” Conrado Schlochauer</b><span class="nov-date">30 de novembro de 2026</span><span class="nov-more">Leia mais <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="nov-card" href="https://www.instagram.com/p/DgSTtZ1kYS-/" target="_blank" rel="noopener"><img class="nov-img" src="img/nov/forum.jpg" alt="Plateia e palco do Fórum Capixaba de Saúde Corporativa" loading="lazy" width="800" height="528"><span class="eyebrow">Em pauta</span><b>Saúde mental é estratégia de negócio.</b><span class="nov-date">28 de novembro de 2026</span><span class="nov-more">Leia mais <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div><p class="nov-cta"><a class="btn" href="#novidades">Ver todas as novidades <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+    <div class="wrap"><div class="head nov-head"><div><span class="eyebrow">Novidades</span><h2>O que nos move também vira pauta.</h2></div></div><p class="lede nov-lede">Notícias, artigos, entrevistas e coberturas de eventos que conectam a atuação da MAIS QUE IDEIAS aos debates sobre desenvolvimento humano, saúde mental e liderança.</p><div class="nov-grid"><a class="nov-card" href="https://www.instagram.com/p/DhX0nw9oIqs/" target="_blank" rel="noopener"><img class="nov-img" src="img/nov/natal.jpg" alt="Mãos segurando uma vela acesa" loading="lazy" width="800" height="528"><span class="eyebrow">Datas que importam</span><b>Que a luz da graça nos alcance.</b><span class="nov-date">25 de dezembro de 2026</span><span class="nov-more">Leia mais <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="nov-card" href="https://www.instagram.com/p/DgZt2LwkTBM/" target="_blank" rel="noopener"><img class="nov-img" src="img/nov/lider.jpg" alt="Muitas figuras escuras enfileiradas" loading="lazy" width="800" height="528"><span class="eyebrow">Conexões em ação</span><b>“O papel do líder não é desenvolver pessoas. É criar espaço para as pessoas se desenvolverem.” Conrado Schlochauer</b><span class="nov-date">30 de novembro de 2026</span><span class="nov-more">Leia mais <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="nov-card" href="https://www.instagram.com/p/DgSTtZ1kYS-/" target="_blank" rel="noopener"><img class="nov-img" src="img/nov/forum.jpg" alt="Plateia e palco do Fórum Capixaba de Saúde Corporativa" loading="lazy" width="800" height="528"><span class="eyebrow">Em pauta</span><b>Saúde mental é estratégia de negócio.</b><span class="nov-date">28 de novembro de 2026</span><span class="nov-more">Leia mais <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div><p class="nov-cta"><a class="btn" href="#novidades">Ver todas as novidades <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
   </section>
 
   <section class="sec band">
@@ -3038,7 +3119,7 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       <div class="stack rise">
         <span class="eyebrow">Quem conduz</span>
         <h2>Quem já esteve do outro lado da mesa.</h2>
-        <div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div>
+        <div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div></div>
         <p>Laisa Brêda, psicanalista, atua há mais de 20 anos no ambiente corporativo, com mais de 15 em gestão, em indústria, comércio B2B, varejo e e-commerce, distribuição, logística e serviços. Conhece de perto processos, projetos e a rotina de quem lidera, e já treinou mais de 300 profissionais em diferentes áreas e posições.</p>
         <p>Alia essa vivência a pós-graduações em Psicanálise e em Neurociência e Desenvolvimento Humano e à formação clínica em Psicanálise Contemporânea, que segue aprofundando.</p>
         <p><em>Por isso, o <span class="nm">LIDERAR<span>-se</span></span> fala a língua de quem decide e escuta o que os indicadores não mostram.</em></p>
@@ -3434,11 +3515,11 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
       </div>
       <div class="lid3-media rise">
         <img src="img/laisa-sentada.jpg" alt="Laisa Brêda sentada" width="1086" height="1448" loading="lazy">
-        <div class="lid3-card"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div>
+        <div class="lid3-card"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div></div>
       </div>
     </div>
     <div class="wrap lead2 bio v4-only">
-      <figure class="lead-photo rise"><img src="img/laisa-sentada.jpg" alt="Laisa Brêda sentada" width="1086" height="1448" loading="lazy"><figcaption><b>Laisa Brêda</b>Psicanalista e fundadora da MAIS QUE IDEIAS</figcaption><div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div><div><b>3 MBAs</b><span>em gestão, logística e finanças</span></div></div></figure>
+      <figure class="lead-photo rise"><img src="img/laisa-sentada.jpg" alt="Laisa Brêda sentada" width="1086" height="1448" loading="lazy"><figcaption><b>Laisa Brêda</b>Psicanalista e fundadora da MAIS QUE IDEIAS</figcaption><div class="stats"><div><b>+20 anos</b><span>de experiência corporativa</span></div><div><b>15 anos</b><span>em cargos de gestão</span></div><div><b>+300</b><span>pessoas treinadas ao longo da carreira</span></div></div></figure>
       <div class="stack rise">
         <span class="eyebrow">Quem lidera</span>
         <h2>Da vida nas empresas à escuta de cada história.</h2>
@@ -3856,10 +3937,10 @@ body.menu-open.o2 .top .menu-btn{border-color:rgba(38,36,35,.4)!important}
 <path class="letra" fill="#2a2a2a" d="M870.85 337.48L815.68 460.04H839.43L882.14 360.28L905.03 413.77H871.39L865.16 431.62H912.66L924.83 460.03H948.16L935.46 431.61H943.33L937.31 413.74H927.42L893.22 337.48H870.85Z"/>
 <path class="letra" fill="#2a2a2a" d="M1046 346.68L1038.84 364.32C1030.11 359.79 1021.41 356.25 1011.53 355.11C1000.87 353.88 981.51 354.68 979 368.36C978.41 371.48 978.66 374.9 980.31 377.67C984.17 384.18 993.88 386.15 1000.6 387.84C1018 392.22 1045.25 395.71 1050.15 416.87C1052.01 424.88 1051.07 433.63 1047.14 440.86C1039.07 455.79 1021.62 461.12 1005.66 461.63C987.18 462.22 968.39 458.26 953.41 447.03L961.32 429.52C969.56 435.16 978.39 439.48 988.24 441.54C997.99 443.59 1010.19 444.16 1019.42 439.85C1022.97 438.2 1026.11 435.75 1027.55 432C1028.75 428.89 1028.86 425.44 1027.65 422.31C1024.62 414.34 1012.72 411.83 1005.42 410.06C988.8 406.03 964.49 402.54 957.85 383.86C955.02 375.94 955.51 366.09 959.04 358.49C963.84 348.16 973.42 341.75 984.09 338.56C1004.39 332.46 1027.85 336.13 1046 346.68Z"/>
 </g>
-</svg></a><p class="foot-motto">Toda transformação começa com pessoas.</p><p style="font-size:.86rem">Psicanálise on-line, desenvolvimento humano, saúde mental e liderança.</p></div>
+</svg></a><p style="font-size:.86rem">Psicanálise on-line, desenvolvimento humano, saúde mental e liderança.</p></div>
       <div><h4>Caminhos</h4><a href="#para-voce">Para você</a><a href="#encontrar-se">Método <span class="nm">ENCONTRAR<span>-se</span></span></a><a href="#para-empresas">Para empresas</a><a href="#liderar-se">Programa <span class="nm">LIDERAR<span>-se</span></span></a></div>
       <div><h4>Reflexões</h4><a href="#projetos">Projetos</a><a href="#graos">Psicanálise em Grãos</a><a href="#novidades">Novidades</a><a href="#sobre">Sobre</a></div>
-      <div><h4>Conexões</h4><a href="#contato">Contato</a><a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">WhatsApp (27) 99877-7500</a><span class="foot-mail">contato@maisqueideias.com</span><div class="foot-soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/ic/instagram-branco.png" alt="" width="24" height="24"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/ic/youtube-branco.png" alt="" width="24" height="24"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn da MAIS QUE IDEIAS"><img src="img/ic/linkedin-branco.png" alt="" width="24" height="24"></a></div></div>
+      <div><h4>Conexões</h4><a href="https://wa.me/5527998777500?text=Ol%C3%A1%2C%20Laisa%21%20Gostaria%20de%20agendar%20uma%20primeira%20conversa." target="_blank" rel="noopener">WhatsApp (27) 99877-7500</a><span class="foot-mail">contato@maisqueideias.com</span><div class="foot-soc"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/ic/instagram-branco.png" alt="" width="24" height="24"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/ic/youtube-branco.png" alt="" width="24" height="24"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn da MAIS QUE IDEIAS"><img src="img/ic/linkedin-branco.png" alt="" width="24" height="24"></a></div></div>
     </div>
     <p class="urgencia">Nós não atendemos situações de urgência. Se você estiver em sofrimento intenso, ligue <b>188</b> (CVV, gratuito, 24 horas) ou procure o serviço de saúde mais próximo. Em caso de emergência médica, ligue <b>192</b> (SAMU).</p>
     <div class="legal-line"><span>© <span id="ano">2026</span> MAIS QUE IDEIAS®. Todos os direitos reservados. · <a href="#privacidade">Privacidade e cookies</a></span><span>Laisa Brêda · Psicanalista</span></div>
