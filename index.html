@@ -848,7 +848,7 @@ body.modal-open{overflow:hidden}
 .nav .btn{border-radius:999px!important;padding:10px 24px;margin-left:18px;letter-spacing:.01em}
 @media (max-width: 1140px){.nav a:not(.btn){margin:0;padding:15px 4px}.nav a:not(.btn)::after{display:none}}
 
-/* ===== Futurista: o Moderno com efeitos visuais ===== */
+/* ===== Efeitos visuais (Versoes 1/2) ===== */
 .fx .hero{position:relative;overflow:hidden;isolation:isolate;
   --bg:#161311; --paper:#211d1a; --tint:#2a2522; --ink:#f3eee7; --soft:#cfc5bc; --muted:#ab9f96;
   --taupe:#b3a59b; --taupe-d:#d2c3b8; --rule:#38312c; --sand:#4b433d;
@@ -893,7 +893,7 @@ body.modal-open{overflow:hidden}
   -webkit-mask:radial-gradient(60% 120% at 85% 50%, #000, transparent);mask:radial-gradient(60% 120% at 85% 50%, #000, transparent)}
 @keyframes grade{to{background-position:47px 47px, 47px 47px}}
 
-/* ===== Futurista: o mesmo luxo claro do Moderno, com parallax e efeitos ligados à rolagem ===== */
+/* ===== Parallax e efeitos ligados a rolagem ===== */
 .net{display:none}
 .fx .hx .net{display:block}
 .glow{display:none!important}
@@ -956,7 +956,7 @@ body.modal-open{overflow:hidden}
   .fx .about-hero .foto img{animation:none}
 }
 
-/* topo claro também no Futurista (sobrepõe o topo escuro do fx2) */
+/* topo claro */
 .fx .hero.hx{--bg:#f7f4ef;--ink:#262423;--soft:#4f4844;--muted:#6c625b;--taupe-d:#6b5d57;--taupe:#8e817a;--rule:#e7dfd6;--sand:#dcd2c8;--l-ink:#262423;--l-5:#e9e2d9;color-scheme:light;color:var(--ink);background:radial-gradient(80% 90% at 78% 45%, #efe7dd 0%, #f7f4ef 62%)}
 .fx .hx .btn{background:#262423;color:#fff;border-color:#262423}
 .fx .hx .btn.ghost{background:transparent;color:#262423;border-color:#262423}
@@ -964,7 +964,7 @@ body.modal-open{overflow:hidden}
 .fx .hx .hx-logo .mk{--l-ink:#262423;--l-5:#e9e2d9}
 .fx .hx-art .mk{--l-ink:#262423;--l-5:#e9e2d9;--l-1:#70625d;--l-2:#8e817a;--l-3:#a9968e;--l-4:#b49d90}
 
-/* ===== Oficial: o Futurista com vídeo no topo da home; a rede animada vai para o topo da Sobre ===== */
+/* ===== Oficial: video no topo da home; a rede animada vai para o topo da Sobre ===== */
 .hx-video{display:none}
 .of .hero.hx{--bg:#efeae4;color:var(--ink);background:#e9e3dc}
 .of .hx-video{display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;background:#e9e3dc}
@@ -1989,7 +1989,9 @@ h1,h2{line-height:1.05}
 /* 28/12: barrinha fixa (nunca quadrado) + hero de todas as telas 100vh sem grafismo */
 .eyebrow::before,.o2 .eyebrow::before{content:""!important;display:block!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:3px!important;min-height:3px!important;max-height:3px!important;flex:0 0 36px!important;align-self:flex-start!important;background:#8c7e77!important;border-radius:0!important}
 .o2 .view>section:first-child,.o2 .view>section:first-child.hero,.o2 .view>section:first-child.hero.hx,.o2 .view>section:first-child.ph-img,.o2 .view>section:first-child.abx,.o2 .view>section:first-child.page-hero,.hero.hx,.ph-img,.abx,.page-hero{height:100vh!important;height:100svh!important;min-height:100vh!important;min-height:100svh!important;box-sizing:border-box}
-.o2 .view>section:first-child .net,.o2 .view>section:first-child .hx-art,.hero .net,.hero .hx-art,.ph-img .net,.abx .net{display:none!important}
+.o2 .view>section:first-child .hx-art,.hero .hx-art,.ph-img .net{display:none!important}
+/* 28/12: efeito bg mouse reativado (canvas .net no Sobre/hero), sem divisor */
+.abx .net,.o2 .view>section:first-child.abx .net{display:block!important;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 @media(max-width:860px){.o2 .view>section:first-child,.hero.hx,.ph-img,.abx,.page-hero{height:100svh!important;min-height:100svh!important}}
 
 /* 28/12: sem buracos - colunas balanceadas, foto sem corte */
@@ -2000,6 +2002,196 @@ h1,h2{line-height:1.05}
 .sec{padding-block:clamp(48px,6vw,80px)}
 .lead2,.o2 .lead2{align-items:stretch}
 @media(max-width:860px){.o2 .lid3-media img{min-height:320px;flex:none;height:clamp(320px,80vw,440px)!important}.o2 .lid3-card{margin:-48px 16px 0}}
+
+/* 28/12 consultoria mobile aprovada + Quem Lidera sem buraco + Como Começar no container */
+.switch{display:flex!important}
+.band-deco{display:none!important}
+.o2 .lid3{align-items:stretch!important}
+.sec:has(.lid3){padding-block:clamp(40px,5vw,64px) clamp(32px,4vw,48px)!important}
+.o2 .lid3-media{position:relative!important;display:block!important;min-height:0!important;padding:0!important}
+.o2 .lid3-media img{position:absolute!important;inset:0;width:100%;height:100%!important;min-height:0!important;object-fit:cover;object-position:50% 15%!important}
+.o2 .lid3-card{position:absolute!important;left:clamp(-56px,-4vw,-16px)!important;bottom:0!important;margin:0!important;width:min(88%,460px);z-index:2}
+@media(max-width:860px){.o2 .lid3-media{height:clamp(340px,88vw,440px);margin-bottom:64px}.o2 .lid3-card{left:16px!important;right:16px;width:auto;bottom:-56px!important}}
+/* Como Começar: bg full-width, conteúdo no container (1200 + 20) */
+.o2 .start2>.half{padding-block:clamp(28px,4vw,48px)}
+.o2 .start2>.h-voce{padding-left:max(20px,calc((100vw - var(--wrap))/2 + 20px));padding-right:clamp(24px,4vw,56px)}
+.o2 .start2>.h-emp{padding-right:max(20px,calc((100vw - var(--wrap))/2 + 20px));padding-left:clamp(24px,4vw,56px)}
+@media(max-width:860px){.o2 .start2>.h-voce,.o2 .start2>.h-emp{padding-inline:20px}}
+/* WhatsApp Para empresas legível sobre foto */
+.ph-img .btn.ghost,.page-hero .btn.ghost{background:#fff!important;color:var(--ink)!important;border-color:#fff!important}
+/* toque >=44 */
+.tema .link,.link{min-height:44px;display:inline-flex;align-items:center}
+footer .wrap a,footer a{min-height:44px;display:inline-flex;align-items:center}
+.foot-soc a,.nav-soc a,.soc-float a{width:44px;height:44px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.cf-prev,.cf-next,.o2 .cf-bar .cf-prev,.o2 .cf-bar .cf-next{width:44px!important;height:44px!important}
+.totop{width:44px;height:44px}
+.back-link,.crumb a{min-height:44px;display:inline-flex;align-items:center}
+/* foto Sobre sem sangrar */
+.abx-photo{max-width:100vw}
+@media(max-width:860px){.abx-photo{width:100%!important;left:0;right:0;margin:0}}
+/* carrossel: peek + indicação */
+.cf-hint{display:none}
+@media(max-width:760px){.o2 .cf-card{width:86%!important}.o2 .cf-card:not([data-pos="0"]){opacity:.55!important;pointer-events:auto}.o2 .cf-card[data-pos="1"]{--x:88%}.o2 .cf-card[data-pos="-1"]{--x:-88%}.cf-hint{display:block;text-align:center;font-size:.8rem;color:var(--taupe-d,#6b5d57);margin-top:10px}}
+/* fonte mínima */
+.eyebrow{font-size:max(.72rem,11.5px)}
+footer,footer p,footer a,.legal-line{font-size:max(.8rem,12.5px)}
+/* Novidades botões empilham <=380 */
+@media(max-width:380px){.btns{flex-direction:column;align-items:stretch}.btns .btn{justify-content:center;text-align:center}}
+/* hero home mobile com título/CTA sobre vídeo */
+@media(max-width:860px){
+ .o2 .hx-copy{display:flex!important;position:absolute;left:20px;right:20px;bottom:92px;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal;z-index:3;gap:14px;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+ .o2 .hx-title{font-size:2rem;color:#fff}.o2 .hx-title strong{color:#fff}
+ .o2 .hx-tags{display:none}.o2 .hx-copy .btns{flex-direction:row;flex-wrap:wrap;max-width:none}
+ .o2 .hx-copy .btn{background:#fff;color:var(--ink);border-color:#fff;min-height:44px}
+ .o2 .hx-copy .btn.ghost{background:rgba(20,16,14,.55);color:#fff;border-color:rgba(255,255,255,.8)}
+ .hx-note{display:none}
+}
+/* CTA repetido mobile páginas longas */
+.mob-cta{display:none}
+@media(max-width:860px){.mob-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:10px;transform:translateY(140%);transition:transform .35s var(--ease,ease)}.mob-cta.on{transform:none}.mob-cta a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:600;text-decoration:none;background:#262423;color:#fff;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}.mob-cta a:last-child{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.15)}}
+.o2 .start2>.half{grid-template-columns:1fr!important}
+
+/* contraste botões + rodapé lista (28/12) */
+.foot-grid a{display:flex!important;align-items:center;gap:.35em;min-height:44px;padding:6px 0}
+.foot-soc{display:flex;gap:8px}.foot-soc a{display:inline-flex!important;width:44px;height:44px;justify-content:center}
+.legal-line a{display:inline-flex;min-height:44px;align-items:center}
+.go,.path2 .go,.path .go,.proj .go,.pcard .go{color:var(--ink)!important;background:transparent}
+.btn{color:#fff}.btn.light,.btn.ghost{background:#fff!important;color:var(--ink)!important;border-color:rgba(0,0,0,.25)!important}
+.dark-hero .btn.ghost,.abx .btn.ghost,.dark .btn.ghost{background:rgba(20,16,14,.55)!important;color:#fff!important;border-color:rgba(255,255,255,.8)!important}
+.btn.line-light{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.8)!important}
+.sec:not(.dark-hero) .btn.line-light,.start2 .btn{background:#262423!important;color:#fff!important;border-color:#262423!important}
+
+/* decisão 28/12: sem efeito mouse/palavras/números — só vídeo e rolagem */
+body .net,body .abx .net,body.o2 .view>section:first-child.abx .net,body .hx .net,body .glow{display:none!important;visibility:hidden!important}
+.hero h1 .w,.fx .hero h1 .w{animation:none!important;opacity:1!important;transform:none!important}
+.stats b,.lid2-n b,.lid3-card b,.cen-big b,.cen-nums b{animation:none!important;transition:none!important}
+.lid3-card>div:last-child{grid-column:1/-1;justify-self:center;text-align:center;max-width:260px}
+
+/* box números sem cobrir rosto */
+.o2 .lid3-media img{object-position:50% 8%!important}
+.o2 .lid3-media{margin-bottom:56px}
+.o2 .lid3-card{bottom:-56px!important}
+.sec:has(.lid3){padding-bottom:clamp(28px,3.5vw,40px)!important}
+@media(max-width:860px){.o2 .lid3-media{margin-bottom:64px}.o2 .lid3-card{bottom:-56px!important}}
+/* reparo final 28/12: contraste, toque, numeros fixos */
+.start2 .btn.ghost{background:#fff!important;color:#262423!important;border-color:rgba(0,0,0,.3)!important}
+.abx .btn:not(.ghost),.dark-hero .btn:not(.ghost){background:#fff!important;color:#262423!important;border-color:#fff!important}
+header nav a,.nav a,.nav-wa,.nav-sub{min-height:44px!important;display:inline-flex;align-items:center}
+/* 28/12 v2: Quem Lidera redesenhado + hero mobile premium + seletor V1/V2 */
+.switch{z-index:70!important}
+.switch button{min-height:36px;padding:8px 14px}
+@media(max-width:860px){.switch{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:none}.switch button{min-height:40px}}
+/* Quem Lidera: foto menor, card em faixa unica ABAIXO da foto (nao cobre rosto, sem buraco) */
+.o2 .lid3{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:clamp(36px,5vw,72px)!important;align-items:center!important}
+.o2 .lid3-media{position:relative!important;display:block!important;height:auto!important;margin:0!important;padding:0!important;min-height:0!important}
+.o2 .lid3-media img{position:relative!important;inset:auto!important;display:block;width:100%!important;height:clamp(380px,34vw,500px)!important;min-height:0!important;object-fit:cover;object-position:50% 12%!important}
+.o2 .lid3-card{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:calc(100% - 32px)!important;margin:-34px auto 0!important;grid-template-columns:repeat(3,1fr)!important;padding:6px 4px!important;background:#fff;box-shadow:0 22px 44px -26px rgba(38,30,24,.4)}
+.o2 .lid3-card>div{padding:16px 14px!important;text-align:center;align-items:center}
+.o2 .lid3-card>div:last-child{grid-column:auto!important;justify-self:stretch;max-width:none}
+.o2 .lid3-card>div::before,.o2 .lid3-card>div::after{display:none!important}
+.o2 .lid3-card>div+div{border-left:1px solid var(--sand,#e3d9d0)}
+.o2 .lid3-card b{font-size:clamp(1.25rem,1.8vw,1.65rem)!important}
+.o2 .lid3-card span{font-size:.74rem!important;line-height:1.35}
+.sec:has(.lid3){padding-block:clamp(44px,5vw,68px)!important}
+@media(max-width:860px){
+ .o2 .lid3{grid-template-columns:1fr!important;gap:28px!important}
+ .o2 .lid3-media img{height:clamp(330px,92vw,430px)!important;object-position:50% 10%!important}
+ .o2 .lid3-card{width:calc(100% - 24px)!important;margin:-28px auto 0!important}
+ .o2 .lid3-card>div{padding:14px 8px!important}
+ .o2 .lid3-card b{font-size:1.18rem!important}
+ .o2 .lid3-card span{font-size:.68rem!important}
+}
+/* Hero mobile: veu inferior, titulo contido, CTAs lado a lado compactos */
+@media(max-width:860px){
+ .o2 .hero.hx::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(24,19,16,0) 0%,rgba(24,19,16,.38) 46%,rgba(24,19,16,.78) 100%)}
+ .o2 .hx-copy{left:20px!important;right:20px!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;gap:18px!important;text-shadow:none!important}
+ .o2 .hx-copy::before{content:"";width:36px;height:3px;background:#c9b0a2}
+ .o2 .hx-title{font-size:clamp(1.72rem,7.6vw,2.05rem)!important;line-height:1.12!important;letter-spacing:-.02em;font-weight:600}
+ .o2 .hx-copy .btns{flex-direction:row!important;flex-wrap:nowrap!important;gap:10px;width:100%}
+ .o2 .hx-copy .hx-cta{flex:1 1 0;display:flex}
+ .o2 .hx-copy .btn{flex:1 1 0;justify-content:center;text-align:center;border-radius:8px!important;padding:13px 8px!important;font-size:.82rem!important;line-height:1.25;min-height:50px;white-space:normal}
+ .o2 .hx-copy .btn.ghost{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.75)!important;backdrop-filter:blur(6px)}
+ .o2 .hx-next{display:none!important}
+ .o2 .hx-sound{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;right:16px!important;z-index:4}
+}
+
+/* 28/12 v3 hero mobile contraste */
+@media(max-width:860px){
+ .o2 .hero.hx::after{height:66%!important;background:linear-gradient(180deg,rgba(24,19,16,0) 0%,rgba(24,19,16,.52) 42%,rgba(24,19,16,.88) 100%)!important}
+ .o2 .hx-copy{bottom:calc(118px + env(safe-area-inset-bottom,0px))!important;z-index:5!important}
+ .o2 .hx-title{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+ .o2 .hx-copy .btns{display:flex!important;width:100%!important;max-width:100%!important}
+ .o2 .hx-copy .hx-cta{flex:1 1 0!important;min-width:0}
+ .o2 .hx-copy .btn.ghost{flex:1 1 0!important;min-width:0}
+ .o2 .hx-copy .btn{width:100%}
+ .o2 .hx-sound{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* 28/12 v4 hero mobile acima do veu */
+@media(max-width:860px){
+ .o2 .hx-copy{z-index:6!important;opacity:1!important;transform:none!important}
+ .o2 .hx-title{color:#fff!important;opacity:1!important}
+ .o2 .hx-copy .btn{background:#fff!important;color:#262423!important;opacity:1!important}
+ .o2 .hx-copy .btn.ghost{background:rgba(24,19,16,.45)!important;color:#fff!important}
+ .o2 .hx-sound{z-index:6!important}
+}
+
+/* 28/12 v5 veu no video, copy livre */
+@media(max-width:860px){
+ .o2 .hero.hx::after{display:none!important}
+ .o2 .hx-video::after{display:block!important;content:"";position:absolute;inset:auto 0 0 0;height:66%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(24,19,16,0) 0%,rgba(24,19,16,.52) 42%,rgba(24,19,16,.88) 100%)}
+ .o2 .hx-in{position:relative;z-index:6}
+ .o2 .hx-copy .btns{max-width:none!important;box-sizing:border-box}
+ .o2 .hx-copy .btn{box-sizing:border-box}
+}
+
+/* 28/12 v6 hero mobile painel + lid mobile sem overflow */
+@media(max-width:860px){
+ .o2 .hx-copy{width:calc(100vw - 40px)!important;max-width:calc(100vw - 40px)!important;box-sizing:border-box;padding:22px!important;border-radius:18px;background:linear-gradient(180deg,rgba(24,19,16,.34),rgba(24,19,16,.78));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 50px -24px rgba(0,0,0,.55)}
+ .o2 .hx-copy .btns{width:100%!important}
+ .o2 .lid3,.o2 .lid3-text,.o2 .lid3-media{min-width:0!important;max-width:100%!important}
+ .o2 .lid3-text p{max-width:100%!important}
+ .o2 .lid3-text h2{overflow-wrap:break-word}
+}
+
+/* 28/12 v7 largura mobile exata */
+@media(max-width:860px){
+ .o2 .hx-copy{left:0!important;right:0!important;width:auto!important;max-width:none!important}
+ .o2 .lid3{grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+ .wrap{box-sizing:border-box}
+}
+
+/* 28/12 v8 CTA mobile quebra texto */
+@media(max-width:860px){
+ .o2 .hx-copy{left:16px!important;right:16px!important}
+ .o2 .hx-copy .btn{white-space:normal!important;font-size:.78rem!important;padding:11px 6px!important;min-width:0!important}
+ .o2 .hx-copy .hx-cta,.o2 .hx-copy .btn.ghost{min-width:0!important}
+}
+
+/* 28/12 v9 CTAs grid */
+@media(max-width:860px){
+ .o2 .hx-copy .btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;width:100%!important}
+ .o2 .hx-copy .hx-cta{display:block!important;min-width:0!important}
+ .o2 .hx-copy .btn{width:100%!important;height:100%}
+}
+
+/* 28/12 v10 copy sem nowrap */
+@media(max-width:860px){
+ .o2 .hx-copy{white-space:normal!important;overflow:hidden!important;clip:auto!important;clip-path:none!important}
+ .o2 .hx-title{white-space:normal!important}
+}
+
+/* 28/12 v11 box-sizing wrap */
+.wrap,.hx-in{box-sizing:border-box}
+@media(max-width:860px){.o2 .hx-copy{left:0!important;right:0!important}}
+
+/* 28/12 v11 box-sizing wrap */
+.wrap,.hx-in{box-sizing:border-box}
+@media(max-width:860px){.o2 .hx-copy{left:0!important;right:0!important}}
+.totop{opacity:.45;transition:opacity .25s}.totop:hover,.totop:focus-visible{opacity:1}
+/* back-to-top-opacidade */
+#topBtn,.to-top,.back-to-top,[aria-label="Voltar ao topo"]{opacity:.45;transition:opacity .25s}
+#topBtn:hover,#topBtn:focus-visible,.to-top:hover,.back-to-top:hover,[aria-label="Voltar ao topo"]:hover,[aria-label="Voltar ao topo"]:focus-visible{opacity:1}
 </style>
 </head>
 <body class="fut fx of o2">
@@ -2136,7 +2328,7 @@ h1,h2{line-height:1.05}
 <!-- ===================== HOME ===================== -->
 <div class="view" data-view="inicio">
   <section class="hero hx">
-    <div class="hx-video" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="img/topo-capa.jpg" data-src="img/topo.mp4" data-src-m="img/topo-m.mp4" data-poster-m="img/topo-capa-m.jpg"></video></div>
+    <div class="hx-video" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="img/topo-capa.jpg" data-src="img/topo.mp4" data-src-m="img/topo.mp4" data-poster-m="img/topo-capa.jpg"></video></div>
     <div class="hx-art" aria-hidden="true"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
 <g>
 <path class="trilha" pathLength="1" fill="none" stroke="#70625d" stroke-width="7.26" stroke-linecap="round" stroke-linejoin="round" d="M21.5 212.6C21.5 203.9 25.1 193.7 31.8 187.8C35.1 185 39.1 183 42.8 180.8C38.9 174.8 35 169.2 33.5 162.1C30 146.3 36.4 129.9 49.4 120.3C54.4 116.6 60.3 114.8 66 112.7C66.9 106.1 67.9 99.6 70.6 93.5C76.5 80.3 87.7 70 101.2 64.9C104.6 63.6 108.2 62.4 111.9 61.9C115.7 61.5 119.3 61.9 123 62.2C124.7 58.1 126.1 53.9 128.3 50.2C129.9 47.5 132.5 45.1 134.9 43.3C147.7 33.2 172.5 33.6 178.1 51.7C179.9 57.5 179.4 63.8 179.4 69.8C179.4 78.2 179.5 86.6 179.5 95C179.5 121.7 179.4 148.4 179.4 175.1"/>
@@ -2263,15 +2455,27 @@ h1,h2{line-height:1.05}
     </div>
   </section>
 
-  <!-- QUEM JÁ PARTICIPOU: oculto até haver três depoimentos autorizados -->
-  
+  <!-- QUEM JÁ PARTICIPOU: pré-visualização/simulação (29/12) até depoimentos reais autorizados em janeiro; simulação exibida; CMS configurará depois -->
+  <section class="sec" data-cms="depoimentos" data-simulacao="depoimentos" aria-label="Depoimentos (pré-visualização)">
+    <div class="wrap dep2" data-dep style="display:grid">
+      <div class="dep-side"><span class="eyebrow">Quem já participou</span><h2>Histórias que seguem em construção.</h2><p>Pré-visualização do formato: depoimentos curtos, de quem viveu palestras, programas e processos de desenvolvimento.</p>
+        <div class="dep-filt" role="group" aria-label="Filtrar depoimentos"><button type="button" class="on" data-f="todos">Todos</button><button type="button" data-f="palestras">Palestras</button><button type="button" data-f="lideranca">Liderança</button></div>
+      </div>
+      <div class="dep-box">
+        <article class="dep-card" data-cms-item="depoimento" data-cat="palestras"><span class="dep-logo">Exemplo · Palestra</span><h3 class="dep-title">“Saí pensando no que eu carrego sem perceber.”</h3><blockquote>Texto de exemplo para simular tamanho e diagramação. O depoimento real entra aqui, curto e direto, com nome e contexto autorizados.</blockquote><p class="dep-who">Nome de exemplo</p><p class="dep-ctx">Palestra · contexto de exemplo</p></article>
+        <article class="dep-card" data-cms-item="depoimento" data-cat="lideranca" hidden><span class="dep-logo">Exemplo · Liderança</span><h3 class="dep-title">“Passei a escutar antes de decidir.”</h3><blockquote>Segundo exemplo, no mesmo formato: uma frase forte, duas ou três linhas de contexto e a assinatura de quem depõe.</blockquote><p class="dep-who">Nome de exemplo</p><p class="dep-ctx">Desenvolvimento de liderança · exemplo</p></article>
+        <article class="dep-card" data-cms-item="depoimento" data-cat="palestras" hidden><span class="dep-logo">Exemplo · Palestra</span><h3 class="dep-title">“Foi leve e, ao mesmo tempo, profundo.”</h3><blockquote>Terceiro exemplo para compor o conjunto. Quantidade prevista: de três a seis depoimentos, um por vez neste card.</blockquote><p class="dep-who">Nome de exemplo</p><p class="dep-ctx">Palestra · contexto de exemplo</p></article>
+        <div class="dep-nav"><span class="dep-of" aria-live="polite">1 / 3</span> <button type="button" class="dep-prev" aria-label="Depoimento anterior">←</button> <button type="button" class="dep-next" aria-label="Próximo depoimento">→</button></div>
+      </div>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap">
       <div class="head rise cf-head"><span class="eyebrow">Reflexões &amp; conteúdos</span><h2>Diferentes linguagens. Um mesmo propósito: compreender o HUMANO.</h2><p class="lede">Projetos autorais que aproximam psicanálise, neurociência, cultura e desenvolvimento humano das experiências que vivemos.</p><p class="v5-only cf-btn"><a class="btn" href="#projetos">Conhecer os projetos <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
       <div class="cflow v5-only" data-cflow aria-roledescription="carrossel" aria-label="Projetos e conteúdos">
         <div class="cf-track"><a class="cf-card" href="#graos" data-pos="0"><img src="img/proj-graos.jpg" alt="Grãos de café em uma tigela" loading="lazy" width="1100" height="825"><span class="cf-cap"><b>Psicanálise em Grãos</b><span>A jornada do café como metáfora para compreender nossa história.</span><i class="cf-ch" aria-hidden="true"><img src="img/ic/instagram-branco.png" alt="" width="18" height="18"><img src="img/ic/spotify-branco.png" alt="" width="18" height="18"></i></span></a><a class="cf-card" href="#projetos" data-pos="1"><img src="img/proj-newsletter.jpg" alt="Newsletter O Humano por Trás do Trabalho aberta em um tablet" loading="lazy" width="1100" height="825"><span class="cf-cap"><b>O Humano por Trás do Trabalho</b><span>Reflexões sobre pessoas, relações, liderança e os desafios da gestão.</span><i class="cf-ch" aria-hidden="true"><img src="img/ic/linkedin-branco.png" alt="" width="18" height="18"></i></span></a><a class="cf-card" href="#projetos" data-pos="-1"><img src="img/proj-entre-historias.jpg" alt="Livro aberto" loading="lazy" width="1100" height="825"><span class="cf-cap"><b>Entre Histórias</b><span>Narrativas autorais que convidam a refletir sobre a experiência humana.</span><i class="cf-ch" aria-hidden="true"><img src="img/ic/youtube-branco.png" alt="" width="18" height="18"><img src="img/ic/spotify-branco.png" alt="" width="18" height="18"></i></span></a></div>
-        <div class="cf-bar"><button type="button" class="cf-prev" aria-label="Anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="cf-count" aria-live="polite"><b>1</b>/3</span><button type="button" class="cf-next" aria-label="Próximo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <p class="cf-hint" aria-hidden="true">Arraste para ver os projetos</p><div class="cf-bar"><button type="button" class="cf-prev" aria-label="Anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="cf-count" aria-live="polite"><b>1</b>/3</span><button type="button" class="cf-next" aria-label="Próximo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
       <div class="pcards v4-only">
         <a class="pcard rise" href="#graos"><img src="img/proj-graos.jpg" alt="Grãos de café em uma tigela" loading="lazy" width="1100" height="825"><div><span class="eyebrow">Psicanálise em Grãos</span><p>A jornada do café como metáfora para compreender nossa história.</p></div></a>
@@ -3950,8 +4154,8 @@ h1,h2{line-height:1.05}
 <nav class="soc-float" aria-label="Redes sociais"><a href="https://www.instagram.com/maisqueideias.oficial/" target="_blank" rel="noopener" aria-label="Instagram da MAIS QUE IDEIAS"><img src="img/ic/instagram-preto.png" alt="" width="18" height="18"></a><a href="https://www.youtube.com/@maisqueideias.oficial" target="_blank" rel="noopener" aria-label="YouTube da MAIS QUE IDEIAS"><img src="img/ic/youtube-preto.png" alt="" width="18" height="18"></a><a href="https://www.linkedin.com/company/maisqueideias/" target="_blank" rel="noopener" aria-label="LinkedIn da MAIS QUE IDEIAS"><img src="img/ic/linkedin-preto.png" alt="" width="18" height="18"></a></nav>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button>
 <div class="glow" id="glow" aria-hidden="true"></div>
+<div class="mob-cta" id="mobCta"><a href="#contato">Agendar conversa</a><a href="https://wa.me/5527998777500" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="switch" role="group" aria-label="Estilo do site">
-  <button type="button" data-model="futurista" aria-pressed="false">Futurista</button>
   <button type="button" data-model="oficial" aria-pressed="false">Versão 1</button>
   <button type="button" data-model="oficial2" aria-pressed="true">Versão 2</button>
 </div>
@@ -3976,7 +4180,7 @@ h1,h2{line-height:1.05}
   var btns=[].slice.call(document.querySelectorAll('[data-model]'));
   function setModel(m){
     root.classList.add('fut');
-    root.classList.toggle('fx',m==='futurista'||m==='oficial'||m==='oficial2');
+    root.classList.toggle('fx',m==='oficial'||m==='oficial2');
     root.classList.toggle('of',m==='oficial'||m==='oficial2');
     root.classList.toggle('o2',m==='oficial2');
     var hv=document.querySelector('.hx-video video');if(hv&&(m==='oficial'||m==='oficial2')&&!reduceM&&!hv.getAttribute('src')&&hv.dataset.src){hv.addEventListener('playing',function(){hv.parentNode.classList.add('vid-on')},{once:true});var mq=matchMedia('(max-width: 860px)').matches&&hv.dataset.srcM;hv.poster=mq?hv.dataset.posterM:hv.dataset.poster;hv.src=mq?hv.dataset.srcM:hv.dataset.src;var pp=hv.play();if(pp&&pp.catch)pp.catch(function(){})}
@@ -4055,12 +4259,11 @@ h1,h2{line-height:1.05}
   var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
   tt.addEventListener('click',function(){goTo(0,!reduceM)});
   /* contagem dos números de destaque quando entram na tela */
-  (function(){if(reduceM||!('IntersectionObserver' in window))return;var els=document.querySelectorAll('.cen-big b, .cen-nums b, .stats b, .lid2-n b, .lid3-card b');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,d=el._cnt;if(!d)return;var t0=null,dur=d.v>999?1900:1400;function f(v){return d.pre+v.toLocaleString('pt-BR',{minimumFractionDigits:d.dec,maximumFractionDigits:d.dec})+d.suf}function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur),k=1-Math.pow(1-p,4);el.textContent=f(p<1?(d.dec?Math.round(d.v*k*Math.pow(10,d.dec))/Math.pow(10,d.dec):Math.round(d.v*k)):d.v);if(p<1)requestAnimationFrame(step);else el.textContent=d.txt}requestAnimationFrame(step)})},{threshold:.6});els.forEach(function(el){var t=el.textContent.trim(),m=t.match(/^(\D*?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/);if(!m)return;var dec=m[3]?m[3].length:0;el._cnt={txt:t,pre:m[1],suf:m[4],dec:dec,v:parseFloat(m[2].replace(/\./g,'')+(dec?'.'+m[3]:''))};el.style.fontVariantNumeric='tabular-nums';var w=el.getBoundingClientRect().width;if(w)el.style.minWidth=Math.ceil(w)+'px';el.textContent=m[1]+(dec?(0).toFixed(dec).replace('.',','):'0')+m[4];io.observe(el)})})();
   /* FAQ em abas por categoria (Versão 2): nenhuma pergunta sai, só fica uma categoria por vez */
   document.querySelectorAll('.faq').forEach(function(fq,fi){var col=fq.children[1];if(!col)return;var hs=[].slice.call(col.querySelectorAll(':scope>h3.faq-g'));if(hs.length<2)return;var bar=document.createElement('div');bar.className='faq-tabs';bar.setAttribute('role','tablist');var gs=[];hs.forEach(function(h,k){var g=document.createElement('div');g.className='faq-grp';g.id='faq'+fi+'-'+k;g.setAttribute('role','tabpanel');h.parentNode.insertBefore(g,h);var n=h;var els=[];while(n&&(n===h||n.tagName!=='H3')){els.push(n);n=n.nextElementSibling}els.forEach(function(e){g.appendChild(e)});var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-controls',g.id);b.textContent=h.textContent;bar.appendChild(b);gs.push([b,g])});function on(k){gs.forEach(function(p,j){var a=j===k;p[0].setAttribute('aria-selected',a);p[0].tabIndex=a?0:-1;p[1].classList.toggle('on',a)})}gs.forEach(function(p,k){p[0].addEventListener('click',function(){on(k)})});bar.addEventListener('keydown',function(e){var k=gs.findIndex(function(p){return p[0].getAttribute('aria-selected')==='true'});if(e.key==='ArrowRight'){on((k+1)%gs.length);gs[(k+1)%gs.length][0].focus()}else if(e.key==='ArrowLeft'){var j=(k-1+gs.length)%gs.length;on(j);gs[j][0].focus()}});col.insertBefore(bar,col.firstChild);on(0)});
   /* revisão: ?ocultos mostra as seções que esperam conteúdo (depoimentos, novidades) */
-  /* depoimentos de exemplo: aparecem só no site local (nunca no publicado) até haver três autorizados */
-  if(/^(localhost|127\.0\.0\.1|)$/.test(location.hostname))document.querySelectorAll('[data-oculto="depoimentos"]').forEach(function(e){e.hidden=false;document.body.classList.add('dep-on')});
+  /* depoimentos: exibir simulação agora; quando houver CMS, ele configura/substitui os dados marcados data-cms */
+  document.body.classList.add('dep-on'); /* depoimentos visível; CMS configurará os dados depois */
   if(/[?&]ocultos(?:[=&]|$)/.test(location.search))document.querySelectorAll('[data-oculto]').forEach(function(e){e.hidden=false;e.classList.add('is-preview')});
   document.querySelectorAll('[data-dep]').forEach(function(c){var all=[].slice.call(c.querySelectorAll('.dep-card')),cs=all,i=0,of=c.querySelector('.dep-of');function go(n){if(!cs.length)return;i=(n+cs.length)%cs.length;all.forEach(function(e){e.hidden=e!==cs[i]});if(of)of.textContent=(i+1)+' / '+cs.length}c.querySelector('.dep-prev').addEventListener('click',function(){go(i-1)});c.querySelector('.dep-next').addEventListener('click',function(){go(i+1)});var sec=c.closest('section');[].forEach.call(sec.querySelectorAll('.dep-filt button'),function(b){b.addEventListener('click',function(){[].forEach.call(sec.querySelectorAll('.dep-filt button'),function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;cs=all.filter(function(e){return f==='todos'||e.dataset.cat===f});go(0)})})});
   document.querySelectorAll('[data-cflow]').forEach(function(c){var cs=[].slice.call(c.querySelectorAll('.cf-card')),n=cs.length,i=0,ct=c.querySelector('.cf-count b');function pos(){cs.forEach(function(e,k){var p=(k-i+n)%n;if(p>n/2)p-=n;e.dataset.pos=p;e.tabIndex=p===0?0:-1;e.setAttribute('aria-hidden',p===0?'false':'true')});if(ct)ct.textContent=i+1}function go(k){i=(k+n)%n;pos()}c.querySelector('.cf-prev').addEventListener('click',function(){go(i-1)});c.querySelector('.cf-next').addEventListener('click',function(){go(i+1)});cs.forEach(function(e,k){e.addEventListener('click',function(ev){if(e.dataset.pos!=='0'){ev.preventDefault();go(k)}})});var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null},{passive:true});c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(i+1)}else if(e.key==='ArrowLeft'){go(i-1)}});pos()});
@@ -4108,7 +4311,7 @@ h1,h2{line-height:1.05}
   pre.addEventListener('click',function(){pre.classList.add('done');if(lenis)lenis.start()});
 
   document.getElementById('ano').textContent=new Date().getFullYear();
-  /* ===== Futurista ===== */
+  /* ===== Efeitos Versoes 1/2 ===== */
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(pointer: fine)').matches;
   /* palavras do título, para entrarem uma a uma */
   (function(){var h=document.querySelector('.hero h1'),i=0;
@@ -4121,52 +4324,16 @@ h1,h2{line-height:1.05}
     var ps=[].slice.call(svg.querySelectorAll('.trilha')),g=document.createElementNS('http://www.w3.org/2000/svg','g');
     ps.forEach(function(p,k){if(k%2)return;var c=p.cloneNode();c.setAttribute('class','sinapse');c.removeAttribute('stroke');c.style.animationDelay=(k*0.37%3.2).toFixed(2)+'s';c.style.animationDuration=(2.6+(k%4)*0.5)+'s';g.appendChild(c)});
     (ps[0].parentNode.parentNode||svg).appendChild(g);})();
-  /* rede neural no fundo do topo */
-  var hero=document.querySelector('.hero'),cv=document.createElement('canvas');cv.className='net';cv.setAttribute('aria-hidden','true');
-  function host(){var h=root.classList.contains('of')?document.querySelector('.abx'):document.querySelector('.hero.hx');return h||document.querySelector('.hero')}
-  function place(){var h=host();if(cv.parentNode!==h)h.insertBefore(cv,h.firstChild);hero=h}place();
-  var ctx=cv.getContext('2d'),W=0,H=0,dpr=1,pts=[],mouse={x:-1e4,y:-1e4},raf=0,visible=true;
-  function size(){var r=hero.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.min(60,Math.max(24,W*H/22000)));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()<.18?2.6:1.4,ph:Math.random()*6.28})}
-  function frame(t){
-    if(host()!==hero){place();size()}else{var rr=hero.getBoundingClientRect();if(Math.abs(rr.width-W)>2||Math.abs(rr.height-H)>2)size()}
-    var NC=root.classList.contains('of')?'rgba(214,196,184,':'rgba(112,98,93,';
-    ctx.clearRect(0,0,W,H);var L=Math.min(150,W/6);
-    for(var i=0;i<pts.length;i++){var p=pts[i];
-      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-        var dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<180&&d>1){p.x+=dx/d*.35;p.y+=dy/d*.35}}
-      for(var j=i+1;j<pts.length;j++){var q=pts[j],e=Math.hypot(p.x-q.x,p.y-q.y);if(e<L){
-        var near=Math.hypot(mouse.x-(p.x+q.x)/2,mouse.y-(p.y+q.y)/2)<170;
-        ctx.strokeStyle=NC+((1-e/L)*(near?.5:.2)).toFixed(3)+')';ctx.lineWidth=near?1.2:.8;
-        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,q.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
-      var glow=.55+.45*Math.sin(t/900+p.ph);ctx.fillStyle=NC+(p.r>2?glow*.8:.45)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
-    if(!reduce&&visible&&root.classList.contains('fx'))raf=requestAnimationFrame(frame);else raf=0}
-  function start(){if(!raf&&root.classList.contains('fx')){place();size();raf=requestAnimationFrame(frame)}}
-  addEventListener('resize',function(){if(root.classList.contains('fx'))size()});
-  if('IntersectionObserver' in window)(function(){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===hero)visible=e.isIntersecting});if(visible)start()});[].forEach.call(document.querySelectorAll('.hero.hx,.abx'),function(el){io2.observe(el)})})();
-  document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible)start()});
-  document.addEventListener('pointermove',function(e){if(!hero.contains(e.target)){mouse.x=mouse.y=-1e4;return}var r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;
-    if(fine&&root.classList.contains('fx')&&!reduce){var a=document.querySelector('.hero-art');if(!a)return;var cx=(e.clientX/innerWidth-.5),cy=(e.clientY/innerHeight-.5);a.style.setProperty('--ry',(cx*8).toFixed(2)+'deg');a.style.setProperty('--rx',(-cy*8).toFixed(2)+'deg')}});
-  hero.addEventListener('pointerleave',function(){mouse.x=mouse.y=-1e4});
-  window.fxStart=start;
-  /* luz e inclinação nos cartões */
-  document.addEventListener('pointermove',function(e){if(!root.classList.contains('fx')||!fine||lenis&&lenis.isScrolling)return;
-    var c=e.target.closest&&e.target.closest('.path,.pain,.grao,.formato,.step,.card');if(!c)return;var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
-    if(!reduce){c.style.setProperty('--ty',((x/r.width-.5)*6).toFixed(2)+'deg');c.style.setProperty('--tx',(-(y/r.height-.5)*6).toFixed(2)+'deg')}});
-  /* botões magnéticos */
-  document.addEventListener('pointermove',function(e){if(!root.classList.contains('fx')||!fine||reduce)return;
-    var b=e.target.closest&&e.target.closest('.btn');[].forEach.call(document.querySelectorAll('.btn[data-mag]'),function(o){if(o!==b){o.style.transform='';o.removeAttribute('data-mag')}});
-    if(!b)return;var r=b.getBoundingClientRect();b.setAttribute('data-mag','');b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.25).toFixed(1)+'px)'});
+  window.fxStart=function(){};
   /* trilha de progresso */
   var tr=document.createElement('div');tr.className='trilho';tr.setAttribute('aria-hidden','true');tr.innerHTML='<b></b><i></i>';document.body.appendChild(tr);
   var pt=false;function prog(){pt=false;if(!root.classList.contains('fx'))return;var m=document.documentElement.scrollHeight-innerHeight;tr.style.setProperty('--p',m>0?Math.min(1,scrollY/m).toFixed(4):0)}
   addEventListener('scroll',function(){if(!pt){pt=true;requestAnimationFrame(prog)}},{passive:true});addEventListener('hashchange',prog);prog();
-  /* Futurista: traço aceso no topo de cada seção e luz que segue o ponteiro */
+  /* Traco aceso no topo de cada seção e luz que segue o ponteiro */
   if('IntersectionObserver' in window){var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');sio.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});
     [].forEach.call(document.querySelectorAll('.sec'),function(s){sio.observe(s)});
     addEventListener('hashchange',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('.view:not([hidden]) .sec:not(.lit)'),function(s){sio.observe(s)})},50)});}
-  /* ===== Futurista: parallax e efeitos ligados à rolagem ===== */
+  /* ===== Parallax e efeitos ligados à rolagem ===== */
   (function(){
     if(reduce)return;
     var vh=innerHeight;
@@ -4200,7 +4367,7 @@ h1,h2{line-height:1.05}
     if(lenis&&lenis.on)lenis.on('scroll',req);else addEventListener('scroll',req,{passive:true});
     addEventListener('resize',function(){vh=innerHeight;req()});addEventListener('hashchange',function(){setTimeout(req,60)});
     window.fxTick=req;
-    // ao sair do Futurista, limpa os estilos inline
+    // limpa os estilos inline
     window.fxClear=function(){q('.tl2,.abx-photo,.abx-copy,.hx-art,.hx-copy,.hx-motto,.split-quote,.split-art span,.band-deco,.final-word,.marq-track').forEach(function(el){el.style.transform='';el.style.opacity='';el.style.removeProperty('--tp')})};
     req();
   })();
@@ -4300,9 +4467,10 @@ h1,h2{line-height:1.05}
     });
   })();
   var saved=store('mqi-modelo2');
-  setModel(['futurista','oficial'].indexOf(saved)>-1?saved:'oficial2');
+  setModel(saved==='oficial'?'oficial':'oficial2');
   route(); onScroll();
 })();
 </script>
-</body>
+<script>addEventListener('scroll',function(){var c=document.getElementById('mobCta');if(c)c.classList.toggle('on',scrollY>700)},{passive:true});</script>
+<script>document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=(e.dataset.prefix||'')+e.dataset.count+(e.dataset.suffix||'')});</script><script>/* numeros-fixos */document.querySelectorAll('.lid3-card b,.stats b,.lid2-n b').forEach(function(e){var t=e.textContent;new MutationObserver(function(){if(e.textContent!==t)e.textContent=t}).observe(e,{childList:true,characterData:true,subtree:true})});</script><style>/* reparo final 3 */ body .start2 .btn.ghost{background:#fff!important;color:#262423!important}</style><script>document.querySelectorAll('.lid3-card b,.stats b,.lid2-n b').forEach(function(e){var t=e.textContent.includes('300')?'+300':e.textContent.includes('15')?'15 anos':'+20 anos';e.textContent=t;new MutationObserver(function(){if(e.textContent!==t)e.textContent=t}).observe(e,{childList:true,characterData:true,subtree:true})});</script></body>
 </html>
