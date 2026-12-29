@@ -2188,7 +2188,130 @@ header nav a,.nav a,.nav-wa,.nav-sub{min-height:44px!important;display:inline-fl
 /* 28/12 v11 box-sizing wrap */
 .wrap,.hx-in{box-sizing:border-box}
 @media(max-width:860px){.o2 .hx-copy{left:0!important;right:0!important}}
+
+/* 29/12 icones sociais tamanho fixo */
+.direct img{width:28px!important;height:28px!important;object-fit:contain;flex:0 0 auto;align-self:flex-start}
+.soc img{width:22px!important;height:22px!important;object-fit:contain;flex:0 0 auto}
+.foot-soc img{width:24px!important;height:24px!important;object-fit:contain;flex:0 0 auto}
+.nav-soc img{width:22px!important;height:22px!important;object-fit:contain;flex:0 0 auto}
+.soc-float img{width:18px!important;height:18px!important;object-fit:contain;flex:0 0 auto}
+.cf-ch img{width:18px!important;height:18px!important;object-fit:contain;flex:0 0 auto}
+.btn img.bi{width:20px;height:20px;object-fit:contain;flex:0 0 auto}
+
+/* 29/12 causa raiz Solicitar: especificidade maior que regra band antiga */
+body.o2 .sec.band:has(.start2>.half) .start2 .btn,body.o2 .sec.band:has(.start2>.half) .start2 .btn.light,body.o2 .sec.band:has(.start2>.half) .start2 .btn.line-light{background:#262423!important;color:#fff!important;border-color:#262423!important}
+body.o2 .sec.band:has(.start2>.half) .start2 .btn:hover,body.o2 .sec.band:has(.start2>.half) .start2 .btn:focus-visible,body.o2 .sec.band:has(.start2>.half) .start2 .btn.light:hover,body.o2 .sec.band:has(.start2>.half) .start2 .btn.line-light:hover{background:#fff!important;color:#262423!important;border-color:#262423!important}
+body .sec .btn.ghost:hover,body .sec .btn.ghost:focus-visible{background:#262423!important;color:#fff!important;border-color:#262423!important}
+body .sec .btn.ghost:hover svg,body .sec .btn.ghost:focus-visible svg{color:#fff!important}
+
+/* 29/12 hover transparente outline */
+body.o2 .sec.band:has(.start2>.half) .start2 .btn:hover,body.o2 .sec.band:has(.start2>.half) .start2 .btn:focus-visible{background:transparent!important;color:#262423!important;border-color:#262423!important}
+body .sec .btn.ghost:hover,body .sec .btn.ghost:focus-visible,body .btn.ghost:hover,body .btn.ghost:focus-visible{background:transparent!important;color:#262423!important;border-color:#262423!important}
+body .sec .btn.ghost:hover svg,body .btn.ghost:hover svg{color:#262423!important}
+body .btn.ghost:hover img.bi{filter:brightness(0)}
+body .btn:not(.ghost):not(.light):not(.line-light):hover,body .btn:not(.ghost):not(.light):not(.line-light):focus-visible{background:transparent!important;color:#262423!important;border-color:#262423!important}
+body .btn:not(.ghost):not(.light):not(.line-light):hover svg{color:#262423!important}
+body .dark-hero .btn.ghost:hover,body .abx .btn.ghost:hover,body .dark .btn.ghost:hover,body .hx .btn.ghost:hover{background:transparent!important;color:#fff!important;border-color:#fff!important}
+body .dark-hero .btn.ghost:hover svg,body .abx .btn.ghost:hover svg,body .dark .btn.ghost:hover svg,body .hx .btn.ghost:hover svg{color:#fff!important}
+body .btn.line-light:hover,body .btn.line-light:focus-visible{background:transparent!important}
+body .sec:not(.dark-hero) .btn.line-light:hover{background:transparent!important;color:#262423!important;border-color:#262423!important}
+body .cta .btn.line-light:hover,body .dark .btn.line-light:hover{background:transparent!important;color:#fff!important;border-color:#fff!important}
+body .cta .btn.line-light:hover svg,body .dark .btn.line-light:hover svg{color:#fff!important}
+body .btn.light:hover,body .btn.light:focus-visible{background:transparent!important;color:#262423!important;border-color:#262423!important}
+body .dark-hero .btn.light:hover,body .abx .btn.light:hover,body .dark .btn.light:hover,body .hx .btn.light:hover,body .cta .btn.light:hover{background:transparent!important;color:#fff!important;border-color:#fff!important}
+body .sec.band .btn.light:hover{background:transparent!important;color:#262423!important;border-color:#262423!important}
 .totop.on{opacity:.45}.totop.on:hover,.totop.on:focus-visible{opacity:1}
+
+/* 29/12 botoes hover + foto preenche coluna (sem titulo sticky) */
+.btn{color:#fff}
+.btn:not(.ghost):not(.light):not(.line-light){background:#262423!important;color:#fff!important;border-color:#262423!important}
+.btn.ghost,.btn.light{background:#fff!important;color:#262423!important;border-color:rgba(38,36,35,.35)!important}
+.btn.ghost svg,.btn.light svg{color:#262423}
+.dark-hero .btn.ghost,.abx .btn.ghost,.dark .btn.ghost,.hx .btn.ghost{background:rgba(20,16,14,.55)!important;color:#fff!important;border-color:rgba(255,255,255,.8)!important}
+.dark-hero .btn.ghost svg,.abx .btn.ghost svg,.dark .btn.ghost svg,.hx .btn.ghost svg{color:#fff}
+.dark-hero .btn.light,.abx .btn.light,.dark .btn.light,.hx .btn.light,.cta .btn.light,.band .btn.light,.final .btn.light{background:#fff!important;color:#262423!important;border-color:#fff!important}
+.sec.band .btn.light{background:#262423!important;color:#fff!important;border-color:#262423!important}
+.sec.band .btn.light svg{color:#fff}
+.sec.band .btn.light:hover,.sec.band .btn.light:focus-visible{background:#fff!important;color:#262423!important;border-color:#262423!important}
+.sec.band .btn.light:hover svg{color:#262423}
+.cta .btn.light,.dark .btn.light{background:#fff!important;color:#262423!important}
+.sec{isolation:isolate}
+
+.btn svg{color:currentColor}
+.btn:not(.ghost):not(.light):not(.line-light):hover,.btn:not(.ghost):not(.light):not(.line-light):focus-visible{background:#262423!important;color:#fff!important;border-color:#262423!important}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:#262423!important;color:#fff!important;border-color:#262423!important}
+.btn.ghost:hover svg,.btn.ghost:focus-visible svg{color:#fff}
+.btn.ghost:hover img.bi,.btn.ghost:focus-visible img.bi{filter:brightness(0) invert(1)}
+.btn.light:hover,.btn.light:focus-visible{background:#262423!important;color:#fff!important;border-color:#262423!important}
+.btn.light:hover svg,.btn.light:focus-visible svg{color:#fff}
+.btn.light:hover img.bi,.btn.light:focus-visible img.bi{filter:brightness(0) invert(1)}
+.btn.line-light:hover,.btn.line-light:focus-visible{background:#fff!important;color:#262423!important;border-color:#262423!important}
+.btn.line-light:hover svg,.btn.line-light:focus-visible svg{color:#262423}
+.btn.line-light:hover img.bi,.btn.line-light:focus-visible img.bi{filter:brightness(0)}
+.dark-hero .btn.ghost:hover,.abx .btn.ghost:hover,.dark .btn.ghost:hover,.hx .btn.ghost:hover,.dark-hero .btn.ghost:focus-visible,.abx .btn.ghost:focus-visible,.dark .btn.ghost:focus-visible,.hx .btn.ghost:focus-visible{background:#fff!important;color:#262423!important;border-color:#fff!important}
+.dark-hero .btn.ghost:hover svg,.abx .btn.ghost:hover svg,.dark .btn.ghost:hover svg,.hx .btn.ghost:hover svg{color:#262423}
+.dark-hero .btn.light:hover,.abx .btn.light:hover,.dark .btn.light:hover,.hx .btn.light:hover,.cta .btn.light:hover{background:transparent!important;color:#fff!important;border-color:#fff!important}
+.dark-hero .btn.light:hover svg,.abx .btn.light:hover svg,.dark .btn.light:hover svg,.hx .btn.light:hover svg,.cta .btn.light:hover svg{color:#fff}
+.start2 .btn,.start2 .btn.light,.start2 .btn.line-light{background:#262423!important;color:#fff!important;border-color:#262423!important}
+.start2 .btn:hover,.start2 .btn:focus-visible,.start2 .btn.light:hover,.start2 .btn.line-light:hover{background:#fff!important;color:#262423!important;border-color:#262423!important}
+.start2 .btn:hover svg,.start2 .btn:focus-visible svg{color:#262423}
+.nav .btn:hover,.nav .btn:focus-visible{background:#262423!important;color:#fff!important;border-color:#262423!important}
+@media(min-width:861px){
+ .o2 .lid3{align-items:stretch!important}
+ .o2 .lid3-media{position:relative!important;display:block!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}
+ .o2 .lid3-media img{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover;object-position:50% 10%!important}
+ .o2 .lid3-card{position:absolute!important;left:16px!important;right:16px!important;bottom:16px!important;width:auto!important;margin:0!important;z-index:2}
+ .lead2,.o2 .lead2{align-items:stretch!important}
+ .lead2>.lead-photo{align-self:stretch!important;position:relative!important;min-height:420px;max-width:none}
+ .lead2>.lead-photo>img{position:absolute;inset:0;width:100%;height:100%!important;aspect-ratio:auto;object-fit:cover;object-position:50% 15%}
+ .lead2.bio>.lead-photo,.lead2.lider>.lead-photo{display:flex;flex-direction:column}
+ .lead2.bio>.lead-photo>img,.lead2.lider>.lead-photo>img{position:relative;inset:auto;flex:1 1 auto;min-height:320px;height:auto!important}
+ .split2{align-items:stretch!important}
+ .split2>img{height:100%!important;min-height:100%;aspect-ratio:auto;object-fit:cover;align-self:stretch}
+ .cols2{align-items:stretch}
+ .segue>.media-fixa{position:sticky;top:calc(var(--hdr,90px) + 24px);align-self:start!important}
+}
+@media(max-width:860px){
+ .o2 .lid3-media{position:relative!important;height:clamp(380px,95vw,500px)!important;margin:0!important;padding:0!important}
+ .o2 .lid3-media img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 10%!important}
+ .o2 .lid3-card{position:absolute!important;left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;margin:0!important}
+ .lead2>.lead-photo{max-width:none}
+ .lead2>.lead-photo>img{height:clamp(340px,90vw,480px);aspect-ratio:auto;object-fit:cover;object-position:50% 15%}
+ .split2>img{height:clamp(260px,70vw,420px);aspect-ratio:auto;object-fit:cover}
+}
+
+/* 29/12 FINAL botoes + titulo sticky (vence blocos anteriores) */
+html body.o2 .sec.band:has(.start2>.half) .start2>.half .btn:hover,html body.o2 .sec.band:has(.start2>.half) .start2>.half .btn:focus-visible,html body.o2 .start2>.half .btn:hover,html body.o2 .start2>.half .btn:focus-visible{background:transparent!important;background-color:transparent!important;color:#262423!important;border-color:#262423!important}
+html body.o2 .start2>div:not(.half) .btn.line-light,html body.o2 .start2>div:not(.half) .btn.ghost,html body .dark .btn.line-light,html body .dark .btn.ghost,html body .dark-hero .btn.line-light,html body .dark-hero .btn.ghost,html body .abx .btn.line-light,html body .abx .btn.ghost,html body .hx .btn.line-light,html body .hx .btn.ghost,html body .cta .btn.line-light,html body .cta .btn.ghost{background:transparent!important;background-color:transparent!important;color:#fff!important;border-color:#fff!important}
+html body.o2 .start2>div:not(.half) .btn.line-light:hover,html body.o2 .start2>div:not(.half) .btn.line-light:focus-visible,html body.o2 .start2>div:not(.half) .btn.ghost:hover,html body .dark .btn:hover,html body .dark .btn:focus-visible,html body .dark-hero .btn:hover,html body .dark-hero .btn:focus-visible,html body .abx .btn:hover,html body .hx .btn:hover,html body .cta .btn:hover,html body .cta .btn:focus-visible{background:transparent!important;background-color:transparent!important;color:#fff!important;border-color:#fff!important}
+html body.o2 .start2>div:not(.half) .btn svg,html body .dark .btn svg,html body .dark-hero .btn svg,html body .cta .btn svg{color:#fff!important}
+@media(min-width:861px){html body.o2 .segue{align-items:start!important}html body.o2 .segue>*{align-self:start!important}}
+/* 29/12 SISTEMA UNICO DE BOTOES — fonte da verdade, vence remendos anteriores.
+   Claro: solid/ghost escuros. Escuro (.band/.cta/.dark-hero/.dark/.abx/.final): light/line-light claros.
+   Hover sempre transparente com texto/borda contrastantes. start2>.half e bloco CLARO dentro de .band. */
+html body[class][class] .btn:not(.ghost):not(.light):not(.line-light){background:#262423!important;background-color:#262423!important;color:#fff!important;border-color:#262423!important}
+html body[class][class] .btn:not(.ghost):not(.light):not(.line-light):hover,html body[class][class] .btn:not(.ghost):not(.light):not(.line-light):focus-visible{background:transparent!important;background-color:transparent!important;color:#262423!important;border-color:#262423!important}
+html body[class][class] .btn.ghost{background:transparent!important;background-color:transparent!important;color:#262423!important;border-color:#262423!important}
+html body[class][class] .btn.ghost:hover,html body[class][class] .btn.ghost:focus-visible{background:transparent!important;background-color:transparent!important;color:#262423!important;border-color:#262423!important}
+html body[class][class] .btn.light{background:#fff!important;background-color:#fff!important;color:#262423!important;border-color:#fff!important}
+html body[class][class] .btn.light:hover,html body[class][class] .btn.light:focus-visible{background:transparent!important;background-color:transparent!important;color:#fff!important;border-color:#fff!important}
+html body[class][class] .btn.line-light{background:transparent!important;background-color:transparent!important;color:#fff!important;border-color:#fff!important}
+html body[class][class] .btn.line-light:hover,html body[class][class] .btn.line-light:focus-visible{background:transparent!important;background-color:transparent!important;color:#fff!important;border-color:#fff!important}
+html body[class][class] .btn svg{color:currentColor!important}
+html body[class][class] .btn:hover img.bi,html body[class][class] .btn:focus-visible img.bi{filter:brightness(0)!important}
+html body[class][class] .btn.light:hover img.bi,html body[class][class] .btn.line-light:hover img.bi{filter:brightness(0) invert(1)!important}
+/* bloco claro Como Comecar (home) */
+html body[class][class] .start2>.half .btn,html body[class][class] .start2>.half .btn.light,html body[class][class] .start2>.half .btn.line-light,html body[class][class] .start2>.half .btn.ghost{background:#262423!important;background-color:#262423!important;color:#fff!important;border-color:#262423!important}
+html body[class][class] .start2>.half .btn:hover,html body[class][class] .start2>.half .btn:focus-visible{background:transparent!important;background-color:transparent!important;color:#262423!important;border-color:#262423!important}
+/* header sobre hero escuro */
+html body[class][class] .top.over .nav .btn{background:#fff!important;background-color:#fff!important;color:#262423!important;border-color:#fff!important}
+html body[class][class] .top.over .nav .btn:hover,html body[class][class] .top.over .nav .btn:focus-visible{background:transparent!important;background-color:transparent!important;color:#fff!important;border-color:#fff!important}
+html body[class][class].menu-open .top .nav .btn{background:#262423!important;color:#fff!important;border-color:#262423!important}
+
+/* FAQ titulo sticky limitado ao container .faq (para na ultima duvida) */
+html,body{overflow-x:clip!important}
+@media(min-width:861px){html body[class][class] .wrap.faq{align-items:start!important}html body[class][class] .wrap.faq>.stack{position:sticky!important;top:calc(var(--hdr,90px) + 24px);align-self:start!important;translate:none!important}}
+html body[class][class] .dep-filt button{background:transparent;color:#f4efe8;border:1px solid rgba(244,239,232,.4)}html body[class][class] .dep-filt button.on{background:#f4efe8;color:#262423}
 </style>
 </head>
 <body class="fut fx of o2">
@@ -4410,7 +4533,7 @@ header nav a,.nav a,.nav-wa,.nav-sub{min-height:44px!important;display:inline-fl
   /* blocos de duas colunas: a coluna mais curta acompanha a rolagem, sem deixar um buraco parado */
   (function(){
     var calm=matchMedia('(prefers-reduced-motion: reduce)'), largo=matchMedia('(min-width:861px)'), tick=false;
-    var blocos=[].slice.call(document.querySelectorAll('.cols2,.wrap.faq,.split2'));
+    var blocos=[].slice.call(document.querySelectorAll('.cols2,.split2'));
     function limites(el){var t=1e9,b=-1e9;[el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(n){
       var folha=/^(IMG|VIDEO|svg|BLOCKQUOTE)$/.test(n.tagName)||[].some.call(n.childNodes,function(x){return x.nodeType===3&&x.textContent.trim()});
       if(!folha)return;var r=n.getBoundingClientRect();if(!r.height)return;t=Math.min(t,r.top);b=Math.max(b,r.bottom)});return {t:t,b:b}}
@@ -4426,8 +4549,10 @@ header nav a,.nav a,.nav-wa,.nav-sub{min-height:44px!important;display:inline-fl
       if(sobra<80)return;
       /* coluna com imagem começa alinhada e fica presa no topo, como a foto do Quem lidera */
       if(k[curto].matches('img,video,figure')||k[curto].querySelector('img,video')){k[curto].classList.add('media-fixa');return}
-      var pr=Math.min(1,Math.max(0,(innerHeight*.55-r.top)/r.height));
-      k[curto].style.translate='0 '+Math.round(pr*sobra)+'px';
+      /* titulo/coluna curta sticky: acompanha sem passar do fim da secao */
+      var topo=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||90)+24;
+      var dy=Math.min(Math.max(0,topo-k[curto].getBoundingClientRect().top),sobra);
+      k[curto].style.translate='0 '+dy+'px';
     })}
     function pedir(){if(!tick){tick=true;requestAnimationFrame(mover)}}
     addEventListener('scroll',pedir,{passive:true}); addEventListener('resize',pedir); addEventListener('hashchange',function(){setTimeout(pedir,200)});
