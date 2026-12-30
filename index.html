@@ -2329,7 +2329,12 @@ html body[class][class] .dep-filt button{background:transparent;color:#f4efe8;bo
 .nav .ni .sub a.nav-sub{display:block;padding:11px 16px!important;font-size:.82rem!important;letter-spacing:.02em;white-space:nowrap;color:#fff!important;text-decoration:none!important;transition:background .18s ease}
 .nav .ni .sub a.nav-sub:hover,.nav .ni .sub a.nav-sub:focus-visible{background:rgba(255,255,255,.12)!important;outline:2px solid #8c7e77;outline-offset:-2px}
 }
-</style></head>
+</style><style>/* setas depoimentos/projetos: icone centrado, inclusive hover */
+body .dep-nav button,body .cf-prev,body .cf-next,body .rcar-nav button{display:inline-grid!important;place-items:center!important;padding:0!important;line-height:0!important}
+body .dep-nav button svg,body .cf-prev svg,body .cf-next svg,body .rcar-nav button svg{display:block!important;margin:0!important}
+body .dep-nav button:hover svg,body .cf-prev:hover svg,body .cf-next:hover svg,body .rcar-nav button:hover svg{transform:none!important}
+</style>
+</head>
 <body class="fut fx of o2">
 
 <div class="pre" id="pre" aria-hidden="true"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
@@ -2599,7 +2604,7 @@ html body[class][class] .dep-filt button{background:transparent;color:#f4efe8;bo
         <article class="dep-card" data-cms-item="depoimento" data-cat="palestras"><span class="dep-logo">Exemplo · Palestra</span><h3 class="dep-title">“Saí pensando no que eu carrego sem perceber.”</h3><blockquote>Texto de exemplo para simular tamanho e diagramação. O depoimento real entra aqui, curto e direto, com nome e contexto autorizados.</blockquote><p class="dep-who">Nome de exemplo</p><p class="dep-ctx">Palestra · contexto de exemplo</p></article>
         <article class="dep-card" data-cms-item="depoimento" data-cat="lideranca" hidden><span class="dep-logo">Exemplo · Liderança</span><h3 class="dep-title">“Passei a escutar antes de decidir.”</h3><blockquote>Segundo exemplo, no mesmo formato: uma frase forte, duas ou três linhas de contexto e a assinatura de quem depõe.</blockquote><p class="dep-who">Nome de exemplo</p><p class="dep-ctx">Desenvolvimento de liderança · exemplo</p></article>
         <article class="dep-card" data-cms-item="depoimento" data-cat="palestras" hidden><span class="dep-logo">Exemplo · Palestra</span><h3 class="dep-title">“Foi leve e, ao mesmo tempo, profundo.”</h3><blockquote>Terceiro exemplo para compor o conjunto. Quantidade prevista: de três a seis depoimentos, um por vez neste card.</blockquote><p class="dep-who">Nome de exemplo</p><p class="dep-ctx">Palestra · contexto de exemplo</p></article>
-        <div class="dep-nav"><span class="dep-of" aria-live="polite">1 / 3</span> <button type="button" class="dep-prev" aria-label="Depoimento anterior">←</button> <button type="button" class="dep-next" aria-label="Próximo depoimento">→</button></div>
+        <div class="dep-nav"><span class="dep-of" aria-live="polite">1 / 3</span> <button type="button" class="dep-prev" aria-label="Depoimento anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button> <button type="button" class="dep-next" aria-label="Próximo depoimento"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
     </div>
   </section>
