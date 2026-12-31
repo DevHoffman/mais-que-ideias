@@ -2679,7 +2679,7 @@ body .dep-nav button:hover svg,body .cf-prev:hover svg,body .cf-next:hover svg,b
 </g>
 </svg></div>
     <div class="wrap">
-      <div class="head rise"><span class="eyebrow">Como começar</span><h2>Toda conexão começa com uma conversa.</h2></div>
+      <div class="head rise"><span class="eyebrow">Como começar</span><h2>Toda conexão começa com uma conversa.</h2><p class="cc-frase">Cada história e cada organização têm o seu tempo.<br>Conte o que você procura.</p></div>
       <div class="start2">
         <div class="rise half h-voce"><img class="v5-only half-img" src="img/hero-para-voce.jpg" alt="" loading="lazy" width="1600" height="900"><div class="half-body"><h3>PARA VOCÊ</h3><a class="btn light bconv" href="#contato">Agendar Sessão de Conexão</a></div></div>
         <div class="rise half h-emp"><img class="v5-only half-img" src="img/hero-para-empresas.jpg" alt="" loading="lazy" width="1600" height="900"><div class="half-body"><h3>PARA EMPRESAS</h3><a class="btn line-light bconv" href="#contato-empresas">Solicitar proposta</a></div></div>
@@ -5003,6 +5003,40 @@ html body[class][class][class][class][class][class] .cf-hint{margin-top:6px!impo
 html body[class][class][class][class][class][class] .dep-nav{visibility:visible!important;opacity:1!important;z-index:5!important}
 html body[class][class][class][class][class][class] .dep-nav button{display:inline-grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;background:#262423!important;background-color:#262423!important;color:#fff!important;border:1.5px solid #262423!important}
 html body[class][class][class][class][class][class] .dep-nav button:hover,html body[class][class][class][class][class][class] .dep-nav button:focus-visible{background:transparent!important;background-color:transparent!important;color:#262423!important;border-color:#262423!important}
+</style>
+<style>/* 31/12 Como comecar como o manifesto: texto fino ao lado do titulo (alinhado embaixo, como dc-side), botoes embaixo em duas colunas */
+html body[class][class][class][class][class][class] .sec.band:has(.start2>.half) .cc-frase{margin:0!important;font-family:"Montserrat",system-ui,sans-serif!important;font-size:clamp(1rem,1.18vw,1.13rem)!important;font-weight:350!important;letter-spacing:.01em!important;line-height:1.45!important;color:#262423!important;max-width:40ch!important}
+@media(min-width:861px){
+html body[class][class][class][class][class][class] .sec.band:has(.start2>.half) .head{display:grid!important;max-width:none!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;column-gap:clamp(32px,6vw,96px)!important;row-gap:16px!important;align-items:end!important;margin-bottom:clamp(28px,3.5vw,44px)!important;padding-top:0!important}
+html body[class][class][class][class][class][class] .sec.band:has(.start2>.half) .head .eyebrow{grid-column:1!important;grid-row:1!important}
+html body[class][class][class][class][class][class] .sec.band:has(.start2>.half) .head h2{grid-column:1!important;grid-row:2!important;margin:0!important}
+html body[class][class][class][class][class][class] .sec.band:has(.start2>.half) .head .cc-frase{grid-column:2!important;grid-row:1/span 2!important;align-self:end!important;padding-bottom:10px!important}
+}
+@media(max-width:860px){
+html body[class][class][class][class][class][class] .sec.band:has(.start2>.half) .head{margin-bottom:clamp(20px,5vw,28px)!important}
+}
+</style>
+<style>/* 31/12 Como comecar: laterais alinhadas com a linha de cima (Para Voce com o titulo, borda direita com o ponto final de tempo.) */
+html body[class][class][class][class][class][class] .start2>.h-voce{padding-left:0!important}
+html body[class][class][class][class][class][class] .start2>.h-voce::before{left:0!important}
+html body[class][class][class][class][class][class] .start2>.h-emp::before{right:0!important}
+@media(min-width:861px){
+html body[class][class][class][class][class][class] .sec.band:has(.start2>.half) .head .cc-frase{justify-self:end!important;width:fit-content!important;max-width:100%!important}
+}
+@media(max-width:860px){
+html body[class][class][class][class][class][class] .start2>.h-emp{padding-left:0!important}
+html body[class][class][class][class][class][class] .start2>.h-emp::before{left:0!important}
+}
+</style>
+<style>/* 31/12 Como comecar: botoes na mesma linha dos rotulos Para Voce/Para Empresas */
+html body[class][class][class][class][class][class] .start2 .half-body{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;width:100%!important}
+html body[class][class][class][class][class][class] .start2 .half-body h3{margin:0!important;flex:0 0 auto!important}
+html body[class][class][class][class][class][class] .start2 .half-body .btn{margin:0!important;flex:0 0 auto!important;white-space:nowrap!important}
+@media(max-width:860px){
+html body[class][class][class][class][class][class] .start2 .half-body{gap:10px!important}
+html body[class][class][class][class][class][class] .start2 .half-body h3{font-size:.82rem!important;letter-spacing:.1em!important}
+html body[class][class][class][class][class][class] .start2 .half-body .btn{padding:10px 14px!important;font-size:.8rem!important;min-height:42px!important}
+}
 </style>
 </body>
 </html>
