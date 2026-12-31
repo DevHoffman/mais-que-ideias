@@ -5047,5 +5047,26 @@ html body[class][class][class][class][class][class] .start2>.half::before{left:2
 html body[class][class][class][class][class][class] .start2 .half-body{gap:20px!important}
 }
 </style>
+<style>/* 31/12 voltar ao topo visivel sobre areas escuras */
+html body[class][class][class][class][class][class] .totop.claro{color:#f7f4f0!important;border-color:#f7f4f0!important}
+html body[class][class][class][class][class][class] .totop.claro.on{opacity:.85}
+html body[class][class][class][class][class][class] .totop.claro:hover,html body[class][class][class][class][class][class] .totop.claro:focus-visible{background:#f7f4f0!important;color:#262423!important;opacity:1}
+</style>
+<script>/* troca a cor do voltar ao topo conforme o fundo atras dele */
+(function(){var b=document.getElementById('totop'),t=false;if(!b)return;
+function ver(){t=false;var r=b.getBoundingClientRect(),l=document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2),escuro=false;
+for(var i=0;i<l.length;i++){if(b.contains(l[i]))continue;var c=getComputedStyle(l[i]).backgroundColor.match(/[\d.]+/g);
+if(!c||(c.length>3&&+c[3]<.5))continue;escuro=(.299*c[0]+.587*c[1]+.114*c[2])<110;break}
+b.classList.toggle('claro',escuro)}
+function pedir(){if(!t){t=true;requestAnimationFrame(ver)}}
+addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);addEventListener('hashchange',function(){setTimeout(pedir,300)});pedir()})();
+</script>
+<style>/* 31/12 topo no celular igual ao computador: so o video e o Descubra */
+@media(max-width:860px){
+html body[class][class][class][class][class][class] .hero.hx .hx-copy{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;max-width:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body[class][class][class][class][class][class] .hero.hx::after,html body[class][class][class][class][class][class] .hero.hx .hx-video::after{display:none!important}
+html body[class][class][class][class][class][class] .hero.hx .hx-next{display:flex!important}
+}
+</style>
 </body>
 </html>
