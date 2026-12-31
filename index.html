@@ -5029,13 +5029,22 @@ html body[class][class][class][class][class][class] .start2>.h-emp::before{left:
 }
 </style>
 <style>/* 31/12 Como comecar: botoes na mesma linha dos rotulos Para Voce/Para Empresas */
-html body[class][class][class][class][class][class] .start2 .half-body{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;width:100%!important}
+html body[class][class][class][class][class][class] .start2 .half-body{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:24px!important;width:100%!important}
 html body[class][class][class][class][class][class] .start2 .half-body h3{margin:0!important;flex:0 0 auto!important}
 html body[class][class][class][class][class][class] .start2 .half-body .btn{margin:0!important;flex:0 0 auto!important;white-space:nowrap!important}
 @media(max-width:860px){
-html body[class][class][class][class][class][class] .start2 .half-body{gap:10px!important}
+html body[class][class][class][class][class][class] .start2 .half-body{gap:14px!important}
 html body[class][class][class][class][class][class] .start2 .half-body h3{font-size:.82rem!important;letter-spacing:.1em!important}
 html body[class][class][class][class][class][class] .start2 .half-body .btn{padding:10px 14px!important;font-size:.8rem!important;min-height:42px!important}
+}
+</style>
+<style>/* 31/12 Como comecar: duas colunas centralizadas, botoes um pouco mais afastados dos rotulos */
+html body[class][class][class][class][class][class] .start2>.half{padding-inline:clamp(24px,3vw,40px)!important}
+html body[class][class][class][class][class][class] .start2>.half::before{left:48px!important;right:48px!important}
+html body[class][class][class][class][class][class] .start2 .half-body{justify-content:center!important;gap:36px!important}
+@media(max-width:860px){
+html body[class][class][class][class][class][class] .start2>.half::before{left:24px!important;right:24px!important}
+html body[class][class][class][class][class][class] .start2 .half-body{gap:20px!important}
 }
 </style>
 </body>
